@@ -1,0 +1,68 @@
+<!--
+AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:License=AGPL-3.0-or-later
+AI-NOTICE:Project=geNASis
+AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
+-->
+
+# geNASis release tracker
+
+Updated 2026-12-12 UTC. NC owns the release source and build readback. A checked
+item requires a source revision and a recorded result; a plan is not a pass.
+
+| Release | Deliverable | State | Release gate |
+| --- | --- | --- | --- |
+| `26.0.0` | Source tarballs only; no NVIDIA extension or ISO | In progress | Publish as **Experimental** and prerelease after the pinned source and archive checks pass. |
+| `26.0.1` | Source tarballs only, with the 25.10 NVIDIA path | Planned | Build and check the open kernel module driver against the selected kernel and supported GPU; publish as **Experimental** and prerelease. |
+| `26.0.2` | First ISO, including the separate Kubernetes migration cleanup | Planned | Install and test on a disposable VM and pool replica; publish without the Experimental label only after the listed functions pass. |
+| After `26.0.2` | Installable package releases | Planned | Publish only after package and upgrade validation. |
+
+## 26.0.0 source checkpoint
+
+- [x] Pin the shipped 25.04.2.6 package sources and the forked middleware,
+  WebUI, and installer revisions in the build recipe.
+- [x] Remove the legacy 550.142 NVIDIA extension on the separate
+  [`custom/25.04-retire-legacy-nvidia`](https://github.com/pi0n00r/truenas-scale-build/tree/custom/25.04-retire-legacy-nvidia)
+  branch. The 25.10 NVIDIA implementation is reserved for `26.0.1`.
+- [x] Build all 40 pinned packages in a disposable VM; source revision checks
+  passed. The update image is being rebuilt as an internal check, with ISO
+  generation disabled.
+- [ ] Pin this source checkpoint in the geNASis umbrella repository and verify
+  that its submodules and fork lock resolve to the recorded commits.
+- [ ] Create source archives, inspect their contents, and publish SHA-256
+  checksums. Exclude built packages, update images, and ISOs from this release.
+- [ ] Publish the `26.0.0` GitHub release as Experimental/prerelease and read
+  back the tag, assets, checksums, and release label.
+
+This source is not an installer qualification. The Kubernetes-to-Docker
+migration code remains in the `26.0.0` source lock, so the release sequence can
+apply its cleanup after the NVIDIA catch-up.
+
+## 26.0.1 NVIDIA catch-up
+
+- [ ] Port the 25.10 open kernel module NVIDIA approach onto the selected
+  geNASis kernel and package set. Check the GPU architecture boundary and
+  container runtime integration.
+- [ ] Build and inspect the driver extension in a disposable environment.
+- [ ] Pin and publish source-only archives and checksums as an Experimental
+  prerelease. Do not attach an ISO or installable packages.
+
+## 26.0.2 first installer
+
+- [x] Keep Kubernetes migration cleanup on its own
+  [`custom/25.04-remove-k8s-migration`](https://github.com/pi0n00r/truenas-middleware/tree/custom/25.04-remove-k8s-migration)
+  branch. The integration branch includes it; neither source-only tag does.
+- [ ] Merge the cleanup after `26.0.1`, preserving database upgrade history
+  needed to import the deployed configuration.
+- [ ] Build the first geNASis ISO in a disposable VM from the exact release
+  source lock; record its hash and boot result.
+- [ ] Test configuration restore, pool replica import, CA and SED management,
+  Apps, VM operation, SSH keys, SMB and NFS settings, and the management API
+  against the currently deployed 25.04.2.6 behavior.
+- [ ] Keep pool feature upgrades manual and do not enable flags beyond the
+  25.04.2.6 rollback ceiling during qualification.
+- [ ] Publish `26.0.2` without the Experimental label only after the ISO and
+  feature checks pass. Follow with package releases after validation.
+
+Debian 13 and OpenZFS 2.3.9 remain separately tracked source branches. They
+must not silently change this release sequence or enable pool feature flags.
