@@ -83,6 +83,12 @@ apply its cleanup after the NVIDIA catch-up.
 - [ ] Test configuration restore, pool replica import, CA and SED management,
   Apps, VM operation, SSH keys, SMB and NFS settings, and the management API
   against the currently deployed 25.04.2.6 behavior.
+- [ ] Preserve the TrueNAS Mini R hardware path through rebranding: chassis
+  detection, `ixhardware`, IPMI LAN and sensor management, BMC/chassis status,
+  enclosure and drive identification, hardware alerts, and their WebUI controls.
+  Verify that the selected kernel and installed packages provide the required
+  IPMI, SES, and storage drivers. A VM-only pass cannot close this gate;
+  compare the candidate with the physical appliance before claiming support.
 - [ ] Keep pool feature upgrades manual and do not enable flags beyond the
   25.04.2.6 rollback ceiling during qualification. Check the feature set on
   a newly created test pool as well as import of the pool replica.
@@ -100,6 +106,28 @@ apply its cleanup after the NVIDIA catch-up.
 - [ ] Build and boot an installer in a disposable VM. Test configuration restore,
   pool replica import without a feature upgrade, SMB and NFS shares, Apps, VMs,
   management, updates, and recovery before making Trixie the release base.
+- [ ] Repeat the TrueNAS Mini R hardware and IPMI compatibility checks after
+  the Trixie rebase; keep model identifiers and appliance controls functional.
+
+### Reference appliance baseline
+
+The currently deployed 25.04.2.6 appliance reports `TRUENAS-MINI-R`, identifies
+as vendor hardware, and reports manual rather than dual-controller failover.
+Authenticated read-only management checks returned one IPMI LAN channel, BMC
+firmware and chassis status, and 28 temperature, fan, voltage, and physical
+security sensors. The pinned 26.0.0 middleware and WebUI revisions retain their
+IPMI and hardware-detection code; the 26.0.1 kernel and a future installer have
+not been exercised on the physical appliance.
+
+### Netdata portal disposition
+
+The Netdata collector and role-gated `reporting.graphs` / `reporting.get_data`
+management methods remain in the 25.04.2.6 source and power the built-in
+Reporting screen. TrueNAS removed only the separate Netdata web portal in
+25.04; its former login path placed credentials in a URL. The portal adds no
+agent reporting capability, so geNASis will preserve the collector and
+management API and will not restore that portal for this release line. Revisit
+only if a specific agent use case cannot be met through the Reporting API.
 
 Debian 13 is the `26.1.0` milestone and is not a `26.0.2` gate.
 OpenZFS 2.3.9 is a required `26.0.2` gate; adopting its code does not authorize
