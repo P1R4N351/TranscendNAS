@@ -13,7 +13,7 @@ item requires a source revision and a recorded result; a plan is not a pass.
 | Release | Deliverable | State | Release gate |
 | --- | --- | --- | --- |
 | `26.0.0` | Source tarballs only; no NVIDIA extension or ISO | [Published Experimental prerelease](https://github.com/pi0n00r/genasis/releases/tag/26.0.0) | Pinned source, archive contents, and published SHA-256 checksum checked. |
-| `26.0.1` | Source tarballs only, with NVIDIA 580.173.02 open kernel modules and Linux 6.12.33 | Isolated build and extension inspection passed; publication pending | Pin and inspect the kernel and headers used for the driver check; publish as **Experimental** and prerelease. |
+| `26.0.1` | Source tarball only, with NVIDIA 580.173.02 open kernel modules and Linux 6.12.33 | [Published Experimental prerelease](https://github.com/pi0n00r/genasis/releases/tag/26.0.1) | Pinned sources, extension contents, archive, and published checksum checked. |
 | `26.0.2` | First ISO, including Kubernetes cleanup and OpenZFS 2.3.9 | Planned | Qualify the kernel, its modules, installation, and pool replica; publish without the Experimental label only after the listed functions pass. |
 | After `26.0.2` | Installable package releases | Planned | Publish only after package and upgrade validation. |
 | `26.1.0` | Debian 13 (Trixie) base | Planned | Build and boot a Trixie-based installer, then pass configuration restore, storage, sharing, Apps, VM, update, and recovery checks on a disposable system. |
@@ -68,8 +68,16 @@ apply its cleanup after the NVIDIA catch-up.
   against the VM's source checkouts: 40 revisions and the fork payload pass.
   Its only executable change after the built recipe is the exact-lock checkout
   check; the package manifest and extension builder are unchanged.
-- [ ] Pin and publish source-only archives and checksums as an Experimental
-  prerelease. Do not attach an ISO or installable packages.
+- [x] Publish the 210-entry source tarball and checksum as the
+  [`26.0.1` Experimental prerelease](https://github.com/pi0n00r/genasis/releases/tag/26.0.1).
+  Its SHA-256 is
+  `95662adca61f73e98ebd7f989fdece829e1a647133188c7d295afbaaf666d5bb`.
+  The remote tag resolves to umbrella commit
+  `af0ef88e9a21a503fb093072b3c3aad5d00a5a73`, with build recipe
+  `e8ed90d408926962c25aba8b61d9003ab3643070`.
+  Both uploaded assets were downloaded; `SHA256SUMS` verified the published
+  tarball. The archive contains no ISO, update image, installable package, or
+  private key.
 
 The open NVIDIA kernel modules target Turing and newer GPUs, per
 [NVIDIA's driver guide](https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/610/kernel-modules.html).
