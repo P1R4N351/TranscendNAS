@@ -62,6 +62,8 @@ Published assets have their own `SHA256SUMS` file.
 
 ## 26.1.0 development
 
+Debian 13 rebase ETA: **December 13, 2026** (estimate).
+
 - [ ] Rebase the operating-system packages and build dependencies on Debian 13
   without enabling pool feature flags beyond the 25.04.2.6 compatibility set.
 - [ ] Rebuild and boot the kernel, OpenZFS, SCST, and NVIDIA modules together.
