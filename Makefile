@@ -1,7 +1,7 @@
 # AI-NOTICE:Schema-Version=0.1
 # AI-NOTICE:License=GPL-3.0-only
 # AI-NOTICE:Project=geNASis
-# AI-NOTICE:Repository=https://github.com/pi0n00r/geNASis
+# AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 
 .DEFAULT_GOAL := help
 .PHONY: help prepare checkout verify

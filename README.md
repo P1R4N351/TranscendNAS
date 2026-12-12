@@ -2,7 +2,7 @@
 AI-NOTICE:Schema-Version=0.1
 AI-NOTICE:License=GPL-3.0-only
 AI-NOTICE:Project=geNASis
-AI-NOTICE:Repository=https://github.com/pi0n00r/geNASis
+AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 -->
 
 # geNASis
@@ -50,8 +50,8 @@ Use a disposable Debian build VM. First read the
 [build prerequisites](scale-build/README.md#build-environment), then:
 
 ```sh
-git clone https://github.com/pi0n00r/geNASis.git
-cd geNASis
+git clone https://github.com/pi0n00r/genasis.git
+cd genasis
 make checkout
 make verify
 ```
