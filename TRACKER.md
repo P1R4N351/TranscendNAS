@@ -109,6 +109,11 @@ No GPU runtime qualification is implied by a successful build in a VM.
 - [x] Integrate OpenZFS **2.3.9** from the separate
   [`custom/25.04-openzfs-2.3.9`](https://github.com/pi0n00r/truenas-scale-build/tree/custom/25.04-openzfs-2.3.9)
   branch into the exact `26.0.2` source lock.
+- [x] Archive and read back the exact candidate kernel, OpenZFS, middleware,
+  build-recipe, and umbrella source trees independently. The five bare repositories
+  passed `git fsck`; all 125 archived files passed SHA-256 readback. This
+  supplements the earlier source and build-input archives; an offline installer
+  build is still unproven.
 - [ ] Verify production and debug ZFS modules against the selected kernel and
   the installed ZFS version.
 - [x] Prepare a stopped disposable install VM and verify the official
