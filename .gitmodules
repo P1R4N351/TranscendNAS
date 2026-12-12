@@ -1,0 +1,6 @@
+[submodule "scale-build"]
+	path = scale-build
+	url = https://github.com/pi0n00r/truenas-scale-build.git
+[submodule "containers"]
+	path = containers
+	url = https://github.com/pi0n00r/truenas-containers.git
