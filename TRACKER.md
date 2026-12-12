@@ -17,9 +17,14 @@ item requires a source revision and a recorded result; a plan is not a pass.
 | `26.0.2` | First ISO, including Kubernetes cleanup and OpenZFS 2.3.9 | Planned | Qualify the kernel, its modules, installation, and pool replica; publish without the Experimental label only after the listed functions pass. |
 | After `26.0.2` | Installable package releases | Planned | Publish only after package and upgrade validation. |
 | `26.1.0` | Debian 13 (Trixie) base | Planned | Build and boot a Trixie-based installer, then pass configuration restore, storage, sharing, Apps, VM, update, and recovery checks on a disposable system. |
+| `27` — Happy Harp | Possible successor to Golden Gate | Conditional plan only | Proceed only if TrueNAS 27 source is available and its features are compatible with an independently maintained geNASis fork. |
 
 `26.0.3` is reserved for a necessary fix to the 26.0 line; it is not a planned
 feature or release gate.
+
+Happy Harp has no committed release or build schedule. If either the TrueNAS 27
+source is unavailable or its features are incompatible with the fork, there
+will be no Happy Harp; maintain Golden Gate and backport relevant fixes to it.
 
 ## 26.0.0 source checkpoint
 
