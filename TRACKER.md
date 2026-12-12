@@ -202,9 +202,16 @@ No GPU runtime qualification is implied by a successful build in a VM.
   userspace/module `2.3.9-1`.
 - The `.4` Apps catalog synchronized and exposed the expected trains. A
   disposable community app installed, reached RUNNING, and served HTTP 200
-  through its published port. This exercises catalog lookup, image pull,
-  deployment, and application response; broader Apps compatibility remains
-  part of the release gate.
+  through its published port. The authenticated WebUI listed 576 available
+  apps and showed the installed app as running and up to date. This exercises
+  catalog lookup, image pull, deployment, application response, and the Apps
+  pages; broader Apps compatibility remains part of the release gate.
+- On `.4`, an NFS share with snapshot exposure enabled was accepted and read
+  back on a dataset root. Directory-service sign-in changed from false to true
+  and read back true, then was restored and read back false. The temporary
+  NFS share and dataset were deleted and their absence verified. These checks
+  close the two backend edition gates found on `.3` without changing the live
+  appliance.
 - A read-only feature comparison against the live 25.04.2.6 appliance found
   exactly the same 44 feature names and GUIDs on every tested pool. The new
   `.4` data pool had the same enabled/active state for all 44 as one deployed
