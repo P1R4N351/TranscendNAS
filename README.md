@@ -53,6 +53,11 @@ The separately committed Kubernetes migration cleanup and OpenZFS 2.3.9 follow
 in `26.0.2`, the first planned ISO release after installation validation.
 Progress and release gates are recorded in the [project tracker](TRACKER.md).
 
+geNASis 27, codenamed **Happy Harp**, is a conditional plan. It proceeds only
+if TrueNAS 27 source is available and its features are compatible with this
+independent fork. Otherwise Golden Gate remains the maintained line, with
+relevant fixes backported to it.
+
 ## Components
 
 | Component | Role |
