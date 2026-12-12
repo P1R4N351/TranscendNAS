@@ -1,6 +1,6 @@
 <!--
 AI-NOTICE:Schema-Version=0.1
-AI-NOTICE:License=GPL-3.0-only
+AI-NOTICE:License=AGPL-3.0-or-later
 AI-NOTICE:Project=geNASis
 AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 -->
@@ -70,5 +70,18 @@ editions. The NFS defaults are independent of that setting.
 
 ## License
 
-Original files in this repository are GPL-3.0-only. Submodules and the sources
-they fetch retain their own licenses; see each component's notices.
+Fleet-authored files in this umbrella repository are
+**AGPL-3.0-or-later**; the full text is in [LICENSE](LICENSE).
+
+The components retain separate license scopes:
+
+| Component | License scope |
+| --- | --- |
+| Build recipe | Inherited GPLv3 source remains GPLv3. Separately authored fleet files are AGPL-3.0-or-later; see its `LICENSES` directory and file notices. |
+| Middleware | Inherited LGPLv3 terms and any separately marked iX terms remain in force. |
+| WebUI | Inherited GPLv3 terms and applicable asset notices remain in force. |
+| Installer | Inherited files keep their upstream notices. The fleet-authored Nextcloud profile and its test are AGPL-3.0-or-later. |
+| Container recipes | No repository-wide license is asserted for inherited recipes. The separately authored upgrade-order Dockerfile is AGPL-3.0-or-later. Base images and bundled software keep their own licenses. |
+
+These AGPL notices do not relicense inherited code, third-party assets, or
+dependencies. Check each component's file notices before redistributing it.
