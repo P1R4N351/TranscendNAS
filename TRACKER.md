@@ -27,7 +27,7 @@ item requires a source revision and a recorded result; a plan is not a pass.
 - [x] Build all 40 pinned packages in a disposable VM; source revision checks
   passed. The update image is being rebuilt as an internal check, with ISO
   generation disabled.
-- [ ] Pin this source checkpoint in the geNASis umbrella repository and verify
+- [x] Pin this source checkpoint in the geNASis umbrella repository and verify
   that its submodules and fork lock resolve to the recorded commits.
 - [ ] Create source archives, inspect their contents, and publish SHA-256
   checksums. Exclude built packages, update images, and ISOs from this release.
