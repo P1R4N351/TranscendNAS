@@ -12,12 +12,11 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 **An independent, source-pinned storage appliance project.**
 
 Build Golden Gate from the shipped TrueNAS SCALE 25.04.2.6 source, carry forward
-the controls we need, and keep the source and build inputs under our own control.
-The current release is an **Experimental source checkpoint**, with no installer
-or installable package yet.
+management capabilities, and keep the source and build inputs under independent
+control. **26.0.2 is the first installer release.**
 
-[![Release](https://img.shields.io/badge/release-26.0.1%20Experimental-orange)](https://github.com/pi0n00r/genasis/releases/tag/26.0.1)
-[![Artifact](https://img.shields.io/badge/artifact-source%20only-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.0.1)
+[![Release](https://img.shields.io/badge/release-26.0.2-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.0.2)
+[![Installer](https://img.shields.io/badge/installer-ISO-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.0.2)
 
 [Status](#golden-gate-status) | [Components](#components) | [Quick start](#quick-start) | [Nextcloud integration](#nextcloud-integration) | [License](#license)
 
@@ -34,24 +33,17 @@ optional component. Each component keeps its own upstream history and license.
 
 | Item | Current state |
 | --- | --- |
-| Published release | [`26.0.1` Experimental](https://github.com/pi0n00r/genasis/releases/tag/26.0.1), source only |
+| Published release | [`26.0.2` Golden Gate](https://github.com/pi0n00r/genasis/releases/tag/26.0.2), installer ISO and source |
 | Build base | Shipped TrueNAS SCALE 25.04.2.6 source |
-| First planned installer | `26.0.2`, with Kubernetes cleanup and OpenZFS 2.3.9; gated on installation and feature tests |
+| Kernel and storage | Linux 6.12.113 and OpenZFS 2.3.9 |
 
-The [experimental `26.0.1` source release](https://github.com/pi0n00r/genasis/releases/tag/26.0.1)
-starts from the shipped TrueNAS SCALE 25.04.2.6 source and brings forward
-NVIDIA's 580.173.02 open kernel module build path with the pinned 25.10.0
-Linux 6.12.33 kernel. Its packages and internal update image built in a
-disposable VM, and the NVIDIA extension contains five modules for that kernel.
-It is **experimental source only**: there is no ISO or installable package.
-GPU operation, installation, configuration import, pool import, updates,
-recovery, and feature parity still need testing. See the
-[Golden Gate build record](scale-build/GOLDEN-GATE.md) for the exact source lock,
-feature scope, and remaining gates.
-
-The separately committed Kubernetes migration cleanup and OpenZFS 2.3.9 follow
-in `26.0.2`, the first planned ISO release after installation validation.
-Progress and release gates are recorded in the [project tracker](TRACKER.md).
+Golden Gate 26.0.2 includes the separate Kubernetes migration cleanup,
+OpenZFS 2.3.9, and NVIDIA's 580.173.02 open kernel module build path. A fresh
+installation and an in-place upgrade from 25.04.2.6 passed isolated-system
+checks for boot, configuration retention, pool access without a feature upgrade,
+Apps, virtual machines, certificate authorities, and management APIs. Physical
+SED, GPU, and appliance-specific hardware operation require hardware validation.
+See the [build record](scale-build/GOLDEN-GATE.md) and [tracker](TRACKER.md).
 
 geNASis 27, codenamed **Happy Harp**, is a conditional plan. It proceeds only
 if TrueNAS 27 source is available and its features are compatible with this
@@ -117,23 +109,23 @@ Golden Gate's **Optimize for Nextcloud** choice is for a fresh installation
 whose user home folders are owned by Nextcloud. That ownership can stop SSH
 key sign-in under the usual ownership checks. The choice relaxes those checks
 and defaults to **No**. It is also available as `--nextcloud` for scripted
-installation. The [candidate build recipe's integration notes](https://github.com/pi0n00r/truenas-scale-build/blob/nc/26-0-2-integration-20261212/README.md#nextcloud-integration)
+installation. The [build recipe's integration notes](scale-build/README.md#nextcloud-integration)
 explain the setting. Golden Gate's NFS defaults apply to every installation,
 regardless of this choice.
 
 ## License
 
-Fleet-authored files in this umbrella repository are
+Project-authored files in this umbrella repository are
 **AGPL-3.0-or-later**; the full text is in [LICENSE](LICENSE).
 
 The components retain separate license scopes:
 
 | Component | License scope |
 | --- | --- |
-| Build recipe | Inherited GPLv3 source remains GPLv3. Separately authored fleet files are AGPL-3.0-or-later; see its `LICENSES` directory and file notices. |
+| Build recipe | Inherited GPLv3 source remains GPLv3. Separately authored project files are AGPL-3.0-or-later; see its `LICENSES` directory and file notices. |
 | Middleware | Inherited LGPLv3 terms and any separately marked iX terms remain in force. |
 | WebUI | Inherited GPLv3 terms and applicable asset notices remain in force. |
-| Installer | Inherited files keep their upstream notices. The fleet-authored Nextcloud profile and its test are AGPL-3.0-or-later. |
+| Installer | Inherited files keep their upstream notices. The project-authored Nextcloud profile and its test are AGPL-3.0-or-later. |
 | Container recipes | No repository-wide license is asserted for inherited recipes. The separately authored upgrade-order Dockerfile is AGPL-3.0-or-later. Base images and bundled software keep their own licenses. |
 
 These AGPL notices do not relicense inherited code, third-party assets, or
