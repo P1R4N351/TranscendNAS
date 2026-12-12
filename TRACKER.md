@@ -14,7 +14,7 @@ item requires a source revision and a recorded result; a plan is not a pass.
 | --- | --- | --- | --- |
 | `26.0.0` | Source tarballs only; no NVIDIA extension or ISO | In progress | Publish as **Experimental** and prerelease after the pinned source and archive checks pass. |
 | `26.0.1` | Source tarballs only, with the 25.10 NVIDIA path | Planned | Build and check the open kernel module driver against the selected kernel and supported GPU; publish as **Experimental** and prerelease. |
-| `26.0.2` | First ISO, including the separate Kubernetes migration cleanup | Planned | Install and test on a disposable VM and pool replica; publish without the Experimental label only after the listed functions pass. |
+| `26.0.2` | First ISO, including the separate Kubernetes migration cleanup and OpenZFS 2.3.9 | Planned | Build and test the ZFS modules against the selected kernel, then install and test on a disposable VM and pool replica; publish without the Experimental label only after the listed functions pass. |
 | After `26.0.2` | Installable package releases | Planned | Publish only after package and upgrade validation. |
 
 ## 26.0.0 source checkpoint
@@ -54,15 +54,21 @@ apply its cleanup after the NVIDIA catch-up.
   branch. The integration branch includes it; neither source-only tag does.
 - [ ] Merge the cleanup after `26.0.1`, preserving database upgrade history
   needed to import the deployed configuration.
+- [ ] Integrate OpenZFS **2.3.9** from the separate
+  [`custom/25.04-openzfs-2.3.9`](https://github.com/pi0n00r/truenas-scale-build/tree/custom/25.04-openzfs-2.3.9)
+  branch into the exact `26.0.2` source lock. Build and check production and
+  debug modules against the selected kernel; verify the installed ZFS version.
 - [ ] Build the first geNASis ISO in a disposable VM from the exact release
   source lock; record its hash and boot result.
 - [ ] Test configuration restore, pool replica import, CA and SED management,
   Apps, VM operation, SSH keys, SMB and NFS settings, and the management API
   against the currently deployed 25.04.2.6 behavior.
 - [ ] Keep pool feature upgrades manual and do not enable flags beyond the
-  25.04.2.6 rollback ceiling during qualification.
+  25.04.2.6 rollback ceiling during qualification. Check the feature set on
+  a newly created test pool as well as import of the pool replica.
 - [ ] Publish `26.0.2` without the Experimental label only after the ISO and
   feature checks pass. Follow with package releases after validation.
 
-Debian 13 and OpenZFS 2.3.9 remain separately tracked source branches. They
-must not silently change this release sequence or enable pool feature flags.
+Debian 13 remains a separate source branch and is not a `26.0.2` gate.
+OpenZFS 2.3.9 is a required `26.0.2` gate; adopting its code does not authorize
+an automatic pool feature upgrade.

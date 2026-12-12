@@ -30,9 +30,9 @@ disposable environment. See the
 feature scope, and remaining gates.
 
 The next planned source release, `26.0.1`, will bring forward the 25.10 NVIDIA
-implementation. The separately committed Kubernetes migration cleanup follows
-in `26.0.2`, which is planned as the first ISO release after installation
-validation. Neither source-only release should be used as an installer.
+implementation. The separately committed Kubernetes migration cleanup and
+OpenZFS 2.3.9 follow in `26.0.2`, the first planned ISO release after
+installation validation. Neither source-only release should be used as an installer.
 Progress and release gates are recorded in the [project tracker](TRACKER.md).
 
 ## Components
