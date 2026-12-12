@@ -14,7 +14,7 @@ item requires a source revision and a recorded result; a plan is not a pass.
 | --- | --- | --- | --- |
 | `26.0.0` | Source tarballs only; no NVIDIA extension or ISO | [Published Experimental prerelease](https://github.com/pi0n00r/genasis/releases/tag/26.0.0) | Pinned source, archive contents, and published SHA-256 checksum checked. |
 | `26.0.1` | Source tarball only, with NVIDIA 580.173.02 open kernel modules and Linux 6.12.33 | [Published Experimental prerelease](https://github.com/pi0n00r/genasis/releases/tag/26.0.1) | Pinned sources, extension contents, archive, and published checksum checked. |
-| `26.0.2` | First ISO, including Kubernetes cleanup and OpenZFS 2.3.9 | [Integration candidate](https://github.com/pi0n00r/truenas-scale-build/tree/nc/26-0-2-integration-20261212); `.1` installed, `.2` image build running, `.3` full SED UI source locked | Qualify the kernel, its modules, installation, and pool replica; publish without the Experimental label only after the listed functions pass. |
+| `26.0.2` | First ISO, including Kubernetes cleanup and OpenZFS 2.3.9 | [Integration candidate](https://github.com/pi0n00r/truenas-scale-build/tree/nc/26-0-2-integration-20261212); `.1` installed, `.2` built, `.3` full SED UI build running | Qualify the kernel, its modules, installation, and pool replica; publish without the Experimental label only after the listed functions pass. |
 | After `26.0.2` | Installable package releases | Planned | Publish only after package and upgrade validation. |
 | `26.1.0` | Debian 13 (Trixie) base | Planned | Build and boot a Trixie-based installer, then pass configuration restore, storage, sharing, Apps, VM, update, and recovery checks on a disposable system. |
 | `27` — Happy Harp | Possible successor to Golden Gate | Conditional plan only | Proceed only if TrueNAS 27 source is available and its features are compatible with an independently maintained geNASis fork. |
@@ -167,6 +167,18 @@ No GPU runtime qualification is implied by a successful build in a VM.
   commit `53ed1018350ffccd65e67a12f6918245dbd2e4ae` and build lock
   `939418884f121c2804d8c1c287a49f2032b6a710` identify the `.3` candidate.
   Its image build, runtime UI, and installer still require readback.
+- The `.2` checkpoint at build lock `288a7bd7e47ed24ac5781eace7abd5101d5138c5`
+  built its packages, update image, and ISO with exit status 0. SHA-256
+  readback passed for the ISO
+  `42d9ce56976fe8585e95c833dd6e6de300497004ca9d30b2a4e32bc8619ab53e`
+  and update image
+  `df58ea9f419f6a85fdb47b605081cb09d89c0e22dea4f2eb69f42bef1ed4c9f0`.
+  It is a build checkpoint, not the final SED UI candidate.
+- The production kernel package contains IPMI handler, system interface,
+  device interface, SSIF, watchdog, and poweroff modules; the selected kernel
+  enables enclosure services and SCSI SES. The package set builds
+  `python3-ixhardware`. This is source/package evidence only; BMC, chassis,
+  sensor, and drive-bay behavior on the physical Mini R remains untested.
 
 Configuration restore, a deployed-pool replica, Apps, VM, sharing, CA and SED
 operations, the physical Mini R path, and the `.3` image remain release gates.
