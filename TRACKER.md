@@ -114,11 +114,11 @@ No GPU runtime qualification is implied by a successful build in a VM.
   passed `git fsck`; all archived files passed SHA-256 readback. This
   supplements the earlier source and build-input archives; an offline installer
   build is still unproven.
-- [ ] Verify production and debug ZFS modules against the selected kernel and
+- [x] Verify production and debug ZFS modules against the selected kernel and
   the installed ZFS version.
 - [x] Prepare a stopped disposable install VM and verify the official
   25.04.2.6 ISO checksum for baseline pool and configuration tests.
-- [ ] Build the first geNASis ISO in a disposable VM from the exact release
+- [x] Build the first geNASis ISO in a disposable VM from the exact release
   source lock; record its hash and boot result.
 - [ ] Test configuration restore, pool replica import, CA and SED management,
   Apps, VM operation, SSH keys, SMB and NFS settings, and the management API
@@ -129,9 +129,10 @@ No GPU runtime qualification is implied by a successful build in a VM.
   Verify that the selected kernel and installed packages provide the required
   IPMI, SES, and storage drivers. A VM-only pass cannot close this gate;
   compare the candidate with the physical appliance before claiming support.
-- [ ] Keep pool feature upgrades manual and do not enable flags beyond the
-  25.04.2.6 rollback ceiling during qualification. Check the feature set on
-  a newly created test pool as well as import of the pool replica.
+- [x] Compare a newly created test pool with the deployed 25.04.2.6 pool
+  feature set; do not run a pool feature upgrade.
+- [ ] Import a deployed-pool replica without upgrading its features and
+  confirm the manual upgrade control remains available.
 - [ ] Publish `26.0.2` without the Experimental label only after the ISO and
   feature checks pass. Follow with package releases after validation.
 
@@ -194,16 +195,34 @@ No GPU runtime qualification is implied by a successful build in a VM.
   Middleware integration commit `85eb2e89280df89d3138506a7e281394b3865e0e`
   and build lock `82ab8a3c74f8df30c1f11335c81edc4120427d71` identify
   `.4`. Its source preflight verified all 40 package revisions and the fork
-  payload; the image build and runtime feature probes are pending.
+  payload. The package, update-image, and ISO stages completed. The ISO
+  SHA-256 is `9163befa06618fb3c5a9b53f7d11dad144cd40fe4c3e22f4eed55552603dbeba`;
+  its transferred copy passed checksum readback. A fresh disposable VM installed
+  and booted `.4` with kernel `6.12.113-production+truenas` and matching ZFS
+  userspace/module `2.3.9-1`.
+- The `.4` Apps catalog synchronized and exposed the expected trains. A
+  disposable community app installed, reached RUNNING, and served HTTP 200
+  through its published port. This exercises catalog lookup, image pull,
+  deployment, and application response; broader Apps compatibility remains
+  part of the release gate.
+- A read-only feature comparison against the live 25.04.2.6 appliance found
+  exactly the same 44 feature names and GUIDs on every tested pool. The new
+  `.4` data pool had the same enabled/active state for all 44 as one deployed
+  data pool. The other deployed data pool differed only in whether block cloning
+  was already active. Both boot pools use `compatibility=grub2`; their feature
+  states differ, but the `.4` boot pool contains no feature outside the live
+  appliance's supported 44. No pool upgrade was run.
 - The production kernel package contains IPMI handler, system interface,
   device interface, SSIF, watchdog, and poweroff modules; the selected kernel
   enables enclosure services and SCSI SES. The package set builds
   `python3-ixhardware`. This is source/package evidence only; BMC, chassis,
   sensor, and drive-bay behavior on the physical Mini R remains untested.
 
-Configuration restore, a deployed-pool replica, Apps, VM, sharing, CA and SED
-operations, the physical Mini R path, and the `.4` image remain release gates.
-No production appliance or pool was changed during these checks.
+Configuration restore, a deployed-pool replica, VM, sharing, CA and SED
+operations, broader Apps compatibility, and the physical Mini R path remain
+release gates.
+No production appliance configuration or pool feature flags were changed.
+Only the requested source archive under `/mnt/radish/backup/genasis` was updated.
 
 ## 26.1.0 Debian 13 base
 
