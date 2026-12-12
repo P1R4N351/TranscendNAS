@@ -13,8 +13,8 @@ item requires a source revision and a recorded result; a plan is not a pass.
 | Release | Deliverable | State | Release gate |
 | --- | --- | --- | --- |
 | `26.0.0` | Source tarballs only; no NVIDIA extension or ISO | In progress | Publish as **Experimental** and prerelease after the pinned source and archive checks pass. |
-| `26.0.1` | Source tarballs only, with the 25.10 NVIDIA path | Planned | Build and check the open kernel module driver against the selected kernel and supported GPU; publish as **Experimental** and prerelease. |
-| `26.0.2` | First ISO, including the separate Kubernetes migration cleanup and OpenZFS 2.3.9 | Planned | Build and test the ZFS modules against the selected kernel, then install and test on a disposable VM and pool replica; publish without the Experimental label only after the listed functions pass. |
+| `26.0.1` | Source tarballs only, with the 25.10 NVIDIA path | Planned | Pin the kernel and headers used for its driver check; publish as **Experimental** and prerelease. |
+| `26.0.2` | First ISO, including Kubernetes cleanup and OpenZFS 2.3.9 | Planned | Qualify the kernel, its modules, installation, and pool replica; publish without the Experimental label only after the listed functions pass. |
 | After `26.0.2` | Installable package releases | Planned | Publish only after package and upgrade validation. |
 
 ## 26.0.0 source checkpoint
@@ -41,8 +41,9 @@ apply its cleanup after the NVIDIA catch-up.
 ## 26.0.1 NVIDIA catch-up
 
 - [ ] Port the 25.10 open kernel module NVIDIA approach onto the selected
-  geNASis kernel and package set. Check the GPU architecture boundary and
-  container runtime integration.
+  geNASis kernel and package set. Pin the kernel source, headers, and ABI used
+  for that check. Check the GPU architecture boundary and container runtime
+  integration.
 - [ ] Build and inspect the driver extension in a disposable environment.
 - [ ] Pin and publish source-only archives and checksums as an Experimental
   prerelease. Do not attach an ISO or installable packages.
@@ -54,10 +55,17 @@ apply its cleanup after the NVIDIA catch-up.
   branch. The integration branch includes it; neither source-only tag does.
 - [ ] Merge the cleanup after `26.0.1`, preserving database upgrade history
   needed to import the deployed configuration.
+- [ ] Compare the pinned 25.04.2.6 kernel with the 25.10.x kernel candidate;
+  select and lock the kernel source, production and debug headers, and package
+  revisions for `26.0.2`. Record the reason for the selected version.
+- [ ] Build production and debug kernels and dependent out-of-tree modules,
+  including ZFS, SCST, and the selected NVIDIA driver. Verify package
+  dependencies, module ABI, initramfs, bootloader, and a clean boot before
+  promoting the source lock.
 - [ ] Integrate OpenZFS **2.3.9** from the separate
   [`custom/25.04-openzfs-2.3.9`](https://github.com/pi0n00r/truenas-scale-build/tree/custom/25.04-openzfs-2.3.9)
-  branch into the exact `26.0.2` source lock. Build and check production and
-  debug modules against the selected kernel; verify the installed ZFS version.
+  branch into the exact `26.0.2` source lock. Verify production and debug
+  modules against the selected kernel and the installed ZFS version.
 - [ ] Build the first geNASis ISO in a disposable VM from the exact release
   source lock; record its hash and boot result.
 - [ ] Test configuration restore, pool replica import, CA and SED management,
