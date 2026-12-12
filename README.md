@@ -44,13 +44,13 @@ Golden Gate 26.0.2 includes the Kubernetes migration cleanup, OpenZFS
 
 | Component | Role |
 | --- | --- |
-| [Build recipe](scale-build) | Pins the exact source revisions and assembles packages, updates, and an installer image. The git submodule records the selected build-recipe commit. |
+| [Build recipe](https://github.com/pi0n00r/truenas-scale-build) | Pins the exact source revisions and assembles packages, updates, and an installer image. The git submodule records the selected build-recipe commit. |
 | [Middleware](https://github.com/pi0n00r/truenas-middleware) | Storage and system services; its exact commit is pinned by the build recipe. |
 | [WebUI](https://github.com/pi0n00r/truenas-webui) | Browser management interface; its exact commit is pinned by the build recipe. |
 | [Installer](https://github.com/pi0n00r/truenas-installer) | Installation paths, including the optional Nextcloud setting; its exact commit is pinned by the build recipe. |
-| [Container recipes](containers) | Optional application recipes. This submodule is separate from the installer image. |
+| [Container recipes](https://github.com/pi0n00r/containers) | Optional application recipes. This submodule is separate from the installer image. |
 
-The build recipe's [fork source lock](scale-build/conf/fork-source-lock.toml)
+The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/21de4f9f44062006332af20298db2f57cea059af/conf/fork-source-lock.toml)
 records the three modified component commits. Its shipped source manifest and
 revision check pin the other package sources. The two submodule commits in
 this repository are the top-level checkpoint; changing either requires an
@@ -69,7 +69,7 @@ not publish an update image; the ISO is for fresh installation. Pool feature
 upgrades remain an explicit choice in the management interface.
 
 To build from source, use a disposable Debian build VM. First read the
-[build prerequisites](scale-build/README.md#build-environment), then:
+[build prerequisites](https://github.com/pi0n00r/truenas-scale-build/blob/21de4f9f44062006332af20298db2f57cea059af/README.md#build-environment), then:
 
 ```sh
 git clone https://github.com/pi0n00r/genasis.git
@@ -82,7 +82,7 @@ make verify
 verify` checks that the submodules are at their recorded commits, then checks
 the build recipe's fork payload and source revisions. Build commands and
 resource requirements are documented in the
-[build recipe](scale-build/README.md#build-environment). No pool feature upgrade
+[build recipe](https://github.com/pi0n00r/truenas-scale-build/blob/21de4f9f44062006332af20298db2f57cea059af/README.md#build-environment). No pool feature upgrade
 is part of this workflow.
 
 ## Nextcloud integration
@@ -109,8 +109,7 @@ Golden Gate's **Optimize for Nextcloud** choice is for a fresh installation
 whose user home folders are owned by Nextcloud. That ownership can stop SSH
 key sign-in under the usual ownership checks. The choice relaxes those checks
 and defaults to **No**. It is also available as `--nextcloud` for scripted
-installation. The [build recipe's integration notes](scale-build/README.md#nextcloud-integration)
-explain the setting. Golden Gate's NFS defaults apply to every installation,
+installation. Golden Gate's NFS defaults apply to every installation,
 regardless of this choice.
 
 ## License
