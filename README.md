@@ -9,10 +9,21 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 
 <sub><em>Planet Forbidden.</em></sub>
 
-geNASis is an independent storage appliance project. It is not affiliated
-with, endorsed by, or supported by iXsystems or the official TrueNAS project.
-References to TrueNAS identify source provenance. Inherited branding is
-temporary and pending removal.
+**An independent, source-pinned storage appliance project.**
+
+Build Golden Gate from the shipped TrueNAS SCALE 25.04.2.6 source, carry forward
+the controls we need, and keep the source and build inputs under our own control.
+The current release is an **Experimental source checkpoint**, with no installer
+or installable package yet.
+
+[![Release](https://img.shields.io/badge/release-26.0.0%20Experimental-orange)](https://github.com/pi0n00r/genasis/releases/tag/26.0.0)
+[![Artifact](https://img.shields.io/badge/artifact-source%20only-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.0.0)
+
+[Status](#golden-gate-status) | [Components](#components) | [Quick start](#quick-start) | [Nextcloud integration](#nextcloud-integration) | [License](#license)
+
+geNASis is not affiliated with, endorsed by, or supported by iXsystems or the
+official TrueNAS project. References to TrueNAS identify source provenance.
+Inherited branding is temporary and pending removal.
 
 This repository is the project's entry point. It pins the build recipe, which
 in turn pins the middleware, WebUI, installer, and remaining sources needed to
@@ -20,6 +31,13 @@ assemble Golden Gate. The container recipes are included as a separate,
 optional component. Each component keeps its own upstream history and license.
 
 ## Golden Gate status
+
+| Item | Current state |
+| --- | --- |
+| Published release | [`26.0.0` Experimental](https://github.com/pi0n00r/genasis/releases/tag/26.0.0), source only |
+| Build base | Shipped TrueNAS SCALE 25.04.2.6 source |
+| Next checkpoint | `26.0.1` NVIDIA open-module source, pending build verification |
+| First planned installer | `26.0.2`, gated on installation and feature tests |
 
 The [experimental `26.0.0` source release](https://github.com/pi0n00r/genasis/releases/tag/26.0.0)
 starts from the shipped TrueNAS SCALE 25.04.2.6 source.
@@ -52,7 +70,7 @@ revision check pin the other package sources. The two submodule commits in
 this repository are the top-level checkpoint; changing either requires an
 explicit commit here.
 
-## Prepare and inspect
+## Quick start
 
 Use a disposable Debian build VM. First read the
 [build prerequisites](scale-build/README.md#build-environment), then:

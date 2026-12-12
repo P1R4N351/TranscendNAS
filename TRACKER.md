@@ -60,6 +60,11 @@ apply its cleanup after the NVIDIA catch-up.
 - [ ] Pin and publish source-only archives and checksums as an Experimental
   prerelease. Do not attach an ISO or installable packages.
 
+The open NVIDIA kernel modules target Turing and newer GPUs, per
+[NVIDIA's driver guide](https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/610/kernel-modules.html).
+Older NVIDIA architectures are outside this source checkpoint's support claim.
+No GPU runtime qualification is implied by a successful build in a VM.
+
 ## 26.0.2 first installer
 
 - [x] Keep Kubernetes migration cleanup on its own
