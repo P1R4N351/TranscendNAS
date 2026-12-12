@@ -12,7 +12,7 @@ item requires a source revision and a recorded result; a plan is not a pass.
 
 | Release | Deliverable | State | Release gate |
 | --- | --- | --- | --- |
-| `26.0.0` | Source tarballs only; no NVIDIA extension or ISO | In progress | Publish as **Experimental** and prerelease after the pinned source and archive checks pass. |
+| `26.0.0` | Source tarballs only; no NVIDIA extension or ISO | [Published Experimental prerelease](https://github.com/pi0n00r/genasis/releases/tag/26.0.0) | Pinned source, archive contents, and published SHA-256 checksum checked. |
 | `26.0.1` | Source tarballs only, with the 25.10 NVIDIA path | Planned | Pin the kernel and headers used for its driver check; publish as **Experimental** and prerelease. |
 | `26.0.2` | First ISO, including Kubernetes cleanup and OpenZFS 2.3.9 | Planned | Qualify the kernel, its modules, installation, and pool replica; publish without the Experimental label only after the listed functions pass. |
 | After `26.0.2` | Installable package releases | Planned | Publish only after package and upgrade validation. |
@@ -25,14 +25,18 @@ item requires a source revision and a recorded result; a plan is not a pass.
   [`custom/25.04-retire-legacy-nvidia`](https://github.com/pi0n00r/truenas-scale-build/tree/custom/25.04-retire-legacy-nvidia)
   branch. The 25.10 NVIDIA implementation is reserved for `26.0.1`.
 - [x] Build all 40 pinned packages in a disposable VM; source revision checks
-  passed. The update image is being rebuilt as an internal check, with ISO
-  generation disabled.
+  passed. The internal update-image build exited successfully and its checksum
+  matched. ISO generation stayed disabled.
 - [x] Pin this source checkpoint in the geNASis umbrella repository and verify
   that its submodules and fork lock resolve to the recorded commits.
-- [ ] Create source archives, inspect their contents, and publish SHA-256
-  checksums. Exclude built packages, update images, and ISOs from this release.
-- [ ] Publish the `26.0.0` GitHub release as Experimental/prerelease and read
-  back the tag, assets, checksums, and release label.
+- [x] Create the source archive, inspect all 210 entries, and publish its
+  SHA-256 checksum (`cc1d281a21cecbfaf1dfb9a064f4e9918ce4e8d7be985647ab9c46ecb460523d`).
+  It contains no built package, update image, or ISO.
+- [x] Publish the [`26.0.0` GitHub release](https://github.com/pi0n00r/genasis/releases/tag/26.0.0)
+  as Experimental/prerelease. The remote tag resolves to umbrella commit
+  `4937e1f9a3b33ea32ad853f4b5d7bb358a5e039a`, with build recipe
+  `390a708091b34607a7d3b0b1d1be1fb3c5c98ed8`. Both uploaded assets were
+  downloaded; `SHA256SUMS` verified the published tarball.
 
 This source is not an installer qualification. The Kubernetes-to-Docker
 migration code remains in the `26.0.0` source lock, so the release sequence can

@@ -21,7 +21,8 @@ optional component. Each component keeps its own upstream history and license.
 
 ## Golden Gate status
 
-Release `26.0.0` starts from the shipped TrueNAS SCALE 25.04.2.6 source.
+The [experimental `26.0.0` source release](https://github.com/pi0n00r/genasis/releases/tag/26.0.0)
+starts from the shipped TrueNAS SCALE 25.04.2.6 source.
 It is **experimental source only**, with the legacy NVIDIA extension removed.
 It contains no ISO or installable package. Installation, configuration import,
 pool import, updates, recovery, and feature parity still need testing in a
