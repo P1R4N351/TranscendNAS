@@ -111,7 +111,7 @@ No GPU runtime qualification is implied by a successful build in a VM.
   branch into the exact `26.0.2` source lock.
 - [x] Archive and read back the exact candidate kernel, OpenZFS, middleware,
   build-recipe, and umbrella source trees independently. The five bare repositories
-  passed `git fsck`; all 125 archived files passed SHA-256 readback. This
+  passed `git fsck`; all archived files passed SHA-256 readback. This
   supplements the earlier source and build-input archives; an offline installer
   build is still unproven.
 - [ ] Verify production and debug ZFS modules against the selected kernel and
