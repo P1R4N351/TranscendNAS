@@ -7,7 +7,7 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 
 # geNASis
 
-<sub>Golden Gate — Planet Forbidden.</sub>
+<sub><em>Planet Forbidden.</em></sub>
 
 geNASis is an independent storage appliance project. It is not affiliated
 with, endorsed by, or supported by iXsystems or the official TrueNAS project.
