@@ -13,10 +13,13 @@ item requires a source revision and a recorded result; a plan is not a pass.
 | Release | Deliverable | State | Release gate |
 | --- | --- | --- | --- |
 | `26.0.0` | Source tarballs only; no NVIDIA extension or ISO | [Published Experimental prerelease](https://github.com/pi0n00r/genasis/releases/tag/26.0.0) | Pinned source, archive contents, and published SHA-256 checksum checked. |
-| `26.0.1` | Source tarballs only, with the 25.10 NVIDIA path | Planned | Pin the kernel and headers used for its driver check; publish as **Experimental** and prerelease. |
+| `26.0.1` | Source tarballs only, with NVIDIA 580.173.02 open kernel modules and Linux 6.12.33 | Source staged; isolated build running | Pin and inspect the kernel and headers used for the driver check; publish as **Experimental** and prerelease. |
 | `26.0.2` | First ISO, including Kubernetes cleanup and OpenZFS 2.3.9 | Planned | Qualify the kernel, its modules, installation, and pool replica; publish without the Experimental label only after the listed functions pass. |
 | After `26.0.2` | Installable package releases | Planned | Publish only after package and upgrade validation. |
 | `26.1.0` | Debian 13 (Trixie) base | Planned | Build and boot a Trixie-based installer, then pass configuration restore, storage, sharing, Apps, VM, update, and recovery checks on a disposable system. |
+
+`26.0.3` is reserved for a necessary fix to the 26.0 line; it is not a planned
+feature or release gate.
 
 ## 26.0.0 source checkpoint
 
@@ -45,6 +48,10 @@ apply its cleanup after the NVIDIA catch-up.
 
 ## 26.0.1 NVIDIA catch-up
 
+- [x] Stage the 25.10 open module build path and pin the `release/25.10.0`
+  kernel source at commit `9d42ce647ccf2b27baa8c76f7f9465814a8cd7d4`
+  (Linux 6.12.33). This is the kernel shipped with 25.10.0, not a claimed
+  NVIDIA minimum; NVIDIA documents support for older kernels.
 - [ ] Port the 25.10 open kernel module NVIDIA approach onto the selected
   geNASis kernel and package set. Pin the kernel source, headers, and ABI used
   for that check. Check the GPU architecture boundary and container runtime
