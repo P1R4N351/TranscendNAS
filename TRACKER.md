@@ -14,7 +14,7 @@ item requires a source revision and a recorded result; a plan is not a pass.
 | --- | --- | --- | --- |
 | `26.0.0` | Source tarballs only; no NVIDIA extension or ISO | [Published Experimental prerelease](https://github.com/pi0n00r/genasis/releases/tag/26.0.0) | Pinned source, archive contents, and published SHA-256 checksum checked. |
 | `26.0.1` | Source tarball only, with NVIDIA 580.173.02 open kernel modules and Linux 6.12.33 | [Published Experimental prerelease](https://github.com/pi0n00r/genasis/releases/tag/26.0.1) | Pinned sources, extension contents, archive, and published checksum checked. |
-| `26.0.2` | First ISO, including Kubernetes cleanup and OpenZFS 2.3.9 | [Integration candidate](https://github.com/pi0n00r/truenas-scale-build/tree/nc/26-0-2-integration-20261212); `.1` installed, `.2` UI parity build running | Qualify the kernel, its modules, installation, and pool replica; publish without the Experimental label only after the listed functions pass. |
+| `26.0.2` | First ISO, including Kubernetes cleanup and OpenZFS 2.3.9 | [Integration candidate](https://github.com/pi0n00r/truenas-scale-build/tree/nc/26-0-2-integration-20261212); `.1` installed, `.2` image build running, `.3` full SED UI source locked | Qualify the kernel, its modules, installation, and pool replica; publish without the Experimental label only after the listed functions pass. |
 | After `26.0.2` | Installable package releases | Planned | Publish only after package and upgrade validation. |
 | `26.1.0` | Debian 13 (Trixie) base | Planned | Build and boot a Trixie-based installer, then pass configuration restore, storage, sharing, Apps, VM, update, and recovery checks on a disposable system. |
 | `27` — Happy Harp | Possible successor to Golden Gate | Conditional plan only | Proceed only if TrueNAS 27 source is available and its features are compatible with an independently maintained geNASis fork. |
@@ -158,14 +158,18 @@ No GPU runtime qualification is implied by a successful build in a VM.
   the deployed pool or authorize a feature upgrade.
 - Browser login and the Certificate Authority page worked on `.1`. Its
   Self-Encrypting Drive card was hidden in Community Edition by a WebUI gate.
-  The WebUI release branch now pins `771b3fdd3b96b3ec2e264570d3c23dcb84411a09`,
-  exposing that existing card and the staged directory service authentication
+  The `.2` WebUI release branch at `771b3fdd3b96b3ec2e264570d3c23dcb84411a09`
+  exposes the global SED card and the staged directory service authentication
   and NFS snapshot controls. Build lock
-  `288a7bd7e47ed24ac5781eace7abd5101d5138c5` identifies the `.2` rebuild;
-  its runtime UI and installer still require readback.
+  `288a7bd7e47ed24ac5781eace7abd5101d5138c5` identifies that rebuild.
+  Inspection also found two Community Edition gates hiding per-disk SED
+  settings. The dedicated SED branch now includes those fixes; WebUI release
+  commit `53ed1018350ffccd65e67a12f6918245dbd2e4ae` and build lock
+  `939418884f121c2804d8c1c287a49f2032b6a710` identify the `.3` candidate.
+  Its image build, runtime UI, and installer still require readback.
 
 Configuration restore, a deployed-pool replica, Apps, VM, sharing, CA and SED
-operations, the physical Mini R path, and the `.2` image remain release gates.
+operations, the physical Mini R path, and the `.3` image remain release gates.
 No production appliance or pool was changed during these checks.
 
 ## 26.1.0 Debian 13 base
