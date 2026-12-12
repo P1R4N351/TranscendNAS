@@ -14,7 +14,7 @@ item requires a source revision and a recorded result; a plan is not a pass.
 | --- | --- | --- | --- |
 | `26.0.0` | Source tarballs only; no NVIDIA extension or ISO | [Published Experimental prerelease](https://github.com/pi0n00r/genasis/releases/tag/26.0.0) | Pinned source, archive contents, and published SHA-256 checksum checked. |
 | `26.0.1` | Source tarball only, with NVIDIA 580.173.02 open kernel modules and Linux 6.12.33 | [Published Experimental prerelease](https://github.com/pi0n00r/genasis/releases/tag/26.0.1) | Pinned sources, extension contents, archive, and published checksum checked. |
-| `26.0.2` | First ISO, including Kubernetes cleanup and OpenZFS 2.3.9 | [Integration candidate](https://github.com/pi0n00r/truenas-scale-build/tree/nc/26-0-2-integration-20261212); package build running | Qualify the kernel, its modules, installation, and pool replica; publish without the Experimental label only after the listed functions pass. |
+| `26.0.2` | First ISO, including Kubernetes cleanup and OpenZFS 2.3.9 | [Integration candidate](https://github.com/pi0n00r/truenas-scale-build/tree/nc/26-0-2-integration-20261212); `.1` installed, `.2` UI parity build running | Qualify the kernel, its modules, installation, and pool replica; publish without the Experimental label only after the listed functions pass. |
 | After `26.0.2` | Installable package releases | Planned | Publish only after package and upgrade validation. |
 | `26.1.0` | Debian 13 (Trixie) base | Planned | Build and boot a Trixie-based installer, then pass configuration restore, storage, sharing, Apps, VM, update, and recovery checks on a disposable system. |
 | `27` — Happy Harp | Possible successor to Golden Gate | Conditional plan only | Proceed only if TrueNAS 27 source is available and its features are compatible with an independently maintained geNASis fork. |
@@ -134,6 +134,39 @@ No GPU runtime qualification is implied by a successful build in a VM.
   a newly created test pool as well as import of the pool replica.
 - [ ] Publish `26.0.2` without the Experimental label only after the ISO and
   feature checks pass. Follow with package releases after validation.
+
+### Disposable validation readback, 2026-12-12
+
+- The `.1` candidate at build lock `131252759a6e38b68bcb5e32d31afb682b1274ee`
+  built 16 packages, an update image, and an ISO with exit status 0. The ISO
+  SHA-256 was `5162caa0ea070372e401462be70d5d2461740720f1778f744fef1d8ebbf03db4`.
+  Its copy on the VM host passed a second checksum readback.
+- The `.1` ISO booted and installed on a disposable VM. The installed kernel
+  booted as `6.12.113-production+truenas`; ZFS userspace and loaded module both
+  reported `2.3.9-1`. Production and debug ZFS package modules reported the
+  matching kernel variants in their module metadata. A default install rendered
+  `StrictModes yes`; the explicit Nextcloud selection rendered `StrictModes no`.
+  The factory NFS settings showed non-root mounts, NFSv3/v4, and fixed
+  mountd/statd/lockd ports `892/662/4045`.
+- A new disposable pool was online. The supported WebSocket management API
+  authenticated, read version and pools, created a dataset, and read it back.
+  The official 25.04.2.6 installer reported ZFS `2.3.0-1` and its 44 supported
+  pool features included every feature enabled on the new `.1` pool. An official
+  25.04.2.6 disposable installation imported a PVE snapshot clone of that pool
+  **read-only**, reported it online without errors, read the dataset, and
+  exported it. This checks the test pool only; it does not qualify a replica of
+  the deployed pool or authorize a feature upgrade.
+- Browser login and the Certificate Authority page worked on `.1`. Its
+  Self-Encrypting Drive card was hidden in Community Edition by a WebUI gate.
+  The WebUI release branch now pins `771b3fdd3b96b3ec2e264570d3c23dcb84411a09`,
+  exposing that existing card and the staged directory service authentication
+  and NFS snapshot controls. Build lock
+  `288a7bd7e47ed24ac5781eace7abd5101d5138c5` identifies the `.2` rebuild;
+  its runtime UI and installer still require readback.
+
+Configuration restore, a deployed-pool replica, Apps, VM, sharing, CA and SED
+operations, the physical Mini R path, and the `.2` image remain release gates.
+No production appliance or pool was changed during these checks.
 
 ## 26.1.0 Debian 13 base
 
