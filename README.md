@@ -37,19 +37,8 @@ optional component. Each component keeps its own upstream history and license.
 | Build base | Shipped TrueNAS SCALE 25.04.2.6 source |
 | Kernel and storage | Linux 6.12.113 and OpenZFS 2.3.9 |
 
-Golden Gate 26.0.2 includes the separate Kubernetes migration cleanup,
-OpenZFS 2.3.9, and NVIDIA's 580.173.02 open kernel module build path. A fresh
-installation and an in-place upgrade from 25.04.2.6 passed isolated-system
-checks for boot, configuration retention, pool access without a feature upgrade,
-Apps, virtual machines, certificate authorities, and management APIs. Physical
-SED, GPU, IPMI, enclosure, and appliance-specific hardware operation require
-hardware validation. See the [build record](scale-build/GOLDEN-GATE.md) and
-[tracker](TRACKER.md).
-
-geNASis 27, codenamed **Happy Harp**, is a conditional plan. It proceeds only
-if TrueNAS 27 source is available and its features are compatible with this
-independent fork. Otherwise Golden Gate remains the maintained line, with
-relevant fixes backported to it.
+Golden Gate 26.0.2 includes the Kubernetes migration cleanup, OpenZFS
+2.3.9, and NVIDIA's 580.173.02 open kernel module build path.
 
 ## Components
 
