@@ -14,7 +14,7 @@ item requires a source revision and a recorded result; a plan is not a pass.
 | --- | --- | --- | --- |
 | `26.0.0` | Source tarballs only; no NVIDIA extension or ISO | [Published Experimental prerelease](https://github.com/pi0n00r/genasis/releases/tag/26.0.0) | Pinned source, archive contents, and published SHA-256 checksum checked. |
 | `26.0.1` | Source tarball only, with NVIDIA 580.173.02 open kernel modules and Linux 6.12.33 | [Published Experimental prerelease](https://github.com/pi0n00r/genasis/releases/tag/26.0.1) | Pinned sources, extension contents, archive, and published checksum checked. |
-| `26.0.2` | First ISO, including Kubernetes cleanup and OpenZFS 2.3.9 | Planned | Qualify the kernel, its modules, installation, and pool replica; publish without the Experimental label only after the listed functions pass. |
+| `26.0.2` | First ISO, including Kubernetes cleanup and OpenZFS 2.3.9 | [Integration candidate](https://github.com/pi0n00r/truenas-scale-build/tree/nc/26-0-2-integration-20261212); package build running | Qualify the kernel, its modules, installation, and pool replica; publish without the Experimental label only after the listed functions pass. |
 | After `26.0.2` | Installable package releases | Planned | Publish only after package and upgrade validation. |
 | `26.1.0` | Debian 13 (Trixie) base | Planned | Build and boot a Trixie-based installer, then pass configuration restore, storage, sharing, Apps, VM, update, and recovery checks on a disposable system. |
 
@@ -89,19 +89,25 @@ No GPU runtime qualification is implied by a successful build in a VM.
 - [x] Keep Kubernetes migration cleanup on its own
   [`custom/25.04-remove-k8s-migration`](https://github.com/pi0n00r/truenas-middleware/tree/custom/25.04-remove-k8s-migration)
   branch. The integration branch includes it; neither source-only tag does.
-- [ ] Merge the cleanup after `26.0.1`, preserving database upgrade history
-  needed to import the deployed configuration.
-- [ ] Compare the pinned 25.04.2.6 kernel with the 25.10.x kernel candidate;
-  select and lock the kernel source, production and debug headers, and package
-  revisions for `26.0.2`. Record the reason for the selected version.
+- [x] Integrate the cleanup after `26.0.1` in the candidate source lock,
+  preserving database upgrade history needed to import the deployed
+  configuration. Runtime configuration restore remains an acceptance gate.
+- [x] Compare the pinned 25.04.2.6 kernel with the 25.10.x kernel candidate;
+  select and lock the 25.10.8 Linux 6.12.113 source alongside OpenZFS 2.3.9.
+  This keeps the matching shipped kernel/ZFS pair and advances the 26.0.1
+  6.12.33 source within the same kernel line. The candidate lock is
+  `131252759a6e38b68bcb5e32d31afb682b1274ee`.
 - [ ] Build production and debug kernels and dependent out-of-tree modules,
   including ZFS, SCST, and the selected NVIDIA driver. Verify package
   dependencies, module ABI, initramfs, bootloader, and a clean boot before
   promoting the source lock.
-- [ ] Integrate OpenZFS **2.3.9** from the separate
+- [x] Integrate OpenZFS **2.3.9** from the separate
   [`custom/25.04-openzfs-2.3.9`](https://github.com/pi0n00r/truenas-scale-build/tree/custom/25.04-openzfs-2.3.9)
-  branch into the exact `26.0.2` source lock. Verify production and debug
-  modules against the selected kernel and the installed ZFS version.
+  branch into the exact `26.0.2` source lock.
+- [ ] Verify production and debug ZFS modules against the selected kernel and
+  the installed ZFS version.
+- [x] Prepare a stopped disposable install VM and verify the official
+  25.04.2.6 ISO checksum for baseline pool and configuration tests.
 - [ ] Build the first geNASis ISO in a disposable VM from the exact release
   source lock; record its hash and boot result.
 - [ ] Test configuration restore, pool replica import, CA and SED management,
