@@ -16,8 +16,8 @@ the controls we need, and keep the source and build inputs under our own control
 The current release is an **Experimental source checkpoint**, with no installer
 or installable package yet.
 
-[![Release](https://img.shields.io/badge/release-26.0.0%20Experimental-orange)](https://github.com/pi0n00r/genasis/releases/tag/26.0.0)
-[![Artifact](https://img.shields.io/badge/artifact-source%20only-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.0.0)
+[![Release](https://img.shields.io/badge/release-26.0.1%20Experimental-orange)](https://github.com/pi0n00r/genasis/releases/tag/26.0.1)
+[![Artifact](https://img.shields.io/badge/artifact-source%20only-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.0.1)
 
 [Status](#golden-gate-status) | [Components](#components) | [Quick start](#quick-start) | [Nextcloud integration](#nextcloud-integration) | [License](#license)
 
@@ -34,24 +34,23 @@ optional component. Each component keeps its own upstream history and license.
 
 | Item | Current state |
 | --- | --- |
-| Published release | [`26.0.0` Experimental](https://github.com/pi0n00r/genasis/releases/tag/26.0.0), source only |
+| Published release | [`26.0.1` Experimental](https://github.com/pi0n00r/genasis/releases/tag/26.0.1), source only |
 | Build base | Shipped TrueNAS SCALE 25.04.2.6 source |
-| Next checkpoint | `26.0.1` NVIDIA open-module source, pending build verification |
-| First planned installer | `26.0.2`, gated on installation and feature tests |
+| First planned installer | `26.0.2`, with Kubernetes cleanup and OpenZFS 2.3.9; gated on installation and feature tests |
 
-The [experimental `26.0.0` source release](https://github.com/pi0n00r/genasis/releases/tag/26.0.0)
-starts from the shipped TrueNAS SCALE 25.04.2.6 source.
-It is **experimental source only**, with the legacy NVIDIA extension removed.
-It contains no ISO or installable package. Installation, configuration import,
-pool import, updates, recovery, and feature parity still need testing in a
-disposable environment. See the
+The [experimental `26.0.1` source release](https://github.com/pi0n00r/genasis/releases/tag/26.0.1)
+starts from the shipped TrueNAS SCALE 25.04.2.6 source and brings forward
+NVIDIA's 580.173.02 open kernel module build path with the pinned 25.10.0
+Linux 6.12.33 kernel. Its packages and internal update image built in a
+disposable VM, and the NVIDIA extension contains five modules for that kernel.
+It is **experimental source only**: there is no ISO or installable package.
+GPU operation, installation, configuration import, pool import, updates,
+recovery, and feature parity still need testing. See the
 [Golden Gate build record](scale-build/GOLDEN-GATE.md) for the exact source lock,
 feature scope, and remaining gates.
 
-The next planned source release, `26.0.1`, will bring forward the 25.10 NVIDIA
-implementation. The separately committed Kubernetes migration cleanup and
-OpenZFS 2.3.9 follow in `26.0.2`, the first planned ISO release after
-installation validation. Neither source-only release should be used as an installer.
+The separately committed Kubernetes migration cleanup and OpenZFS 2.3.9 follow
+in `26.0.2`, the first planned ISO release after installation validation.
 Progress and release gates are recorded in the [project tracker](TRACKER.md).
 
 ## Components
@@ -100,7 +99,7 @@ or checking a whole folder instead of a short preview.
 | Choose | Who it is for |
 | --- | --- |
 | [Bridgette App](https://apps.nextcloud.com/apps/bridgette) | Most people who already use Nextcloud Assistant. It runs inside Nextcloud; a separate, full MCP server is usually more than they need. |
-| [Bridgette 1.12.x](https://github.com/pi0n00r/nextcloud-mcp-server/releases/tag/v1.12.20) | The **stable** standalone line for people who connect an assistant outside Nextcloud and prefer an established release. |
+| [Bridgette 1.12.x](https://github.com/pi0n00r/nextcloud-mcp-server/releases/tag/v1.12.21) | The **stable** standalone line for people who connect an assistant outside Nextcloud and prefer an established release. |
 | [Bridgette 2.x](https://github.com/pi0n00r/nextcloud-mcp-server/releases/tag/v2.13.0) | The **current** standalone line for people who want its newer capabilities. |
 
 The standalone lines offer **Personal Edition (PE)** for one person's account
