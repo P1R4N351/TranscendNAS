@@ -18,7 +18,7 @@ control. **26.0.2 is the first installer release.**
 [![Release](https://img.shields.io/badge/release-26.0.2-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.0.2)
 [![Installer](https://img.shields.io/badge/installer-ISO-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.0.2)
 
-[Status](#golden-gate-status) | [Components](#components) | [Quick start](#quick-start) | [Nextcloud integration](#nextcloud-integration) | [License](#license)
+[Status](#golden-gate-status) | [Components](#components) | [Quick start](#quick-start) | [Nextcloud integration](#nextcloud-integration) | [OEM integration](#oem-integration) | [License](#license)
 
 geNASis is not affiliated with, endorsed by, or supported by iXsystems or the
 official TrueNAS project. References to TrueNAS identify source provenance.
@@ -111,6 +111,13 @@ key sign-in under the usual ownership checks. The choice relaxes those checks
 and defaults to **No**. It is also available as `--nextcloud` for scripted
 installation. Golden Gate's NFS defaults apply to every installation,
 regardless of this choice.
+
+## OEM integration
+
+Build NAS systems? To discuss commissioning an ARM64 port or another
+platform-specific geNASis integration, [open an issue](https://github.com/pi0n00r/genasis/issues/new)
+with a non-confidential summary and request a private follow-up. Please keep
+proprietary specifications and personal contact details out of the public issue.
 
 ## License
 
