@@ -14,7 +14,7 @@ item requires a source revision and a recorded result; a plan is not a pass.
 | --- | --- | --- | --- |
 | `26.0.0` | Source tarballs only; no NVIDIA extension or ISO | [Published Experimental prerelease](https://github.com/pi0n00r/genasis/releases/tag/26.0.0) | Pinned source, archive contents, and published SHA-256 checksum checked. |
 | `26.0.1` | Source tarball only, with NVIDIA 580.173.02 open kernel modules and Linux 6.12.33 | [Published Experimental prerelease](https://github.com/pi0n00r/genasis/releases/tag/26.0.1) | Pinned sources, extension contents, archive, and published checksum checked. |
-| `26.0.2` | First ISO, including Kubernetes cleanup and OpenZFS 2.3.9 | [Integration candidate](https://github.com/pi0n00r/truenas-scale-build/tree/nc/26-0-2-integration-20261212); `.1` installed, `.2` built, `.3` full SED UI build running | Qualify the kernel, its modules, installation, and pool replica; publish without the Experimental label only after the listed functions pass. |
+| `26.0.2` | First ISO, including Kubernetes cleanup and OpenZFS 2.3.9 | [Integration candidate](https://github.com/pi0n00r/truenas-scale-build/tree/nc/26-0-2-integration-20261212); `.3` installed, `.4` backend fix build running | Qualify the kernel, its modules, installation, and pool replica; publish without the Experimental label only after the listed functions pass. |
 | After `26.0.2` | Installable package releases | Planned | Publish only after package and upgrade validation. |
 | `26.1.0` | Debian 13 (Trixie) base | Planned | Build and boot a Trixie-based installer, then pass configuration restore, storage, sharing, Apps, VM, update, and recovery checks on a disposable system. |
 | `27` — Happy Harp | Possible successor to Golden Gate | Conditional plan only | Proceed only if TrueNAS 27 source is available and its features are compatible with an independently maintained geNASis fork. |
@@ -166,7 +166,7 @@ No GPU runtime qualification is implied by a successful build in a VM.
   settings. The dedicated SED branch now includes those fixes; WebUI release
   commit `53ed1018350ffccd65e67a12f6918245dbd2e4ae` and build lock
   `939418884f121c2804d8c1c287a49f2032b6a710` identify the `.3` candidate.
-  Its image build, runtime UI, and installer still require readback.
+  The `.3` image build, runtime UI, and installer passed the checks below.
 - The `.2` checkpoint at build lock `288a7bd7e47ed24ac5781eace7abd5101d5138c5`
   built its packages, update image, and ISO with exit status 0. SHA-256
   readback passed for the ISO
@@ -174,6 +174,27 @@ No GPU runtime qualification is implied by a successful build in a VM.
   and update image
   `df58ea9f419f6a85fdb47b605081cb09d89c0e22dea4f2eb69f42bef1ed4c9f0`.
   It is a build checkpoint, not the final SED UI candidate.
+- The `.3` checkpoint at build lock `939418884f121c2804d8c1c287a49f2032b6a710`
+  completed package, update-image, and ISO builds with exit status 0. ISO
+  SHA-256 `d2e7746a407fff004c8b6de52b6cd75e2f9ac635e360895bf726ba260b2d3a46`
+  and update SHA-256
+  `f9dd0f46ee6f260f0df9aa491910bfcd2a0d562976c8680485bcc2ec3c08e413`
+  passed a second readback after transfer to PVE. The fresh disposable VM 1903
+  installed and booted `.3`; it reports kernel `6.12.113-production+truenas`
+  and ZFS userspace/module `2.3.9-1`. A default install rendered `StrictModes yes`
+  and the factory NFS defaults remained independent of the Nextcloud choice.
+  Browser login worked. Community UI showed the SED advanced card and CA add
+  wizard; a disposable pool and dataset were created through middleware.
+  The installed state has a PVE `candidate-installed` snapshot.
+- Feature probes on `.3` found two backend edition gates behind the exposed UI:
+  creating an NFS export with `expose_snapshots=true` failed with the enterprise
+  license error, as did enabling `system.general.ds_auth`. The isolated
+  [`custom/25.04-open-nfs-ds-auth`](https://github.com/pi0n00r/truenas-middleware/tree/custom/25.04-open-nfs-ds-auth)
+  branch removes those gates while retaining NFS dataset-root validation.
+  Middleware integration commit `85eb2e89280df89d3138506a7e281394b3865e0e`
+  and build lock `82ab8a3c74f8df30c1f11335c81edc4120427d71` identify
+  `.4`. Its source preflight verified all 40 package revisions and the fork
+  payload; the image build and runtime feature probes are pending.
 - The production kernel package contains IPMI handler, system interface,
   device interface, SSIF, watchdog, and poweroff modules; the selected kernel
   enables enclosure services and SCSI SES. The package set builds
@@ -181,7 +202,7 @@ No GPU runtime qualification is implied by a successful build in a VM.
   sensor, and drive-bay behavior on the physical Mini R remains untested.
 
 Configuration restore, a deployed-pool replica, Apps, VM, sharing, CA and SED
-operations, the physical Mini R path, and the `.3` image remain release gates.
+operations, the physical Mini R path, and the `.4` image remain release gates.
 No production appliance or pool was changed during these checks.
 
 ## 26.1.0 Debian 13 base

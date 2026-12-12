@@ -117,7 +117,7 @@ Golden Gate's **Optimize for Nextcloud** choice is for a fresh installation
 whose user home folders are owned by Nextcloud. That ownership can stop SSH
 key sign-in under the usual ownership checks. The choice relaxes those checks
 and defaults to **No**. It is also available as `--nextcloud` for scripted
-installation. The [candidate build recipe's integration notes](https://github.com/pi0n00r/truenas-scale-build/blob/custom/25.04-nvidia-open-26.0.1/README.md#nextcloud-integration)
+installation. The [candidate build recipe's integration notes](https://github.com/pi0n00r/truenas-scale-build/blob/nc/26-0-2-integration-20261212/README.md#nextcloud-integration)
 explain the setting. Golden Gate's NFS defaults apply to every installation,
 regardless of this choice.
 
