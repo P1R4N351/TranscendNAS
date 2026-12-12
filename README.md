@@ -42,8 +42,9 @@ OpenZFS 2.3.9, and NVIDIA's 580.173.02 open kernel module build path. A fresh
 installation and an in-place upgrade from 25.04.2.6 passed isolated-system
 checks for boot, configuration retention, pool access without a feature upgrade,
 Apps, virtual machines, certificate authorities, and management APIs. Physical
-SED, GPU, and appliance-specific hardware operation require hardware validation.
-See the [build record](scale-build/GOLDEN-GATE.md) and [tracker](TRACKER.md).
+SED, GPU, IPMI, enclosure, and appliance-specific hardware operation require
+hardware validation. See the [build record](scale-build/GOLDEN-GATE.md) and
+[tracker](TRACKER.md).
 
 geNASis 27, codenamed **Happy Harp**, is a conditional plan. It proceeds only
 if TrueNAS 27 source is available and its features are compatible with this
@@ -68,7 +69,17 @@ explicit commit here.
 
 ## Quick start
 
-Use a disposable Debian build VM. First read the
+For a fresh installation, download the [Golden Gate 26.0.2 ISO](https://github.com/pi0n00r/genasis/releases/download/26.0.2/genasis-26.0.2-golden-gate-amd64.iso) and its [SHA-256 checksums](https://github.com/pi0n00r/genasis/releases/download/26.0.2/SHA256SUMS). From the download directory, verify the ISO with:
+
+```sh
+sha256sum -c SHA256SUMS --ignore-missing
+```
+
+The 26.0.2 release publishes an installer ISO and pinned source archive. It does
+not publish an update image; the ISO is for fresh installation. Pool feature
+upgrades remain an explicit choice in the management interface.
+
+To build from source, use a disposable Debian build VM. First read the
 [build prerequisites](scale-build/README.md#build-environment), then:
 
 ```sh
