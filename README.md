@@ -71,10 +71,33 @@ resource requirements are documented in the
 [build recipe](scale-build/README.md#build-environment). No pool feature upgrade
 is part of this workflow.
 
-For Nextcloud, the build recipe's
-[integration section](scale-build/README.md#nextcloud-integration) explains the
-optional installer setting and links to Bridgette App and the standalone
-editions. The NFS defaults are independent of that setting.
+## Nextcloud integration
+
+Want an AI assistant that can work with your Nextcloud files, contacts,
+calendars, tasks, notes, and Deck boards? [Bridgette](https://github.com/pi0n00r/bridgette-app)
+adds the careful actions needed for jobs such as updating a contact without
+losing its photo, completing one recurring task without changing the series,
+or checking a whole folder instead of a short preview.
+
+| Choose | Who it is for |
+| --- | --- |
+| [Bridgette App](https://apps.nextcloud.com/apps/bridgette) | Most people who already use Nextcloud Assistant. It runs inside Nextcloud; a separate, full MCP server is usually more than they need. |
+| [Bridgette 1.12.x](https://github.com/pi0n00r/nextcloud-mcp-server/releases/tag/v1.12.20) | The **stable** standalone line for people who connect an assistant outside Nextcloud and prefer an established release. |
+| [Bridgette 2.x](https://github.com/pi0n00r/nextcloud-mcp-server/releases/tag/v2.13.0) | The **current** standalone line for people who want its newer capabilities. |
+
+The standalone lines offer **Personal Edition (PE)** for one person's account
+and **Multi-user Edition (MU)** for a household or team where each person uses
+their own account. MU in the current 2.x line is community supported.
+Bridgette is a separate Nextcloud integration; this storage build does not
+install it.
+
+Golden Gate's **Optimize for Nextcloud** choice is for a fresh installation
+whose user home folders are owned by Nextcloud. That ownership can stop SSH
+key sign-in under the usual ownership checks. The choice relaxes those checks
+and defaults to **No**. It is also available as `--nextcloud` for scripted
+installation. The [candidate build recipe's integration notes](https://github.com/pi0n00r/truenas-scale-build/blob/custom/25.04-nvidia-open-26.0.1/README.md#nextcloud-integration)
+explain the setting. Golden Gate's NFS defaults apply to every installation,
+regardless of this choice.
 
 ## License
 

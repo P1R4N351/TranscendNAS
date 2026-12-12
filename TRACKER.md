@@ -16,6 +16,7 @@ item requires a source revision and a recorded result; a plan is not a pass.
 | `26.0.1` | Source tarballs only, with the 25.10 NVIDIA path | Planned | Pin the kernel and headers used for its driver check; publish as **Experimental** and prerelease. |
 | `26.0.2` | First ISO, including Kubernetes cleanup and OpenZFS 2.3.9 | Planned | Qualify the kernel, its modules, installation, and pool replica; publish without the Experimental label only after the listed functions pass. |
 | After `26.0.2` | Installable package releases | Planned | Publish only after package and upgrade validation. |
+| `26.1.0` | Debian 13 (Trixie) base | Planned | Build and boot a Trixie-based installer, then pass configuration restore, storage, sharing, Apps, VM, update, and recovery checks on a disposable system. |
 
 ## 26.0.0 source checkpoint
 
@@ -81,6 +82,18 @@ apply its cleanup after the NVIDIA catch-up.
 - [ ] Publish `26.0.2` without the Experimental label only after the ISO and
   feature checks pass. Follow with package releases after validation.
 
-Debian 13 remains a separate source branch and is not a `26.0.2` gate.
+## 26.1.0 Debian 13 base
+
+- [ ] Rebase the operating-system packages and build dependencies on Debian 13
+  (Trixie) on a separate source branch. Keep the validated `26.0.x` source
+  checkpoints available during qualification.
+- [ ] Rebuild the kernel, production and debug headers, ZFS, SCST, and NVIDIA
+  modules against the selected Trixie package set; verify their installed ABI
+  and boot behavior together.
+- [ ] Build and boot an installer in a disposable VM. Test configuration restore,
+  pool replica import without a feature upgrade, SMB and NFS shares, Apps, VMs,
+  management, updates, and recovery before making Trixie the release base.
+
+Debian 13 is the `26.1.0` milestone and is not a `26.0.2` gate.
 OpenZFS 2.3.9 is a required `26.0.2` gate; adopting its code does not authorize
 an automatic pool feature upgrade.
