@@ -9,7 +9,7 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 
 <sub><em>Planet Forbidden.</em></sub>
 
-**An independent, source-pinned storage appliance project.**
+**An independent storage appliance project.**
 
 Golden Gate uses TrueNAS Community Edition 25.04.2.6 as its primary source
 baseline, with selected newer components and geNASis changes. It carries forward
@@ -25,10 +25,10 @@ geNASis is not affiliated with, endorsed by, or supported by iXsystems or the
 official TrueNAS project. References to TrueNAS identify source provenance.
 Inherited branding is temporary and pending removal.
 
-This repository is the project's entry point. It pins the build recipe, which
-in turn pins the middleware, WebUI, installer, and remaining sources needed to
-assemble Golden Gate. The container recipes are included as a separate,
-optional component. Each component keeps its own upstream history and license.
+This repository is the project's entry point. It records the build recipe and
+the component revisions needed to assemble Golden Gate. The container recipes
+are a separate, optional component. Each component keeps its own upstream
+history and license.
 
 ## Golden Gate status
 
@@ -46,14 +46,14 @@ Golden Gate 26.0.2 includes the Kubernetes migration cleanup, OpenZFS
 | Component | Role |
 | --- | --- |
 | [Build recipe](https://github.com/pi0n00r/truenas-scale-build) | Pins the exact source revisions and assembles packages, updates, and an installer image. The git submodule records the selected build-recipe commit. |
-| [Middleware](https://github.com/pi0n00r/truenas-middleware) | Storage and system services; its exact commit is pinned by the build recipe. |
-| [WebUI](https://github.com/pi0n00r/truenas-webui) | Browser management interface; its exact commit is pinned by the build recipe. |
-| [Installer](https://github.com/pi0n00r/truenas-installer) | Installation paths, including the optional Nextcloud setting; its exact commit is pinned by the build recipe. |
+| [Middleware](https://github.com/pi0n00r/truenas-middleware) | Storage and system services. |
+| [WebUI](https://github.com/pi0n00r/truenas-webui) | Browser management interface. |
+| [Installer](https://github.com/pi0n00r/truenas-installer) | Installation paths, including the optional Nextcloud setting. |
 | [Container recipes](https://github.com/pi0n00r/containers) | Optional application recipes. This submodule is separate from the installer image. |
 
 The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/21de4f9f44062006332af20298db2f57cea059af/conf/fork-source-lock.toml)
 records the three modified component commits. Its shipped source manifest and
-revision check pin the other package sources. The two submodule commits in
+revision check verify the other package sources. The two submodule commits in
 this repository are the top-level checkpoint; changing either requires an
 explicit commit here.
 
@@ -65,7 +65,7 @@ For a fresh installation, download the [Golden Gate 26.0.2 ISO](https://github.c
 sha256sum -c SHA256SUMS --ignore-missing
 ```
 
-The 26.0.2 release publishes an installer ISO and pinned source archive. It does
+The 26.0.2 release publishes an installer ISO and source archive. It does
 not publish an update image; the ISO is for fresh installation. Pool feature
 upgrades remain an explicit choice in the management interface.
 
@@ -79,7 +79,7 @@ make checkout
 make verify
 ```
 
-`make checkout` fetches the pinned submodules and source revisions. `make
+`make checkout` fetches the selected submodules and source revisions. `make
 verify` checks that the submodules are at their recorded commits, then checks
 the build recipe's fork payload and source revisions. Build commands and
 resource requirements are documented in the
