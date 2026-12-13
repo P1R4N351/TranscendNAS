@@ -11,8 +11,9 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 
 **An independent, source-pinned storage appliance project.**
 
-Build Golden Gate from the shipped TrueNAS SCALE 25.04.2.6 source, carry forward
-management capabilities, and keep the source and build inputs under independent
+Golden Gate uses TrueNAS Community Edition 25.04.2.6 as its primary source
+baseline, with selected newer components and geNASis changes. It carries forward
+management capabilities while keeping source and build inputs under independent
 control. **26.0.2 is the first installer release.**
 
 [![Release](https://img.shields.io/badge/release-26.0.2-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.0.2)
@@ -34,7 +35,7 @@ optional component. Each component keeps its own upstream history and license.
 | Item | Current state |
 | --- | --- |
 | Published release | [`26.0.2` Golden Gate](https://github.com/pi0n00r/genasis/releases/tag/26.0.2), installer ISO and source |
-| Build base | Shipped TrueNAS SCALE 25.04.2.6 source |
+| Primary source baseline | TrueNAS Community Edition 25.04.2.6, with selected newer components |
 | Kernel and storage | Linux 6.12.113 and OpenZFS 2.3.9 |
 
 Golden Gate 26.0.2 includes the Kubernetes migration cleanup, OpenZFS
