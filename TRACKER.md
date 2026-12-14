@@ -13,10 +13,10 @@ model or application has been tested.
 
 | Release | Scope | Status |
 | --- | --- | --- |
-| [`26.0.0`](https://github.com/pi0n00r/genasis/releases/tag/26.0.0) | Pinned 25.04.2.6 source without the legacy NVIDIA extension | Experimental source release |
+| [`26.0.0`](https://github.com/pi0n00r/genasis/releases/tag/26.0.0) | 25.04.2.6 source without the legacy NVIDIA extension | Experimental source release |
 | [`26.0.1`](https://github.com/pi0n00r/genasis/releases/tag/26.0.1) | NVIDIA 580.173.02 open module build path | Experimental source release |
 | [`26.0.2`](https://github.com/pi0n00r/genasis/releases/tag/26.0.2) | First installer; Linux 6.12.113, OpenZFS 2.3.9, Kubernetes migration cleanup | Golden Gate ISO and source release |
-| `26.1.0` | Debian 13 operating-system base and TrueNAS 25.10.8 feature parity | In development; parity is a release gate |
+| `26.1.0` | Debian 13 operating-system base and TrueNAS 25.10.8 feature parity |  geNASis &emdash <em>Planet Forbidden</em> edition switch; In development |
 | `26.2.0` | NVMe-oF | Planned |
 | `26.3.0` | OpenZFS 2.4.5 and Linux 6.18 longterm kernel | Planned; subject to module and system qualification |
 | `27` — Happy Harp | Possible successor | Conditional on available, compatible source |
