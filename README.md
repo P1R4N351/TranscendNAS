@@ -112,6 +112,9 @@ sha256sum -c genasis-26.1.0-golden-gate-amd64.iso.sha256
 
 Use the checksum result to confirm the complete image before installation.
 
+The public ISO is the standard build. Supporters may request a CPU-optimized
+build from a limited selection, subject to hardware compatibility.
+
 Use a disposable Debian build VM. First read the
 [build prerequisites](https://github.com/pi0n00r/truenas-scale-build/blob/5474137c529de6d3a4d962f04eb5ff7688a24cc0/README.md#build-environment), then:
 
