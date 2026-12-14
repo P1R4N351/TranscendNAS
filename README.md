@@ -7,13 +7,10 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 
 # geNASis
 
-<em>Planet Forbidden.</em>
+<sub><em>Planet Forbidden.</em></sub>
 
 **An independent storage appliance project.**
 
-Golden Gate switches to the new geNASis &emdash <em>Planet Forbidden</em> edition 26.1.0, built upon 26.0.2; in development.
-
-## History
 Golden Gate uses TrueNAS Community Edition 25.04.2.6 as its primary source
 baseline, with selected newer components and geNASis changes. It carries forward
 management capabilities while keeping source and build inputs under independent
@@ -22,16 +19,15 @@ control. **26.0.2 is the first installer release.**
 [![Release](https://img.shields.io/badge/release-26.0.2-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.0.2)
 [![Installer](https://img.shields.io/badge/installer-ISO-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.0.2)
 
-[Status](#golden-gate-status) | [Components](#components) | [Quick start](#quick-start) | [Nextcloud integration](#nextcloud-integration) | [OEM integration](#oem-integration) | [License](#license)
+[Status](#golden-gate-status) | [Components](#components) | [Quick start](#quick-start) | [Nextcloud integration](#nextcloud-integration) | [License](#license)
 
 geNASis is not affiliated with, endorsed by, or supported by iXsystems or the
 official TrueNAS project. References to TrueNAS identify source provenance.
 Inherited branding is temporary and pending removal.
 
-This repository is the project's entry point. It records the build recipe and
-the component revisions needed to assemble Golden Gate. The container recipes
-are a separate, optional component. Each component keeps its own upstream
-history and license.
+This repository connects the build recipe with the source components needed to
+assemble Golden Gate. The container recipes are included as a separate,
+optional component. Each component keeps its own upstream history and license.
 
 ## Golden Gate status
 
@@ -48,32 +44,22 @@ Golden Gate 26.0.2 includes the Kubernetes migration cleanup, OpenZFS
 
 | Component | Role |
 | --- | --- |
-| [Build recipe](https://github.com/pi0n00r/truenas-scale-build) | Pins the exact source revisions and assembles packages, updates, and an installer image. The git submodule records the selected build-recipe commit. |
-| [Middleware](https://github.com/pi0n00r/truenas-middleware) | Storage and system services. |
-| [WebUI](https://github.com/pi0n00r/truenas-webui) | Browser management interface. |
-| [Installer](https://github.com/pi0n00r/truenas-installer) | Installation paths, including the optional Nextcloud setting. |
+| [Build recipe](https://github.com/pi0n00r/truenas-scale-build) | Records source revisions and assembles packages, updates, and an installer image. The git submodule records the selected build-recipe commit. |
+| [Middleware](https://github.com/pi0n00r/truenas-middleware) | Storage and system services; its exact commit is pinned by the build recipe. |
+| [WebUI](https://github.com/pi0n00r/truenas-webui) | Browser management interface; its exact commit is pinned by the build recipe. |
+| [Installer](https://github.com/pi0n00r/truenas-installer) | Installation paths, including the optional Nextcloud setting; its exact commit is pinned by the build recipe. |
 | [Container recipes](https://github.com/pi0n00r/containers) | Optional application recipes. This submodule is separate from the installer image. |
 
-The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/21de4f9f44062006332af20298db2f57cea059af/conf/fork-source-lock.toml)
-records the three modified component commits. Its shipped source manifest and
-revision check verify the other package sources. The two submodule commits in
+The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/2075f4163bb085f5cfcdd7ba43e9acb534db66fd/conf/fork-source-lock.toml)
+records modified component revisions. Its shipped source manifest and
+revision check cover the other package sources. The two submodule commits in
 this repository are the top-level checkpoint; changing either requires an
 explicit commit here.
 
 ## Quick start
 
-For a fresh installation, download the [Golden Gate 26.0.2 ISO](https://github.com/pi0n00r/genasis/releases/download/26.0.2/genasis-26.0.2-golden-gate-amd64.iso) and its [SHA-256 checksums](https://github.com/pi0n00r/genasis/releases/download/26.0.2/SHA256SUMS). From the download directory, verify the ISO with:
-
-```sh
-sha256sum -c SHA256SUMS --ignore-missing
-```
-
-The 26.0.2 release publishes an installer ISO and source archive. It does
-not publish an update image; the ISO is for fresh installation. Pool feature
-upgrades remain an explicit choice in the management interface.
-
-To build from source, use a disposable Debian build VM. First read the
-[build prerequisites](https://github.com/pi0n00r/truenas-scale-build/blob/21de4f9f44062006332af20298db2f57cea059af/README.md#build-environment), then:
+Use a disposable Debian build VM. First read the
+[build prerequisites](https://github.com/pi0n00r/truenas-scale-build/blob/2075f4163bb085f5cfcdd7ba43e9acb534db66fd/README.md#build-environment), then:
 
 ```sh
 git clone https://github.com/pi0n00r/genasis.git
@@ -82,11 +68,11 @@ make checkout
 make verify
 ```
 
-`make checkout` fetches the selected submodules and source revisions. `make
+`make checkout` fetches the recorded submodules and source revisions. `make
 verify` checks that the submodules are at their recorded commits, then checks
 the build recipe's fork payload and source revisions. Build commands and
 resource requirements are documented in the
-[build recipe](https://github.com/pi0n00r/truenas-scale-build/blob/21de4f9f44062006332af20298db2f57cea059af/README.md#build-environment). No pool feature upgrade
+[build recipe](https://github.com/pi0n00r/truenas-scale-build/blob/2075f4163bb085f5cfcdd7ba43e9acb534db66fd/README.md#build-environment). No pool feature upgrade
 is part of this workflow.
 
 ## Nextcloud integration
@@ -115,13 +101,6 @@ key sign-in under the usual ownership checks. The choice relaxes those checks
 and defaults to **No**. It is also available as `--nextcloud` for scripted
 installation. Golden Gate's NFS defaults apply to every installation,
 regardless of this choice.
-
-## OEM integration
-
-Build NAS systems? To discuss commissioning an ARM64 port or another
-platform-specific geNASis integration, [open an issue](https://github.com/pi0n00r/genasis/issues/new)
-with a non-confidential summary and request a private follow-up. Please keep
-proprietary specifications and personal contact details out of the public issue.
 
 ## License
 
