@@ -63,7 +63,7 @@ published installer.
 | Netdata-backed reporting | ✓ | ✓ | ✓ |
 | Self-encrypting drive controls | Command line | Command line | ✓ |
 | Nextcloud-oriented install option | ✗ | ✓ | ✓ |
-| NFS over RDMA | ✗ | ✓ | ✓ |
+| NFS over RDMA[^rdma-cards] | ✗ | ✓ | ✓ |
 | Fibre Channel | ✗ | ✗ | ✓ |
 | KMIP key management | ✗ | ✗ | ✓ |
 | JBOF shelf management | ✗ | ✗ | ✓ |
@@ -73,6 +73,8 @@ published installer.
 | HA enclosure and drive-bay mapping | ✗ | ✗ | ✓ |
 | HA peer alerts | ✗ | ✗ | ✓ |
 | NVMe over Fabrics (TCP/RDMA) | ✗ | ✗ | ✓ |
+
+[^rdma-cards]: Requires RDMA-capable adapters at both the NAS and client. Examples are NVIDIA [ConnectX-4 Lx EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-4-lx-en-card.pdf) and [ConnectX-5 EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-5-en-card.pdf) (RoCE). Match port type, speed, and cabling at both ends.
 
 ✓ means included; ✗ means absent. Upstream's
 [25.10 release notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/)
