@@ -16,13 +16,10 @@ model or application has been tested.
 | [`26.0.0`](https://github.com/pi0n00r/genasis/releases/tag/26.0.0) | Pinned 25.04.2.6 source without the legacy NVIDIA extension | Experimental source release |
 | [`26.0.1`](https://github.com/pi0n00r/genasis/releases/tag/26.0.1) | NVIDIA 580.173.02 open module build path | Experimental source release |
 | [`26.0.2`](https://github.com/pi0n00r/genasis/releases/tag/26.0.2) | First installer; Linux 6.12.113, OpenZFS 2.3.9, Kubernetes migration cleanup | Golden Gate ISO and source release |
-| `26.1.0` | Debian 13 operating-system base | In development |
-| `26.2.0` | TrueNAS 25.10.8 feature parity and OpenZFS 2.4.5 | Planned; parity is a release gate |
-| `26.3.0` | Linux 6.18 longterm kernel | Planned; subject to module and system qualification |
+| `26.1.0` | Debian 13 operating-system base and TrueNAS 25.10.8 feature parity | In development; parity is a release gate |
+| `26.2.0` | NVMe-oF | Planned |
+| `26.3.0` | OpenZFS 2.4.5 and Linux 6.18 longterm kernel | Planned; subject to module and system qualification |
 | `27` — Happy Harp | Possible successor | Conditional on available, compatible source |
-
-`26.0.3` is reserved for a necessary fix to the 26.0 line. If a suitable TrueNAS
-27 source does not become available, Golden Gate remains the maintained line.
 
 ## 26.0.2 qualification
 
