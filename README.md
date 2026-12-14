@@ -90,7 +90,7 @@ distinguishes Community command-line access from Enterprise web controls.
 | [Installer](https://github.com/pi0n00r/truenas-installer) | Installation paths, including the optional Nextcloud setting; its exact commit is pinned by the build recipe. |
 | [Container recipes](https://github.com/pi0n00r/containers) | Optional application recipes. This submodule is separate from the installer image. |
 
-The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/14be69e4dfd222ec7c965f373e95d322eb7f0805/conf/fork-source-lock.toml)
+The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/94649ede2d83c240b7c00a2ad286291456ed3a63/conf/fork-source-lock.toml)
 records modified component revisions. Its shipped source manifest and
 revision check cover the other package sources. The two submodule commits in
 this repository are the top-level checkpoint; changing either requires an
@@ -113,7 +113,7 @@ sha256sum -c genasis-26.1.0-golden-gate-amd64.iso.sha256
 Use the checksum result to confirm the complete image before installation.
 
 Use a disposable Debian build VM. First read the
-[build prerequisites](https://github.com/pi0n00r/truenas-scale-build/blob/14be69e4dfd222ec7c965f373e95d322eb7f0805/README.md#build-environment), then:
+[build prerequisites](https://github.com/pi0n00r/truenas-scale-build/blob/94649ede2d83c240b7c00a2ad286291456ed3a63/README.md#build-environment), then:
 
 ```sh
 git clone https://github.com/pi0n00r/genasis.git
@@ -126,7 +126,7 @@ make verify
 verify` checks that the submodules are at their recorded commits, then checks
 the build recipe's fork payload and source revisions. Build commands and
 resource requirements are documented in the
-[build recipe](https://github.com/pi0n00r/truenas-scale-build/blob/14be69e4dfd222ec7c965f373e95d322eb7f0805/README.md#build-environment). No pool feature upgrade
+[build recipe](https://github.com/pi0n00r/truenas-scale-build/blob/94649ede2d83c240b7c00a2ad286291456ed3a63/README.md#build-environment). No pool feature upgrade
 is part of this workflow.
 
 ## Nextcloud integration
