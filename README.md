@@ -7,8 +7,6 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 
 # geNASis
 
-<sub><em>Planet Forbidden.</em></sub>
-
 **An independent storage appliance project.**
 
 Golden Gate uses TrueNAS Community Edition 25.04.2.6 as its primary source
@@ -38,9 +36,8 @@ optional component. Each component keeps its own upstream history and license.
 
 Golden Gate 26.0.2 includes the Kubernetes migration cleanup, OpenZFS
 2.3.9, and NVIDIA's 580.173.02 open kernel module build path.
-Golden Gate 26.1 and *Planet Forbidden* 26.2 remain in development; their
-installer and hardware checks are recorded in the [release tracker](TRACKER.md).
-Pricing and availability for *Planet Forbidden* have not been announced.
+Golden Gate 26.1 remains in development; its installer and hardware checks
+are recorded in the [release tracker](TRACKER.md).
 
 ## Edition comparison
 
@@ -54,27 +51,25 @@ pinned Debian 13 build. It is intended as a useful edition in its own right.
 
 For most people, the planned free edition should be more than sufficient for
 everyday NAS work: storage and snapshots, file sharing, applications, and virtual
-machines. *Planet Forbidden* is aimed mainly at technically inclined users who
-need its specific advanced storage capabilities.
+machines.
 
-| Capability | TrueNAS Community 25.04 | Golden Gate | Golden Gate<br>*Planet Forbidden* |
-| --- | --- | --- | --- |
-| Operating-system base | Debian 12 | Debian 13 | Debian 13 |
-| OpenZFS | ✓ | 2.3.9 | 2.4.5 |
-| Linux kernel | ✓ | 6.12.113 | 6.12.113 |
-| Certificate authority | ✓ | ✓ | ✓ |
-| Netdata-backed reporting | ✓ | ✓ | ✓ |
-| Self-encrypting drive controls | Command line | ✓ | ✓ |
-| Nextcloud-oriented install option | ✗ | ✓ | ✓ |
-| NFS over RDMA | ✗ | ✓ | ✓ |
-| Fibre Channel | ✗ | ✓ | ✓ |
-| KMIP key management | ✗ | ✓ | ✓ |
-| JBOF shelf management | ✗ | ✓ | ✓ |
-| HA failover and peer sync | ✗ | ✓ | ✓ |
-| HA fencing and virtual IPs | ✗ | ✓ | ✓ |
-| HA enclosure and drive-bay mapping | ✗ | ✓ | ✓ |
-| HA peer alerts | ✗ | ✓ | ✓ |
-| NVMe over Fabrics (TCP/RDMA) | ✗ | ✗ | ✓ |
+| Capability | TrueNAS Community 25.04 | Golden Gate |
+| --- | --- | --- |
+| Operating-system base | Debian 12 | Debian 13 |
+| OpenZFS | ✓ | 2.3.9 |
+| Linux kernel | ✓ | 6.12.113 |
+| Certificate authority | ✓ | ✓ |
+| Netdata-backed reporting | ✓ | ✓ |
+| Self-encrypting drive controls | Command line | ✓ |
+| Nextcloud-oriented install option | ✗ | ✓ |
+| NFS over RDMA | ✗ | ✓ |
+| Fibre Channel | ✗ | ✓ |
+| KMIP key management | ✗ | ✓ |
+| JBOF shelf management | ✗ | ✓ |
+| HA failover and peer sync | ✗ | ✓ |
+| HA fencing and virtual IPs | ✗ | ✓ |
+| HA enclosure and drive-bay mapping | ✗ | ✓ |
+| HA peer alerts | ✗ | ✓ |
 
 ✓ means included; ✗ means absent. Upstream's
 [25.10 release notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/)
