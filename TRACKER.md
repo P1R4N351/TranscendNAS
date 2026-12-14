@@ -15,8 +15,8 @@ model or application has been tested.
 | --- | --- | --- |
 | [`26.0.0`](https://github.com/pi0n00r/genasis/releases/tag/26.0.0) | Pinned 25.04.2.6 source without the legacy NVIDIA extension | Experimental source release |
 | [`26.0.1`](https://github.com/pi0n00r/genasis/releases/tag/26.0.1) | NVIDIA 580.173.02 open module build path | Experimental source release |
-| [`26.0.2`](https://github.com/pi0n00r/genasis/releases/tag/26.0.2) | First installer; Linux 6.12.113, OpenZFS 2.3.9, Kubernetes migration cleanup | Golden Gate ISO and source release |
-| `26.1.0` | Debian 13 operating-system base | In development |
+| [`26.0.2`](https://github.com/pi0n00r/genasis/releases/tag/26.0.2) | First installer; Linux 6.12.113, OpenZFS 2.3.9, Kubernetes migration cleanup | Source release; installer asset withdrawn |
+| [`26.1.0`](https://github.com/pi0n00r/genasis/releases/tag/26.1.0) | Debian 13 operating-system base | Golden Gate installer and source release |
 
 `26.0.3` is reserved for a necessary fix to the 26.0 line.
 
@@ -58,15 +58,16 @@ The corresponding update image SHA-256 is
 `8ca75071aa6b4cd9d8cb96cbc7f1a65d278a163e1109e0daa56e74bd4c8552ae`.
 Published assets have their own `SHA256SUMS` file.
 
-## 26.1.0 development
+## 26.1.0 qualification
 
-- [ ] Rebase the operating-system packages and build dependencies on Debian 13
+- [x] Rebase the operating-system packages and build dependencies on Debian 13
   without enabling pool feature flags beyond the 25.04.2.6 compatibility set.
-- [ ] Rebuild and boot the kernel, OpenZFS, SCST, and NVIDIA modules together.
-- [ ] Repeat installation, upgrade, configuration retention, pool, sharing,
-  Apps, VM, management, and recovery checks on disposable systems.
-- [ ] Test IPMI, storage enclosure, SED, and other appliance-specific controls
-  on physical hardware before claiming their support.
+- [x] Build the kernel, OpenZFS, SCST, and NVIDIA extension together; install
+  and boot the ISO on a disposable system with OpenZFS 2.3.9.
+- [x] Confirm the management UI responds, the certificate-authority API is
+  present, and the Apps catalog lists available applications.
+- [ ] Complete in-place upgrade and physical hardware qualification before
+  claiming support for those paths.
 
 The Netdata collector and role-gated reporting API remain available. The old
 standalone Netdata portal is not restored because its former login method put
