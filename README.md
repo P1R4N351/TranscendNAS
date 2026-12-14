@@ -63,8 +63,8 @@ need its specific advanced storage capabilities.
 | OpenZFS | ✓ | 2.3.9 | 2.4.5 |
 | Linux kernel | ✓ | 6.12.113 | 6.12.113 |
 | Certificate authority | ✓ | ✓ | ✓ |
-| Self-encrypting drive controls | Command line | ✓ | ✓ |
 | Netdata-backed reporting | ✓ | ✓ | ✓ |
+| Self-encrypting drive controls | Command line | ✓ | ✓ |
 | Nextcloud-oriented install option | ✗ | ✓ | ✓ |
 | NFS over RDMA | ✗ | ✓ | ✓ |
 | Fibre Channel | ✗ | ✓ | ✓ |
