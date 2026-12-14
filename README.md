@@ -50,10 +50,20 @@ HexOS also offers [simplified setup, curated apps and VMs, and Buddy
 Backup](https://hexos.com/features/), which the capability rows below do not
 compare.
 
-For personal remote access on Golden Gate, use the [Tailscale app in the TrueNAS
-catalog](https://www.truenas.com/docs/solutions/remoteaccess/) with its
-[free Personal plan](https://tailscale.com/pricing/). This is a third-party
-option for reaching the NAS interface and apps.
+For remote access to Golden Gate, choose a third-party option:
+
+- [Tailscale](https://www.truenas.com/docs/solutions/remoteaccess/) has a
+  TrueNAS catalog app and a [free Personal plan](https://tailscale.com/pricing/).
+- [Headscale](https://headscale.net/stable/usage/getting-started/) lets you run
+  your own control server for the Tailscale client. It requires a separate
+  server and client configuration.
+- [NetBird](https://docs.netbird.io/get-started/install/truenas) has a TrueNAS
+  catalog app and a choice of managed or self-hosted control server. Follow
+  its network-routing instructions to reach the NAS host from the app.
+- [Pangolin](https://docs.pangolin.net/about/how-pangolin-works) provides
+  browser access to selected services through a site connector, with managed
+  or [self-hosted](https://docs.pangolin.net/about/pangolin-cloud-vs-self-hosted)
+  control.
 
 **Why try Golden Gate 26.1?** The free edition combines the familiar
 25.04 certificate-authority workflow, Netdata-backed reporting, and an optional
@@ -83,7 +93,7 @@ published installer.
 | HA enclosure and drive-bay mapping | ✗ | Host | ✗ | ✓ |
 | HA peer alerts | ✗ | Host | ✗ | ✓ |
 | NVMe over Fabrics (TCP/RDMA) | ✗ | Host | ✗ | ✓ |
-| Remote access | Tailscale app | HexOS Anywhere[^hexos-anywhere] | Tailscale app | Tailscale app |
+| Remote access | Third-party options | HexOS Anywhere[^hexos-anywhere] | Third-party options | Third-party options |
 | Price | Free | [US$39/yr (4 drives); US$99/yr or US$299 once (unlimited)](https://hexos.com/pricing) | Free | US$249 planned |
 
 [^rdma-cards]: Requires RDMA-capable adapters at both the NAS and client. Examples are NVIDIA [ConnectX-4 Lx EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-4-lx-en-card.pdf) and [ConnectX-5 EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-5-en-card.pdf) (RoCE). Match port type, speed, and cabling at both ends.
