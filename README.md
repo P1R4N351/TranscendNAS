@@ -51,7 +51,8 @@ useful edition in its own right.
 
 For most people, the planned free edition should be more than sufficient for
 everyday NAS work: storage and snapshots, file sharing, applications, and virtual
-machines.
+machines. The Planet Forbidden column describes a proposed edition, not a
+published installer.
 
 | Capability | TrueNAS Community 25.04 | Golden Gate | Golden Gate<br>*Planet Forbidden* |
 | --- | --- | --- | --- |
@@ -63,9 +64,10 @@ machines.
 | Self-encrypting drive controls | Command line | Command line | ✓ |
 | Nextcloud-oriented install option | ✗ | ✓ | ✓ |
 | NFS over RDMA | ✗ | ✓ | ✓ |
-| Fibre Channel | ✗ | ✓ | ✓ |
+| Fibre Channel | ✗ | ✗ | ✓ |
 | KMIP key management | ✗ | ✗ | ✓ |
 | JBOF shelf management | ✗ | ✗ | ✓ |
+| Model-specific enclosure and drive-bay controls | ✗ | ✗ | ✓ |
 | HA failover and peer sync | ✗ | ✗ | ✓ |
 | HA fencing and virtual IPs | ✗ | ✗ | ✓ |
 | HA enclosure and drive-bay mapping | ✗ | ✗ | ✓ |
