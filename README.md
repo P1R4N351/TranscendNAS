@@ -57,16 +57,24 @@ everyday NAS work: storage and snapshots, file sharing, applications, and virtua
 machines. *Planet Forbidden* is aimed mainly at technically inclined users who
 need its specific advanced storage capabilities.
 
-| Capability | TrueNAS Community 25.04 | Golden Gate 26.1 | *Planet Forbidden* 26.2 |
+| Capability | TrueNAS Community 25.04 | Golden Gate | Golden Gate<br>*Planet Forbidden* |
 | --- | --- | --- | --- |
+| Operating-system base | Debian 12 | Debian 13 | Debian 13 |
+| OpenZFS | ✓ | 2.3.9 | 2.4.5 |
+| Linux kernel | ✓ | 6.12.113 | 6.12.113 |
 | Certificate authority | ✓ | ✓ | ✓ |
 | Self-encrypting drive controls | Command line | ✓ | ✓ |
 | Netdata-backed reporting | ✓ | ✓ | ✓ |
-| Operating-system base | Debian 12 | Debian 13 | Debian 13 |
-| Linux kernel | ✓ | 6.12.113 | 6.12.113 |
-| OpenZFS | ✓ | 2.3.9 | 2.4.5 |
-| NVMe over Fabrics | ✗ | ✗ | ✓ TCP/RDMA |
 | Nextcloud-oriented install option | ✗ | ✓ | ✓ |
+| NFS over RDMA | ✗ | ✓ | ✓ |
+| Fibre Channel | ✗ | ✓ | ✓ |
+| KMIP key management | ✗ | ✓ | ✓ |
+| JBOF shelf management | ✗ | ✓ | ✓ |
+| HA failover and peer sync | ✗ | ✓ | ✓ |
+| HA fencing and virtual IPs | ✗ | ✓ | ✓ |
+| HA enclosure and drive-bay mapping | ✗ | ✓ | ✓ |
+| HA peer alerts | ✗ | ✓ | ✓ |
+| NVMe over Fabrics (TCP/RDMA) | ✗ | ✗ | ✓ |
 
 ✓ means included; ✗ means absent. Upstream's
 [25.10 release notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/)
