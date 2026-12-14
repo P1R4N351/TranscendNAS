@@ -46,9 +46,14 @@ Golden Gate builds.
 [HexOS](https://hexos.com/) runs on a TrueNAS host, so its base components and
 advanced TrueNAS capabilities depend on the host's release and edition. "Host"
 in the HexOS column means the underlying TrueNAS system determines availability.
-HexOS also offers [simplified setup, curated apps and VMs, Buddy Backup, and
-remote access](https://hexos.com/features/), which this storage-capability table
-does not compare.
+HexOS also offers [simplified setup, curated apps and VMs, and Buddy
+Backup](https://hexos.com/features/), which the capability rows below do not
+compare.
+
+For personal remote access on Golden Gate, use the [Tailscale app in the TrueNAS
+catalog](https://www.truenas.com/docs/solutions/remoteaccess/) with its
+[free Personal plan](https://tailscale.com/pricing/). This is a third-party
+option for reaching the NAS interface and apps.
 
 **Why try Golden Gate 26.1?** The free edition combines the familiar
 25.04 certificate-authority workflow, Netdata-backed reporting, and an optional
@@ -78,9 +83,12 @@ published installer.
 | HA enclosure and drive-bay mapping | ✗ | Host | ✗ | ✓ |
 | HA peer alerts | ✗ | Host | ✗ | ✓ |
 | NVMe over Fabrics (TCP/RDMA) | ✗ | Host | ✗ | ✓ |
+| Remote access | Tailscale app | HexOS Anywhere[^hexos-anywhere] | Tailscale app | Tailscale app |
 | Price | Free | [US$39/yr (4 drives); US$99/yr or US$299 once (unlimited)](https://hexos.com/pricing) | Free | US$249 planned |
 
 [^rdma-cards]: Requires RDMA-capable adapters at both the NAS and client. Examples are NVIDIA [ConnectX-4 Lx EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-4-lx-en-card.pdf) and [ConnectX-5 EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-5-en-card.pdf) (RoCE). Match port type, speed, and cabling at both ends.
+
+[^hexos-anywhere]: Included with HexOS annual plans; a [paid add-on for Lifetime](https://hexos.com/pricing/).
 
 ✓ means included; ✗ means absent. Upstream's
 [25.10 release notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/)
