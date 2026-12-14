@@ -17,7 +17,6 @@ management capabilities while keeping source and build inputs under independent
 control. **26.0.2 is the first installer release.**
 
 [![Release](https://img.shields.io/badge/release-26.0.2-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.0.2)
-[![Installer](https://img.shields.io/badge/installer-ISO-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.0.2)
 
 [Status](#golden-gate-status) | [Components](#components) | [Quick start](#quick-start) | [Nextcloud integration](#nextcloud-integration) | [License](#license)
 
@@ -33,7 +32,7 @@ optional component. Each component keeps its own upstream history and license.
 
 | Item | Current state |
 | --- | --- |
-| Published release | [`26.0.2` Golden Gate](https://github.com/pi0n00r/genasis/releases/tag/26.0.2), installer ISO and source |
+| Published release | [`26.0.2` Golden Gate](https://github.com/pi0n00r/genasis/releases/tag/26.0.2), source only; the public installer asset was withdrawn |
 | Primary source baseline | TrueNAS Community Edition 25.04.2.6, with selected newer components |
 | Kernel and storage | Linux 6.12.113 and OpenZFS 2.3.9 |
 
@@ -50,7 +49,7 @@ Golden Gate 26.0.2 includes the Kubernetes migration cleanup, OpenZFS
 | [Installer](https://github.com/pi0n00r/truenas-installer) | Installation paths, including the optional Nextcloud setting; its exact commit is pinned by the build recipe. |
 | [Container recipes](https://github.com/pi0n00r/containers) | Optional application recipes. This submodule is separate from the installer image. |
 
-The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/2075f4163bb085f5cfcdd7ba43e9acb534db66fd/conf/fork-source-lock.toml)
+The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/81d51dc107764abb4c12bbe14a92a0371d78474e/conf/fork-source-lock.toml)
 records modified component revisions. Its shipped source manifest and
 revision check cover the other package sources. The two submodule commits in
 this repository are the top-level checkpoint; changing either requires an
@@ -59,7 +58,7 @@ explicit commit here.
 ## Quick start
 
 Use a disposable Debian build VM. First read the
-[build prerequisites](https://github.com/pi0n00r/truenas-scale-build/blob/2075f4163bb085f5cfcdd7ba43e9acb534db66fd/README.md#build-environment), then:
+[build prerequisites](https://github.com/pi0n00r/truenas-scale-build/blob/81d51dc107764abb4c12bbe14a92a0371d78474e/README.md#build-environment), then:
 
 ```sh
 git clone https://github.com/pi0n00r/genasis.git
@@ -72,7 +71,7 @@ make verify
 verify` checks that the submodules are at their recorded commits, then checks
 the build recipe's fork payload and source revisions. Build commands and
 resource requirements are documented in the
-[build recipe](https://github.com/pi0n00r/truenas-scale-build/blob/2075f4163bb085f5cfcdd7ba43e9acb534db66fd/README.md#build-environment). No pool feature upgrade
+[build recipe](https://github.com/pi0n00r/truenas-scale-build/blob/81d51dc107764abb4c12bbe14a92a0371d78474e/README.md#build-environment). No pool feature upgrade
 is part of this workflow.
 
 ## Nextcloud integration
