@@ -7,9 +7,10 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 
 # geNASis
 
-<sub><em>Planet Forbidden.</em></sub>
+<em>Planet Forbidden.</em>
 
 **An independent storage appliance project.**
+
 Golden Gate switches to the new geNASis &emdash <em>Planet Forbidden</em> edition 26.1.0, built upon 26.0.2; in development.
 
 ## History
