@@ -10,7 +10,9 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 <sub><em>Planet Forbidden.</em></sub>
 
 **An independent storage appliance project.**
+Golden Gate switches to the new geNASis &emdash <em>Planet Forbidden</em> edition 26.1.0, built upon 26.0.2; in development.
 
+## History
 Golden Gate uses TrueNAS Community Edition 25.04.2.6 as its primary source
 baseline, with selected newer components and geNASis changes. It carries forward
 management capabilities while keeping source and build inputs under independent
