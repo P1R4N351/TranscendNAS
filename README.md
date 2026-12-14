@@ -36,8 +36,7 @@ optional component. Each component keeps its own upstream history and license.
 
 Golden Gate 26.1.0 includes the Kubernetes migration cleanup, OpenZFS
 2.3.9, NVIDIA's 580.173.02 open kernel module build path, and a Debian 13
-base. *Planet Forbidden* is a proposed edition. The release tracker records
-ongoing work and validation.
+base. *Planet Forbidden* is a proposed edition.
 
 ## Edition comparison
 
