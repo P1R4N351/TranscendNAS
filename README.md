@@ -36,8 +36,8 @@ optional component. Each component keeps its own upstream history and license.
 
 Golden Gate 26.0.2 includes the Kubernetes migration cleanup, OpenZFS
 2.3.9, and NVIDIA's 580.173.02 open kernel module build path.
-Golden Gate 26.1 remains in development; its installer and hardware checks
-are recorded in the [release tracker](TRACKER.md).
+Golden Gate 26.1 and *Planet Forbidden* 26.2 remain in development; their
+installer and hardware checks are recorded in the [release tracker](TRACKER.md).
 
 ## Edition comparison
 
@@ -45,31 +45,32 @@ The baseline is **TrueNAS Community Edition 25.04.2.6**, the source on which
 Golden Gate builds.
 
 **Why try Golden Gate 26.1?** The planned free edition combines the familiar
-25.04 certificate-authority workflow, the fork's per-disk and global SED controls,
-Netdata-backed reporting, and an optional Nextcloud install profile with a
-pinned Debian 13 build. It is intended as a useful edition in its own right.
+25.04 certificate-authority workflow, Netdata-backed reporting, and an optional
+Nextcloud install profile with a pinned Debian 13 build. It is intended as a
+useful edition in its own right.
 
 For most people, the planned free edition should be more than sufficient for
 everyday NAS work: storage and snapshots, file sharing, applications, and virtual
 machines.
 
-| Capability | TrueNAS Community 25.04 | Golden Gate |
-| --- | --- | --- |
-| Operating-system base | Debian 12 | Debian 13 |
-| OpenZFS | ✓ | 2.3.9 |
-| Linux kernel | ✓ | 6.12.113 |
-| Certificate authority | ✓ | ✓ |
-| Netdata-backed reporting | ✓ | ✓ |
-| Self-encrypting drive controls | Command line | ✓ |
-| Nextcloud-oriented install option | ✗ | ✓ |
-| NFS over RDMA | ✗ | ✓ |
-| Fibre Channel | ✗ | ✓ |
-| KMIP key management | ✗ | ✓ |
-| JBOF shelf management | ✗ | ✓ |
-| HA failover and peer sync | ✗ | ✓ |
-| HA fencing and virtual IPs | ✗ | ✓ |
-| HA enclosure and drive-bay mapping | ✗ | ✓ |
-| HA peer alerts | ✗ | ✓ |
+| Capability | TrueNAS Community 25.04 | Golden Gate | Golden Gate<br>*Planet Forbidden* |
+| --- | --- | --- | --- |
+| Operating-system base | Debian 12 | Debian 13 | Debian 13 |
+| OpenZFS | ✓ | 2.3.9 | 2.4.5 |
+| Linux kernel | ✓ | 6.12.113 | 6.12.113 |
+| Certificate authority | ✓ | ✓ | ✓ |
+| Netdata-backed reporting | ✓ | ✓ | ✓ |
+| Self-encrypting drive controls | Command line | Command line | ✓ |
+| Nextcloud-oriented install option | ✗ | ✓ | ✓ |
+| NFS over RDMA | ✗ | ✓ | ✓ |
+| Fibre Channel | ✗ | ✓ | ✓ |
+| KMIP key management | ✗ | ✗ | ✓ |
+| JBOF shelf management | ✗ | ✗ | ✓ |
+| HA failover and peer sync | ✗ | ✗ | ✓ |
+| HA fencing and virtual IPs | ✗ | ✗ | ✓ |
+| HA enclosure and drive-bay mapping | ✗ | ✗ | ✓ |
+| HA peer alerts | ✗ | ✗ | ✓ |
+| NVMe over Fabrics (TCP/RDMA) | ✗ | ✗ | ✓ |
 
 ✓ means included; ✗ means absent. Upstream's
 [25.10 release notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/)
