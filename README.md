@@ -47,7 +47,7 @@ lines, not qualified installer releases. A source selection or visible control
 is not a claim that the feature has passed hardware or upgrade testing.
 
 **Why try Golden Gate 26.1?** The planned free edition combines the familiar
-25.04 certificate-authority workflow, the fork's SED management controls,
+25.04 certificate-authority workflow, the fork's per-disk and global SED controls,
 Netdata-backed reporting, and an optional Nextcloud install profile with a
 pinned Debian 13 build. It is intended as a useful edition in its own right;
 the remaining install, upgrade, and physical-hardware checks are tracked before
@@ -62,7 +62,7 @@ subject to release qualification.
 | Capability | TrueNAS Community 25.04 | Golden Gate 26.1 | *Planet Forbidden* 26.2 |
 | --- | --- | --- | --- |
 | Certificate authority | Create and sign certificates in the 25.04 interface. | Retains the certificate-authority interface and API from the 25.04 base. | Carries the same certificate-authority controls forward, so existing certificate workflows remain part of the candidate rather than disappearing during the newer storage-stack work. |
-| Self-encrypting drive controls | Command-line access; the SED web controls require a TrueNAS Enterprise license. | Exposes the SED management controls in the fork's source; physical-drive qualification remains open. | Carries those controls forward alongside the newer storage work. Actual unlock, reboot, and recovery behavior on supported drives still requires hardware qualification. |
+| Self-encrypting drive controls | Command-line access; the SED web controls require a TrueNAS Enterprise license. | The compiled web UI in the 26.1 ISO's embedded update includes per-disk and global SED controls; physical-drive qualification remains open. | Carries those controls forward alongside the newer storage work. Actual unlock, reboot, and recovery behavior on supported drives still requires hardware qualification. |
 | Reporting | Netdata-backed reporting; the separate Netdata web page was already removed in 25.04. | Retains the collector and role-gated reporting API, without restoring the old standalone page. | Preserves the same reporting path. Storage and service changes in this candidate must still produce usable metrics through the existing role-gated interface. |
 | Operating-system base | Debian 12. | Debian 13 build selected; install and upgrade qualification is in progress. | Keeps the Debian 13 base and adds another storage-stack integration gate: the installer, kernel modules, and user-space packages must agree before release. |
 | Linux kernel | Shipped 25.04 kernel. | Linux 6.12.113 selected in the build recipe. | Keeps the selected 6.12.113 kernel. The candidate's newer OpenZFS module must be built and booted against this exact kernel before it becomes a release claim. |
