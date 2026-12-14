@@ -43,6 +43,13 @@ base. *Planet Forbidden* is a proposed edition.
 The baseline is **TrueNAS Community Edition 25.04.2.6**, the source on which
 Golden Gate builds.
 
+[HexOS](https://hexos.com/) runs on a TrueNAS host, so its base components and
+advanced TrueNAS capabilities depend on the host's release and edition. "Host"
+in the HexOS column means the underlying TrueNAS system determines availability.
+HexOS also offers [simplified setup, curated apps and VMs, Buddy Backup, and
+remote access](https://hexos.com/features/), which this storage-capability table
+does not compare.
+
 **Why try Golden Gate 26.1?** The free edition combines the familiar
 25.04 certificate-authority workflow, Netdata-backed reporting, and an optional
 Nextcloud install profile with a Debian 13 base.
@@ -52,25 +59,26 @@ everyday NAS work: storage and snapshots, file sharing, applications, and virtua
 machines. The Planet Forbidden column describes a proposed edition, not a
 published installer.
 
-| Capability | TrueNAS Community 25.04 | Golden Gate | Golden Gate<br>*Planet Forbidden* |
-| --- | --- | --- | --- |
-| Operating-system base | Debian 12 | Debian 13 | Debian 13 |
-| OpenZFS | ✓ | 2.3.9 | 2.4.5 |
-| Linux kernel | ✓ | 6.12.113 | 6.12.113 |
-| Certificate authority | ✓ | ✓ | ✓ |
-| Netdata-backed reporting | ✓ | ✓ | ✓ |
-| Self-encrypting drive controls | Command line | Command line | ✓ |
-| Nextcloud-oriented install option | ✗ | ✓ | ✓ |
-| NFS over RDMA[^rdma-cards] | ✗ | ✓ | ✓ |
-| Fibre Channel | ✗ | ✗ | ✓ |
-| KMIP key management | ✗ | ✗ | ✓ |
-| JBOF shelf management | ✗ | ✗ | ✓ |
-| Model-specific enclosure and drive-bay controls | ✗ | ✗ | ✓ |
-| HA failover and peer sync | ✗ | ✗ | ✓ |
-| HA fencing and virtual IPs | ✗ | ✗ | ✓ |
-| HA enclosure and drive-bay mapping | ✗ | ✗ | ✓ |
-| HA peer alerts | ✗ | ✗ | ✓ |
-| NVMe over Fabrics (TCP/RDMA) | ✗ | ✗ | ✓ |
+| Capability | TrueNAS Community 25.04 | HexOS | Golden Gate | Golden Gate<br>*Planet Forbidden* |
+| --- | --- | --- | --- | --- |
+| Operating-system base | Debian 12 | Host | Debian 13 | Debian 13 |
+| OpenZFS | ✓ | Host | 2.3.9 | 2.4.5 |
+| Linux kernel | ✓ | Host | 6.12.113 | 6.12.113 |
+| Certificate authority | ✓ | Host | ✓ | ✓ |
+| Netdata-backed reporting | ✓ | Host | ✓ | ✓ |
+| Self-encrypting drive controls | Command line | Host | Command line | ✓ |
+| Nextcloud-oriented install option | ✗ | ✗ | ✓ | ✓ |
+| NFS over RDMA[^rdma-cards] | ✗ | Host | ✓ | ✓ |
+| Fibre Channel | ✗ | Host | ✗ | ✓ |
+| KMIP key management | ✗ | Host | ✗ | ✓ |
+| JBOF shelf management | ✗ | Host | ✗ | ✓ |
+| Model-specific enclosure and drive-bay controls | ✗ | Host | ✗ | ✓ |
+| HA failover and peer sync | ✗ | Host | ✗ | ✓ |
+| HA fencing and virtual IPs | ✗ | Host | ✗ | ✓ |
+| HA enclosure and drive-bay mapping | ✗ | Host | ✗ | ✓ |
+| HA peer alerts | ✗ | Host | ✗ | ✓ |
+| NVMe over Fabrics (TCP/RDMA) | ✗ | Host | ✗ | ✓ |
+| Price | Free | [US$39/yr (4 drives); US$99/yr or US$299 once (unlimited)](https://hexos.com/pricing) | Free | US$249 planned |
 
 [^rdma-cards]: Requires RDMA-capable adapters at both the NAS and client. Examples are NVIDIA [ConnectX-4 Lx EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-4-lx-en-card.pdf) and [ConnectX-5 EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-5-en-card.pdf) (RoCE). Match port type, speed, and cabling at both ends.
 
