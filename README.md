@@ -12,7 +12,7 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 Golden Gate uses TrueNAS Community Edition 25.04.2.6 as its primary source
 baseline, with selected newer components and geNASis changes. It carries forward
 management capabilities while keeping source and build inputs under independent
-control. **26.1.0 is the current public installer release.**
+control. **26.1.0 source is available; the installer download is temporarily unavailable.**
 
 [![Release](https://img.shields.io/badge/release-26.1.0-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.1.0)
 
@@ -30,7 +30,7 @@ optional component. Each component keeps its own upstream history and license.
 
 | Item | Current state |
 | --- | --- |
-| Published release | [`26.1.0` Golden Gate](https://github.com/pi0n00r/genasis/releases/tag/26.1.0), installer download and source |
+| Published release | [`26.1.0` Golden Gate](https://github.com/pi0n00r/genasis/releases/tag/26.1.0), source; installer download temporarily unavailable |
 | Primary source baseline | TrueNAS Community Edition 25.04.2.6, with selected newer components |
 | Kernel and storage | Linux 6.12.113 and OpenZFS 2.3.9 |
 
@@ -124,22 +124,7 @@ explicit commit here.
 
 ## Quick start
 
-For a fresh installation, download both ISO parts and the checksum file from
-the [26.1.0 release](https://github.com/pi0n00r/genasis/releases/tag/26.1.0).
-GitHub limits individual release files, so join the parts before writing the
-installer to a USB drive:
-
-```sh
-cat genasis-26.1.0-golden-gate-amd64.iso.part-00 \
-    genasis-26.1.0-golden-gate-amd64.iso.part-01 \
-    > genasis-26.1.0-golden-gate-amd64.iso
-sha256sum -c genasis-26.1.0-golden-gate-amd64.iso.sha256
-```
-
-Use the checksum result to confirm the complete image before installation.
-
-The public ISO is the standard build. Supporters may request a CPU-optimized
-build from a limited selection, subject to hardware compatibility.
+The 26.1.0 installer download is temporarily unavailable. The source build instructions follow.
 
 Use a disposable Debian build VM. First read the
 [build prerequisites](https://github.com/pi0n00r/truenas-scale-build/blob/d0aa10a3837054dbafee9a21d88c82173a65478c/README.md#build-environment), then:
