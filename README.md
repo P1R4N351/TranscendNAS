@@ -74,7 +74,7 @@ everyday NAS work: storage and snapshots, file sharing, applications, and virtua
 machines. The *Planet Forbidden* column describes a proposed edition, not a
 published installer.
 
-| Capability | TrueNAS Community 25.04 | Community + HexOS | Golden Gate | Golden Gate<br>*Planet Forbidden* |
+| Capability | TrueNAS Community 25.04 | Community<br>+ HexOS | Golden Gate | Golden Gate<br>*Planet Forbidden* |
 | --- | --- | --- | --- | --- |
 | Operating-system base | Debian 12 | Debian 12 | Debian 13 | Debian 13 |
 | OpenZFS | ✓ | ✓ | 2.3.9 | 2.4.5 |
@@ -94,7 +94,7 @@ published installer.
 | HA peer alerts | ✗ | ✗ | ✗ | ✓ |
 | NVMe over Fabrics (TCP/RDMA) | ✗ | ✗ | ✗ | ✓ |
 | Remote access | Third-party [^truenas-connect] | US$29/year[^hexos-anywhere] | Free third-party<sup>*</sup> | Free third-party<sup>*</sup> |
-| Price | Free | US$299 (unlimited)](https://hexos.com/pricing) | Free | US$249 |
+| Price | Free | [US$299 once](https://hexos.com/pricing/) | Free | US$249 |
 
 [^rdma-cards]: Requires RDMA-capable adapters at both the NAS and client. Examples are NVIDIA [ConnectX-4 Lx EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-4-lx-en-card.pdf) and [ConnectX-5 EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-5-en-card.pdf) (RoCE). Match port type, speed, and cabling at both ends.
 
