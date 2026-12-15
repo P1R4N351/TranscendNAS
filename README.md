@@ -1,5 +1,6 @@
 <!--
 AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 AI-NOTICE:License=AGPL-3.0-or-later
 AI-NOTICE:Project=geNASis
 AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
