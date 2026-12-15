@@ -43,12 +43,12 @@ base. *Planet Forbidden* is a proposed edition.
 The baseline is **TrueNAS Community Edition 25.04.2.6**, the source on which
 Golden Gate builds.
 
-[HexOS](https://hexos.com/) runs on a TrueNAS host, so its base components and
-advanced TrueNAS capabilities depend on the host's release and edition. "Host"
-in the HexOS column means the underlying TrueNAS system determines availability.
-HexOS also offers [simplified setup, curated apps and VMs, and Buddy
-Backup](https://hexos.com/features/), which the capability rows below do not
-compare.
+For a like-for-like comparison, the HexOS column uses [HexOS installed on
+TrueNAS Community 25.04.2.6](https://docs.hexos.com/blog/2026-11-24-truenas-app-catalog/).
+HexOS also supports newer TrueNAS releases, so its underlying system components
+and native capabilities can differ. The TrueNAS-native entries in that column
+refer to the host's TrueNAS interface; the selected HexOS-specific rows describe its
+[Command Deck](https://hexos.com/features/).
 
 For remote access to Golden Gate, choose a third-party option:
 
@@ -71,34 +71,39 @@ Nextcloud install profile with a Debian 13 base.
 
 For most people, the free edition should be more than sufficient for
 everyday NAS work: storage and snapshots, file sharing, applications, and virtual
-machines. The Planet Forbidden column describes a proposed edition, not a
+machines. The *Planet Forbidden* column describes a proposed edition, not a
 published installer.
 
-| Capability | TrueNAS Community 25.04 | HexOS | Golden Gate | Golden Gate<br>*Planet Forbidden* |
+| Capability | TrueNAS Community 25.04 | HexOS on TrueNAS 25.04.2.6 | Golden Gate | Golden Gate<br>*Planet Forbidden* |
 | --- | --- | --- | --- | --- |
-| Operating-system base | Debian 12 | Host | Debian 13 | Debian 13 |
-| OpenZFS | ✓ | Host | 2.3.9 | 2.4.5 |
-| Linux kernel | ✓ | Host | 6.12.113 | 6.12.113 |
-| Certificate authority | ✓ | Host | ✓ | ✓ |
-| Netdata-backed reporting | ✓ | Host | ✓ | ✓ |
-| Self-encrypting drive controls | Command line | Host | Command line | ✓ |
+| Operating-system base | Debian 12 | Debian 12 | Debian 13 | Debian 13 |
+| OpenZFS | ✓ | ✓ | 2.3.9 | 2.4.5 |
+| Linux kernel | ✓ | ✓ | 6.12.113 | 6.12.113 |
+| Certificate authority | ✓ | ✓ | ✓ | ✓ |
+| Netdata-backed reporting | ✓ | ✓ | ✓ | ✓ |
+| Self-encrypting drive controls | Command line | Command line | Command line | ✓ |
 | Nextcloud-oriented install option | ✗ | ✗ | ✓ | ✓ |
-| NFS over RDMA[^rdma-cards] | ✗ | Host | ✓ | ✓ |
-| Fibre Channel | ✗ | Host | ✗ | ✓ |
-| KMIP key management | ✗ | Host | ✗ | ✓ |
-| JBOF shelf management | ✗ | Host | ✗ | ✓ |
-| Model-specific enclosure and drive-bay controls | ✗ | Host | ✗ | ✓ |
-| HA failover and peer sync | ✗ | Host | ✗ | ✓ |
-| HA fencing and virtual IPs | ✗ | Host | ✗ | ✓ |
-| HA enclosure and drive-bay mapping | ✗ | Host | ✗ | ✓ |
-| HA peer alerts | ✗ | Host | ✗ | ✓ |
-| NVMe over Fabrics (TCP/RDMA) | ✗ | Host | ✗ | ✓ |
-| Remote access | Third-party options | HexOS Anywhere[^hexos-anywhere] | Third-party options | Third-party options |
+| NFS over RDMA[^rdma-cards] | ✗ | ✗ | ✓ | ✓ |
+| Fibre Channel | ✗ | ✗ | ✗ | ✓ |
+| KMIP key management | ✗ | ✗ | ✗ | ✓ |
+| JBOF shelf management | ✗ | ✗ | ✗ | ✓ |
+| Model-specific enclosure and drive-bay controls | ✗ | ✗ | ✗ | ✓ |
+| HA failover and peer sync | ✗ | ✗ | ✗ | ✓ |
+| HA fencing and virtual IPs | ✗ | ✗ | ✗ | ✓ |
+| HA enclosure and drive-bay mapping | ✗ | ✗ | ✗ | ✓ |
+| HA peer alerts | ✗ | ✗ | ✗ | ✓ |
+| NVMe over Fabrics (TCP/RDMA) | ✗ | ✗ | ✗ | ✓ |
+| Buddy Backup | ✗ | ✓ | ✗ | ✗ |
+| Guided app and VM setup | ✗ | ✓ | ✗ | ✗ |
+| Drive Certification and Hardware Advisor | ✗ | ✓ | ✗ | ✗ |
+| Remote access | Third-party options[^truenas-connect] | HexOS Anywhere (+US$29/yr with Lifetime)[^hexos-anywhere] | Third-party options | Third-party options |
 | Price | Free | [US$39/yr (4 drives); US$99/yr or US$299 once (unlimited)](https://hexos.com/pricing) | Free | US$249 planned |
 
 [^rdma-cards]: Requires RDMA-capable adapters at both the NAS and client. Examples are NVIDIA [ConnectX-4 Lx EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-4-lx-en-card.pdf) and [ConnectX-5 EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-5-en-card.pdf) (RoCE). Match port type, speed, and cabling at both ends.
 
-[^hexos-anywhere]: Included with HexOS annual plans; a [paid add-on for Lifetime](https://hexos.com/pricing/).
+[^truenas-connect]: [TrueNAS Connect requires TrueNAS 25.10.1 or later](https://connect.truenas.com/docs/tutorial/getting-started/) and is unavailable on the 25.04 baseline shown here.
+
+[^hexos-anywhere]: [HexOS Anywhere](https://docs.hexos.com/features/remote-access) is included with HexOS annual plans. For Lifetime, it is an optional US$29-per-year, per-server add-on at the base 25 Mbps speed.
 
 ✓ means included; ✗ means absent. Upstream's
 [25.10 release notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/)
