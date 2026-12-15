@@ -43,8 +43,8 @@ base. *Planet Forbidden* is a proposed edition.
 The baseline is **TrueNAS Community Edition 25.04.2.6**, the source on which
 Golden Gate builds.
 
-For a like-for-like comparison, the HexOS column uses [HexOS installed on
-TrueNAS Community 25.04.2.6](https://docs.hexos.com/blog/2026-11-24-truenas-app-catalog/).
+For a like-for-like comparison, the Community + HexOS column uses [HexOS
+installed on TrueNAS Community 25.04.2.6](https://docs.hexos.com/blog/2026-11-24-truenas-app-catalog/).
 HexOS also supports newer TrueNAS releases, so its underlying system components
 and native capabilities can differ. The TrueNAS-native entries in that column
 refer to the host's TrueNAS interface; the selected HexOS-specific rows describe its
@@ -74,7 +74,7 @@ everyday NAS work: storage and snapshots, file sharing, applications, and virtua
 machines. The *Planet Forbidden* column describes a proposed edition, not a
 published installer.
 
-| Capability | TrueNAS Community 25.04 | HexOS on TrueNAS 25.04.2.6 | Golden Gate | Golden Gate<br>*Planet Forbidden* |
+| Capability | TrueNAS Community 25.04 | Community + HexOS | Golden Gate | Golden Gate<br>*Planet Forbidden* |
 | --- | --- | --- | --- | --- |
 | Operating-system base | Debian 12 | Debian 12 | Debian 13 | Debian 13 |
 | OpenZFS | ✓ | ✓ | 2.3.9 | 2.4.5 |
