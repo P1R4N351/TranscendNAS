@@ -81,7 +81,7 @@ published installer.
 | Linux kernel | ✓ | ✓ | 6.12.113 | 6.12.113 |
 | Certificate authority | ✓ | ✓ | ✓ | ✓ |
 | Netdata-backed reporting | ✓ | ✓ | ✓ | ✓ |
-| Self-encrypting drive controls | Command line | Command line | Command line | ✓ |
+| Self-encrypting drive controls | Command&nbsp;line | Command&nbsp;line | Command&nbsp;line | ✓ |
 | Nextcloud-oriented install option | ✗ | ✗ | ✓ | ✓ |
 | NFS over RDMA[^rdma-cards] | ✗ | ✗ | ✓ | ✓ |
 | Fibre Channel | ✗ | ✗ | ✗ | ✓ |
