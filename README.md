@@ -94,7 +94,7 @@ published installer.
 | HA peer alerts | ✗ | ✗ | ✗ | ✓ |
 | NVMe over Fabrics (TCP/RDMA) | ✗ | ✗ | ✗ | ✓ |
 | Remote access | Third-party [^truenas-connect] | US$29/year[^hexos-anywhere] | Free third-party<sup>*</sup> | Free third-party<sup>*</sup> |
-| Price | Free | [US$299 once](https://hexos.com/pricing/) | Free | US$249 |
+| Price | Free | US$299 (https://hexos.com/pricing/) | Free | US$249 |
 
 [^rdma-cards]: Requires RDMA-capable adapters at both the NAS and client. Examples are NVIDIA [ConnectX-4 Lx EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-4-lx-en-card.pdf) and [ConnectX-5 EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-5-en-card.pdf) (RoCE). Match port type, speed, and cabling at both ends.
 
