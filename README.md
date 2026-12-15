@@ -74,6 +74,8 @@ everyday NAS work: storage and snapshots, file sharing, applications, and virtua
 machines. The Planet Forbidden column describes a proposed edition, not a
 published installer.
 
+Please consider being a supporter for CAD 139 (~USD 99).
+
 | Capability | TrueNAS Community 25.04 | HexOS | Golden Gate | Golden Gate<br>*Planet Forbidden* |
 | --- | --- | --- | --- | --- |
 | Operating-system base | Debian 12 | Host | Debian 13 | Debian 13 |
