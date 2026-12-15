@@ -96,14 +96,16 @@ published installer.
 | Buddy Backup | ✗ | ✓ | ✗ | ✗ |
 | Guided app and VM setup | ✗ | ✓ | ✗ | ✗ |
 | Drive Certification and Hardware Advisor | ✗ | ✓ | ✗ | ✗ |
-| Remote access | Third-party options[^truenas-connect] | HexOS Anywhere (+US$29/yr with Lifetime)[^hexos-anywhere] | Third-party options | Third-party options |
+| Remote access | Third-party options[^truenas-connect] | US$29/year[^hexos-anywhere] | Free third-party<sup>*</sup> | Free third-party<sup>*</sup> |
 | Price | Free | [US$39/yr (4 drives); US$99/yr or US$299 once (unlimited)](https://hexos.com/pricing) | Free | US$249 planned |
 
 [^rdma-cards]: Requires RDMA-capable adapters at both the NAS and client. Examples are NVIDIA [ConnectX-4 Lx EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-4-lx-en-card.pdf) and [ConnectX-5 EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-5-en-card.pdf) (RoCE). Match port type, speed, and cabling at both ends.
 
 [^truenas-connect]: [TrueNAS Connect requires TrueNAS 25.10.1 or later](https://connect.truenas.com/docs/tutorial/getting-started/) and is unavailable on the 25.04 baseline shown here.
 
-[^hexos-anywhere]: [HexOS Anywhere](https://docs.hexos.com/features/remote-access) is included with HexOS annual plans. For Lifetime, it is an optional US$29-per-year, per-server add-on at the base 25 Mbps speed.
+[^hexos-anywhere]: [HexOS Anywhere](https://docs.hexos.com/features/remote-access) is an optional US$29/year per-server add-on for Lifetime. It is included with HexOS annual plans.
+
+\* Free third-party remote-access options include [NetBird](https://docs.netbird.io/get-started/install/truenas), [Tailscale](https://tailscale.com/pricing/), [Headscale](https://headscale.net/stable/usage/getting-started/), and [Pangolin](https://docs.pangolin.net/about/pangolin-cloud-vs-self-hosted). Free plans or self-hosted software are available; hosting and network costs may apply.
 
 ✓ means included; ✗ means absent. Upstream's
 [25.10 release notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/)
