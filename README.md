@@ -67,7 +67,11 @@ Nextcloud install profile with a Debian 13 base.
 
 For most people, the free edition should be more than sufficient for
 everyday NAS work: storage and snapshots, file sharing, applications, and virtual
-machines. The *Planet Forbidden* column describes an in-development edition, not a
+machines.
+
+Please consider being a supporter for CAD 139 (~USD 99).
+
+The *Planet Forbidden* column describes an in-development edition, not a
 published installer.
 
 | Capability | TrueNAS Community 25.04 | Community<br>+ HexOS | Golden Gate | Golden Gate<br>*Planet Forbidden* |
