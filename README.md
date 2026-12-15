@@ -36,7 +36,7 @@ optional component. Each component keeps its own upstream history and license.
 
 Golden Gate 26.1.0 includes the Kubernetes migration cleanup, OpenZFS
 2.3.9, NVIDIA's 580.173.02 open kernel module build path, and a Debian 13
-base. *Planet Forbidden* is a proposed edition.
+base. *Planet Forbidden* is a production-stable, in-development edition.
 
 ## Edition comparison
 
@@ -45,10 +45,6 @@ Golden Gate builds.
 
 For a like-for-like comparison, the Community + HexOS column uses [HexOS
 installed on TrueNAS Community 25.04.2.6](https://docs.hexos.com/blog/2026-11-24-truenas-app-catalog/).
-HexOS also supports newer TrueNAS releases, so its underlying system components
-and native capabilities can differ. The TrueNAS-native entries in that column
-refer to the host's TrueNAS interface; the selected HexOS-specific rows describe its
-[Command Deck](https://hexos.com/features/).
 
 For remote access to Golden Gate, choose a third-party option:
 
@@ -71,7 +67,7 @@ Nextcloud install profile with a Debian 13 base.
 
 For most people, the free edition should be more than sufficient for
 everyday NAS work: storage and snapshots, file sharing, applications, and virtual
-machines. The *Planet Forbidden* column describes a proposed edition, not a
+machines. The *Planet Forbidden* column describes an in-development edition, not a
 published installer.
 
 | Capability | TrueNAS Community 25.04 | Community<br>+ HexOS | Golden Gate | Golden Gate<br>*Planet Forbidden* |
