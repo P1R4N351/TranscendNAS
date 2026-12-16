@@ -121,7 +121,7 @@ distinguishes Community command-line access from Enterprise web controls.
 | [Installer](https://github.com/pi0n00r/truenas-installer) | Installation paths, including the optional Nextcloud setting; its exact commit is pinned by the build recipe. |
 | [Container recipes](https://github.com/pi0n00r/containers) | Optional application recipes. This submodule is separate from the installer image. |
 
-The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/f3c6d549ec922fd1078e06c2c854a2e68fa3fce4/conf/fork-source-lock.toml)
+The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/28594fc0d7ea7ac817e4852fd3660e244b07551d/conf/fork-source-lock.toml)
 records modified component revisions. Its shipped source manifest and
 revision check cover the other package sources. The two submodule commits in
 this repository are the top-level checkpoint; changing either requires an
@@ -142,7 +142,7 @@ The public ISO is the standard build. Supporters may request a CPU-optimized
 build from a limited selection, subject to hardware compatibility.
 
 Use a disposable Debian build VM. First read the
-[build prerequisites](https://github.com/pi0n00r/truenas-scale-build/blob/f3c6d549ec922fd1078e06c2c854a2e68fa3fce4/README.md#build-environment), then:
+[build prerequisites](https://github.com/pi0n00r/truenas-scale-build/blob/28594fc0d7ea7ac817e4852fd3660e244b07551d/README.md#build-environment), then:
 
 ```sh
 git clone https://github.com/pi0n00r/genasis.git
@@ -155,7 +155,7 @@ make verify
 verify` checks that the submodules are at their recorded commits, then checks
 the build recipe's fork payload and source revisions. Build commands and
 resource requirements are documented in the
-[build recipe](https://github.com/pi0n00r/truenas-scale-build/blob/f3c6d549ec922fd1078e06c2c854a2e68fa3fce4/README.md#build-environment). No pool feature upgrade
+[build recipe](https://github.com/pi0n00r/truenas-scale-build/blob/28594fc0d7ea7ac817e4852fd3660e244b07551d/README.md#build-environment). No pool feature upgrade
 is part of this workflow.
 
 ## Nextcloud integration
