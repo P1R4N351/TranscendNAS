@@ -120,7 +120,7 @@ distinguishes Community command-line access from Enterprise web controls.
 | [Installer](https://github.com/pi0n00r/truenas-installer) | Installation paths, including the optional Nextcloud setting; its exact commit is pinned by the build recipe. |
 | [Container recipes](https://github.com/pi0n00r/containers) | Optional application recipes. This submodule is separate from the installer image. |
 
-The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/8f08cfe1c6f27a135075c6c1507a1eb94da8535d/conf/fork-source-lock.toml)
+The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/73ab80c14615d5064495fcb0a179dcfd1c9e76f0/conf/fork-source-lock.toml)
 records modified component revisions. Its shipped source manifest and
 revision check cover the other package sources. The two submodule commits in
 this repository are the top-level checkpoint; changing either requires an
@@ -132,7 +132,7 @@ Download both ISO parts from the [26.1.1 release](https://github.com/pi0n00r/gen
 
 ```sh
 cat genasis-goldengate-26.1.1.iso.part00 genasis-goldengate-26.1.1.iso.part01 > genasis-goldengate-26.1.1.iso
-printf "%s  %s\n" 0db560d11084975fa6d361860dd8ff6248e33f19be282369839de881ec586b9b genasis-goldengate-26.1.1.iso | sha256sum -c -
+printf "%s  %s\n" c8dce05a51ef5dc5d7ebe6b8579e52d43aa1da0bbaeda06966601fe34fdec115 genasis-goldengate-26.1.1.iso | sha256sum -c -
 ```
 
 The source build instructions follow.
@@ -141,7 +141,7 @@ The public ISO is the standard build. Supporters may request a CPU-optimized
 build from a limited selection, subject to hardware compatibility.
 
 Use a disposable Debian build VM. First read the
-[build prerequisites](https://github.com/pi0n00r/truenas-scale-build/blob/8f08cfe1c6f27a135075c6c1507a1eb94da8535d/README.md#build-environment), then:
+[build prerequisites](https://github.com/pi0n00r/truenas-scale-build/blob/73ab80c14615d5064495fcb0a179dcfd1c9e76f0/README.md#build-environment), then:
 
 ```sh
 git clone https://github.com/pi0n00r/genasis.git
@@ -155,7 +155,7 @@ make verify
 verify` checks that the submodules are at their recorded commits, then checks
 the build recipe's fork payload and source revisions. Build commands and
 resource requirements are documented in the
-[build recipe](https://github.com/pi0n00r/truenas-scale-build/blob/8f08cfe1c6f27a135075c6c1507a1eb94da8535d/README.md#build-environment). No pool feature upgrade
+[build recipe](https://github.com/pi0n00r/truenas-scale-build/blob/73ab80c14615d5064495fcb0a179dcfd1c9e76f0/README.md#build-environment). No pool feature upgrade
 is part of this workflow.
 
 ## Nextcloud integration
