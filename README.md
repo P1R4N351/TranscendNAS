@@ -79,22 +79,22 @@ published installer.
 | Operating-system base | Debian 12 | Debian 12 | Debian 13 | Debian 13 |
 | OpenZFS | ✓ | ✓ | 2.3.9 | 2.4.5 |
 | Linux kernel | ✓ | ✓ | 6.12.113 | 6.12.113 |
-| Certificate authority | ✓ | ✓ | ✓ | ✓ |
-| Netdata-backed reporting | ✓ | ✓ | ✓ | ✓ |
-| Self-encrypting drive controls | Command&nbsp;line | Command&nbsp;line | Command&nbsp;line | ✓ |
-| Nextcloud-oriented install option | ✗ | ✗ | ✓ | ✓ |
-| NFS over RDMA[^rdma-cards] | ✗ | ✗ | ✓ | ✓ |
-| Fibre Channel | ✗ | ✗ | ✗ | ✓ |
-| KMIP key management | ✗ | ✗ | ✗ | ✓ |
-| JBOF shelf management | ✗ | ✗ | ✗ | ✓ |
-| Model-specific enclosure and drive-bay controls | ✗ | ✗ | ✗ | ✓ |
-| HA failover and peer sync | ✗ | ✗ | ✗ | ✓ |
-| HA fencing and virtual IPs | ✗ | ✗ | ✗ | ✓ |
-| HA enclosure and drive-bay mapping | ✗ | ✗ | ✗ | ✓ |
-| HA peer alerts | ✗ | ✗ | ✗ | ✓ |
-| NVMe over Fabrics (TCP/RDMA) | ✗ | ✗ | ✗ | ✓ |
+| Certificate authority | ✓ | ✓ | ✓ | In validation |
+| Netdata-backed reporting | ✓ | ✓ | ✓ | In validation |
+| Self-encrypting drive controls | Command&nbsp;line | Command&nbsp;line | Command&nbsp;line | In validation |
+| Nextcloud-oriented install option | ✗ | ✗ | ✓ | In validation |
+| NFS over RDMA[^rdma-cards] | ✗ | ✗ | ✓ | In validation |
+| Fibre Channel | ✗ | ✗ | ✗ | In validation |
+| KMIP key management | ✗ | ✗ | ✗ | Planned |
+| JBOF shelf management | ✗ | ✗ | ✗ | In validation |
+| Model-specific enclosure and drive-bay controls | ✗ | ✗ | ✗ | Planned |
+| HA failover and peer sync | ✗ | ✗ | ✗ | Planned |
+| HA fencing and virtual IPs | ✗ | ✗ | ✗ | Planned |
+| HA enclosure and drive-bay mapping | ✗ | ✗ | ✗ | Planned |
+| HA peer alerts | ✗ | ✗ | ✗ | Planned |
+| NVMe over Fabrics (TCP/RDMA) | ✗ | ✗ | ✗ | In validation |
 | Remote access | Third-party [^truenas-connect] | US$29/year[^hexos-anywhere] | Free third-party<sup>*</sup> | Free third-party<sup>*</sup> |
-| Price | Free | US$299 | Free | US$249 |
+| Price | Free | US$299 | Free | US$249 planned |
 
 [^rdma-cards]: Requires RDMA-capable adapters at both the NAS and client. Examples are NVIDIA [ConnectX-4 Lx EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-4-lx-en-card.pdf) and [ConnectX-5 EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-5-en-card.pdf) (RoCE). Match port type, speed, and cabling at both ends.
 
@@ -104,7 +104,7 @@ published installer.
 
 \* Free third-party remote-access options include [NetBird](https://docs.netbird.io/get-started/install/truenas), [Tailscale](https://tailscale.com/pricing/), [Headscale](https://headscale.net/stable/usage/getting-started/), and [Pangolin](https://docs.pangolin.net/about/pangolin-cloud-vs-self-hosted). Free plans or self-hosted software are available; hosting and network costs may apply.
 
-✓ means included; ✗ means absent. Upstream's
+For the unpublished Planet Forbidden edition, **In validation** means source exists but the capability is not yet offered; **Planned** means it is absent from the selected source. The 26.2 column makes no availability claim. Elsewhere, ✓ means included and ✗ means absent. Upstream's
 [25.10 release notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/)
 record the later removal of certificate-authority functionality; its
 [25.04 SED documentation](https://www.truenas.com/docs/scale/25.04/scaleuireference/systemsettings/advancedsettingsscreen/)
