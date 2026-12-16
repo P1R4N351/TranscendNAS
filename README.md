@@ -84,7 +84,8 @@ Please consider being a supporter for CAD 139 (~USD 99).
 | Linux kernel | ✓ | Host | 6.12.113 | 6.12.113 |
 | Certificate authority | ✓ | Host | ✓ | In validation |
 | Netdata-backed reporting | ✓ | Host | ✓ | In validation |
-| Self-encrypting drive controls | Command line | Host | Command line | Not offered |
+| SED command-line management | ✓ | Host | ✓ | Carried forward from 26.1 |
+| SED web controls | ✗ | Host | ✗ | Not offered |
 | Nextcloud-oriented install option | ✗ | ✗ | ✓ | In validation |
 | NFS over RDMA[^rdma-cards] | ✗ | Host | ✓ | Carried forward from 26.1 |
 | Fibre Channel | ✗ | Host | ✗ | Not offered |
