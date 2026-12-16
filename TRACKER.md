@@ -16,7 +16,7 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 | [`26.1.0`](https://github.com/pi0n00r/genasis/releases/tag/26.1.0) | Community edition; Debian 13 operating-system base, NFS over RDMA | Source release; installer asset withdrawn |
 | [`26.1.1`](https://github.com/pi0n00r/genasis/releases/tag/26.1.1) | Golden Gate bug fixes | Source and installer release; see ACL erratum |
 | [`26.1.2`](https://github.com/pi0n00r/genasis/releases/tag/26.1.2) | Corrected Nextcloud rsync ACL handling | Current Community source and installer release |
-| `26.2.0` | <em>Planet Forbidden</em> Edition; OpenZFS 2.4.5; carries forward the 26.1 baseline. The [edition comparison](README.md#edition-comparison) identifies capabilities absent or not offered. | In development; no installer published |
+| `26.2.0` | <em>Planet Forbidden</em> Edition; OpenZFS 2.4.5; carries forward the 26.1 baseline. The [edition comparison](README.md#edition-comparison) identifies capabilities included or absent. | In development; no installer published |
 
 ## Versioning
 
