@@ -12,9 +12,9 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 Golden Gate uses TrueNAS Community Edition 25.04.2.6 as its primary source
 baseline, with selected newer components and geNASis changes. It carries forward
 management capabilities while keeping source and build inputs under independent
-control. **Golden Gate 26.1.1 is the current Community release.**
+control. **Golden Gate 26.1.2 is the current Community release.**
 
-[![Release](https://img.shields.io/badge/release-26.1.1-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.1.1)
+[![Release](https://img.shields.io/badge/release-26.1.2-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.1.2)
 
 [Status](#golden-gate-status) | [Edition comparison](#edition-comparison) | [Components](#components) | [Quick start](#quick-start) | [Nextcloud integration](#nextcloud-integration) | [License](#license)
 
@@ -30,11 +30,11 @@ optional component. Each component keeps its own upstream history and license.
 
 | Item | Current state |
 | --- | --- |
-| Published release | [`26.1.1` Golden Gate](https://github.com/pi0n00r/genasis/releases/tag/26.1.1), installer and source |
+| Published release | [`26.1.2` Golden Gate](https://github.com/pi0n00r/genasis/releases/tag/26.1.2), installer and source |
 | Primary source baseline | TrueNAS Community Edition 25.04.2.6, with selected newer components |
 | Kernel and storage | Linux 6.12.113 and OpenZFS 2.3.9 |
 
-Golden Gate 26.1.1 includes the Kubernetes migration cleanup, OpenZFS
+Golden Gate 26.1.2 includes the Kubernetes migration cleanup, OpenZFS
 2.3.9, NVIDIA's 580.173.02 open kernel module build path, and a Debian 13
 base. *Planet Forbidden* is a production-stable, in-development edition.
 
@@ -128,11 +128,11 @@ explicit commit here.
 
 ## Quick start
 
-Download both ISO parts from the [26.1.1 release](https://github.com/pi0n00r/genasis/releases/tag/26.1.1), then join and verify them:
+Download both ISO parts from the [26.1.2 release](https://github.com/pi0n00r/genasis/releases/tag/26.1.2), then join and verify them:
 
 ```sh
-cat genasis-goldengate-26.1.1.iso.part00 genasis-goldengate-26.1.1.iso.part01 > genasis-goldengate-26.1.1.iso
-printf "%s  %s\n" c8dce05a51ef5dc5d7ebe6b8579e52d43aa1da0bbaeda06966601fe34fdec115 genasis-goldengate-26.1.1.iso | sha256sum -c -
+cat genasis-goldengate-26.1.2.iso.part00 genasis-goldengate-26.1.2.iso.part01 > genasis-goldengate-26.1.2.iso
+printf "%s  %s\n" 00eddfa7f5a74cb94235be82e839efd167e07ff32e72dbfe7240585db821e5b8 genasis-goldengate-26.1.2.iso | sha256sum -c -
 ```
 
 The source build instructions follow.
@@ -146,7 +146,7 @@ Use a disposable Debian build VM. First read the
 ```sh
 git clone https://github.com/pi0n00r/genasis.git
 cd genasis
-git checkout 26.1.1
+git checkout 26.1.2
 make checkout
 make verify
 ```
