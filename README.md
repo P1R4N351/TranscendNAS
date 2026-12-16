@@ -82,20 +82,20 @@ Please consider being a supporter for CAD 139 (~USD 99).
 | Operating-system base | Debian 12 | Host | Debian 13 | Debian 13 |
 | OpenZFS | ✓ | Host | 2.3.9 | 2.4.5 |
 | Linux kernel | ✓ | Host | 6.12.113 | 6.12.113 |
-| Certificate authority | ✓ | Host | ✓ | ✓ |
-| Netdata-backed reporting | ✓ | Host | ✓ | ✓ |
-| Self-encrypting drive controls | Command line | Host | Command line | ✓ |
-| Nextcloud-oriented install option | ✗ | ✗ | ✓ | ✓ |
-| NFS over RDMA[^rdma-cards] | ✗ | Host | ✓ | ✓ |
-| Fibre Channel | ✗ | Host | ✗ | ✓ |
+| Certificate authority | ✓ | Host | ✓ | In validation |
+| Netdata-backed reporting | ✓ | Host | ✓ | In validation |
+| Self-encrypting drive controls | Command line | Host | Command line | In validation |
+| Nextcloud-oriented install option | ✗ | ✗ | ✓ | In validation |
+| NFS over RDMA[^rdma-cards] | ✗ | Host | ✓ | In validation |
+| Fibre Channel | ✗ | Host | ✗ | In validation |
 | KMIP key management | ✗ | Host | ✗ | Planned |
-| JBOF shelf management | ✗ | Host | ✗ | ✓ |
+| JBOF shelf management | ✗ | Host | ✗ | In validation |
 | Model-specific enclosure and drive-bay controls | ✗ | Host | ✗ | Planned |
 | HA failover and peer sync | ✗ | Host | ✗ | Planned |
 | HA fencing and virtual IPs | ✗ | Host | ✗ | Planned |
 | HA enclosure and drive-bay mapping | ✗ | Host | ✗ | Planned |
 | HA peer alerts | ✗ | Host | ✗ | Planned |
-| NVMe over Fabrics (TCP/RDMA) | ✗ | Host | ✗ | ✓ |
+| NVMe over Fabrics (TCP/RDMA) | ✗ | Host | ✗ | In validation |
 | Remote access | Third-party options | HexOS Anywhere[^hexos-anywhere] | Third-party options | Third-party options |
 | Price | Free | [US$39/yr (4 drives); US$99/yr or US$299 once (unlimited)](https://hexos.com/pricing) | Free | US$249 planned |
 
@@ -103,9 +103,7 @@ Please consider being a supporter for CAD 139 (~USD 99).
 
 [^hexos-anywhere]: Included with HexOS annual plans; a [paid add-on for Lifetime](https://hexos.com/pricing/).
 
-✓ means included in the selected source; ✗ means absent. Planned means the
-capability is a target for the unpublished edition, not present in the
-selected source. Upstream's
+For the unpublished Planet Forbidden edition, **In validation** means source exists but the capability is not yet offered; **Planned** means it is absent from the selected source. The 26.2 column makes no availability claim. Elsewhere, ✓ means included and ✗ means absent. Upstream's
 [25.10 release notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/)
 record the later removal of certificate-authority functionality; its
 [25.04 SED documentation](https://www.truenas.com/docs/scale/25.04/scaleuireference/systemsettings/advancedsettingsscreen/)
