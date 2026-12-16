@@ -13,9 +13,9 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 Golden Gate uses TrueNAS Community Edition 25.04.2.6 as its primary source
 baseline, with selected newer components and geNASis changes. It carries forward
 management capabilities while keeping source and build inputs under independent
-control. **Golden Gate 26.1.0 is available as source and an installer image.**
+control. **Golden Gate 26.1.1 is available as source and an installer image.**
 
-[![Release](https://img.shields.io/badge/release-26.1.0-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.1.0)
+[![Release](https://img.shields.io/badge/release-26.1.1-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.1.1)
 
 [Status](#golden-gate-status) | [Edition comparison](#edition-comparison) | [Components](#components) | [Quick start](#quick-start) | [Nextcloud integration](#nextcloud-integration) | [License](#license)
 
@@ -31,11 +31,11 @@ optional component. Each component keeps its own upstream history and license.
 
 | Item | Current state |
 | --- | --- |
-| Published release | [`26.1.0` Golden Gate](https://github.com/pi0n00r/genasis/releases/tag/26.1.0), source and installer |
+| Published release | [`26.1.1` Golden Gate](https://github.com/pi0n00r/genasis/releases/tag/26.1.1), source and installer |
 | Primary source baseline | TrueNAS Community Edition 25.04.2.6, with selected newer components |
 | Kernel and storage | Linux 6.12.113 and OpenZFS 2.3.9 |
 
-Golden Gate 26.1.0 includes the Kubernetes migration cleanup, OpenZFS
+Golden Gate 26.1.1 includes the Kubernetes migration cleanup, OpenZFS
 2.3.9, NVIDIA's 580.173.02 open kernel module build path, and a Debian 13
 base. *Planet Forbidden* is an edition in development.
 
@@ -127,11 +127,11 @@ explicit commit here.
 
 ## Quick start
 
-Download both [ISO part 00](https://github.com/pi0n00r/genasis/releases/download/26.1.0/genasis-goldengate-26.1.0.iso.part-00) and [ISO part 01](https://github.com/pi0n00r/genasis/releases/download/26.1.0/genasis-goldengate-26.1.0.iso.part-01), plus the [ISO checksum](https://github.com/pi0n00r/genasis/releases/download/26.1.0/genasis-goldengate-26.1.0.iso.sha256). Place them in one directory, then join and check the image:
+Download both ISO parts and the checksum file from the [26.1.1 release](https://github.com/pi0n00r/genasis/releases/tag/26.1.1). Join the parts and verify the image:
 
 ```sh
-cat genasis-goldengate-26.1.0.iso.part-00 genasis-goldengate-26.1.0.iso.part-01 > genasis-goldengate-26.1.0.iso
-sha256sum -c genasis-goldengate-26.1.0.iso.sha256
+cat genasis-goldengate-26.1.1.iso.part00 genasis-goldengate-26.1.1.iso.part01 > genasis-goldengate-26.1.1.iso
+printf "%s  %s\n" c8dce05a51ef5dc5d7ebe6b8579e52d43aa1da0bbaeda06966601fe34fdec115 genasis-goldengate-26.1.1.iso | sha256sum -c -
 ```
 
 The source build instructions follow.
