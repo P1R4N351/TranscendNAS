@@ -88,13 +88,13 @@ Please consider being a supporter for CAD 139 (~USD 99).
 | Nextcloud-oriented install option | ✗ | ✗ | ✓ | ✓ |
 | NFS over RDMA[^rdma-cards] | ✗ | Host | ✓ | ✓ |
 | Fibre Channel | ✗ | Host | ✗ | ✓ |
-| KMIP key management | ✗ | Host | ✗ | ✓ |
+| KMIP key management | ✗ | Host | ✗ | Planned |
 | JBOF shelf management | ✗ | Host | ✗ | ✓ |
-| Model-specific enclosure and drive-bay controls | ✗ | Host | ✗ | ✓ |
-| HA failover and peer sync | ✗ | Host | ✗ | ✓ |
-| HA fencing and virtual IPs | ✗ | Host | ✗ | ✓ |
-| HA enclosure and drive-bay mapping | ✗ | Host | ✗ | ✓ |
-| HA peer alerts | ✗ | Host | ✗ | ✓ |
+| Model-specific enclosure and drive-bay controls | ✗ | Host | ✗ | Planned |
+| HA failover and peer sync | ✗ | Host | ✗ | Planned |
+| HA fencing and virtual IPs | ✗ | Host | ✗ | Planned |
+| HA enclosure and drive-bay mapping | ✗ | Host | ✗ | Planned |
+| HA peer alerts | ✗ | Host | ✗ | Planned |
 | NVMe over Fabrics (TCP/RDMA) | ✗ | Host | ✗ | ✓ |
 | Remote access | Third-party options | HexOS Anywhere[^hexos-anywhere] | Third-party options | Third-party options |
 | Price | Free | [US$39/yr (4 drives); US$99/yr or US$299 once (unlimited)](https://hexos.com/pricing) | Free | US$249 planned |
@@ -103,7 +103,9 @@ Please consider being a supporter for CAD 139 (~USD 99).
 
 [^hexos-anywhere]: Included with HexOS annual plans; a [paid add-on for Lifetime](https://hexos.com/pricing/).
 
-✓ means included; ✗ means absent. Upstream's
+✓ means included in the selected source; ✗ means absent. Planned means the
+capability is a target for the unpublished edition, not present in the
+selected source. Upstream's
 [25.10 release notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/)
 record the later removal of certificate-authority functionality; its
 [25.04 SED documentation](https://www.truenas.com/docs/scale/25.04/scaleuireference/systemsettings/advancedsettingsscreen/)
@@ -119,7 +121,7 @@ distinguishes Community command-line access from Enterprise web controls.
 | [Installer](https://github.com/pi0n00r/truenas-installer) | Installation paths, including the optional Nextcloud setting; its exact commit is pinned by the build recipe. |
 | [Container recipes](https://github.com/pi0n00r/containers) | Optional application recipes. This submodule is separate from the installer image. |
 
-The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/f557dfb531c4d274d91d4944859dd371fe62a9d0/conf/fork-source-lock.toml)
+The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/320ce0ce2875055f585eb0dba03b074357fb7765/conf/fork-source-lock.toml)
 records modified component revisions. Its shipped source manifest and
 revision check cover the other package sources. The two submodule commits in
 this repository are the top-level checkpoint; changing either requires an
