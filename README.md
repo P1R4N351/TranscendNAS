@@ -83,7 +83,7 @@ published installer.
 | Netdata-backed reporting | ✓ | ✓ | ✓ | In validation |
 | Self-encrypting drive controls | Command&nbsp;line | Command&nbsp;line | Command&nbsp;line | Not offered |
 | Nextcloud-oriented install option | ✗ | ✗ | ✓ | In validation |
-| NFS over RDMA[^rdma-cards] | ✗ | ✗ | ✓ | Not offered |
+| NFS over RDMA[^rdma-cards] | ✗ | ✗ | ✓ | Carried forward from 26.1 |
 | Fibre Channel | ✗ | ✗ | ✗ | Not offered |
 | KMIP key management | ✗ | ✗ | ✗ | Absent |
 | JBOF shelf management | ✗ | ✗ | ✗ | Not offered |
@@ -104,7 +104,7 @@ published installer.
 
 \* Free third-party remote-access options include [NetBird](https://docs.netbird.io/get-started/install/truenas), [Tailscale](https://tailscale.com/pricing/), [Headscale](https://headscale.net/stable/usage/getting-started/), and [Pangolin](https://docs.pangolin.net/about/pangolin-cloud-vs-self-hosted). Free plans or self-hosted software are available; hosting and network costs may apply.
 
-The Planet Forbidden edition is unpublished. In its column, **Absent** means the selected source has no implementation; **Not offered** means the capability is outside the 26.2 offering, even if source exists; **In validation** means no availability claim until the final image passes acceptance. Elsewhere, ✓ means included and ✗ means absent. Upstream's
+The Planet Forbidden edition is unpublished. In its column, **Absent** means the selected source has no implementation; **Not offered** means the capability is outside the 26.2 offering, even if source exists; **Carried forward from 26.1** identifies an existing feature with the same hardware requirements; **In validation** means no availability claim until the final image passes acceptance. Elsewhere, ✓ means included and ✗ means absent. Upstream's
 [25.10 release notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/)
 record the later removal of certificate-authority functionality; its
 [25.04 SED documentation](https://www.truenas.com/docs/scale/25.04/scaleuireference/systemsettings/advancedsettingsscreen/)
