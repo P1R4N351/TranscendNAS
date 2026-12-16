@@ -86,7 +86,7 @@ Please consider being a supporter for CAD 139 (~USD 99).
 | Netdata-backed reporting | ✓ | Host | ✓ | In validation |
 | Self-encrypting drive controls | Command line | Host | Command line | Not offered |
 | Nextcloud-oriented install option | ✗ | ✗ | ✓ | In validation |
-| NFS over RDMA[^rdma-cards] | ✗ | Host | ✓ | Not offered |
+| NFS over RDMA[^rdma-cards] | ✗ | Host | ✓ | Carried forward from 26.1 |
 | Fibre Channel | ✗ | Host | ✗ | Not offered |
 | KMIP key management | ✗ | Host | ✗ | Absent |
 | JBOF shelf management | ✗ | Host | ✗ | Not offered |
@@ -103,7 +103,7 @@ Please consider being a supporter for CAD 139 (~USD 99).
 
 [^hexos-anywhere]: Included with HexOS annual plans; a [paid add-on for Lifetime](https://hexos.com/pricing/).
 
-The Planet Forbidden edition is unpublished. In its column, **Absent** means the selected source has no implementation; **Not offered** means the capability is outside the 26.2 offering, even if source exists; **In validation** means no availability claim until the final image passes acceptance. Elsewhere, ✓ means included and ✗ means absent. Upstream's
+The Planet Forbidden edition is unpublished. In its column, **Absent** means the selected source has no implementation; **Not offered** means the capability is outside the 26.2 offering, even if source exists; **Carried forward from 26.1** identifies an existing feature with the same hardware requirements; **In validation** means no availability claim until the final image passes acceptance. Elsewhere, ✓ means included and ✗ means absent. Upstream's
 [25.10 release notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/)
 record the later removal of certificate-authority functionality; its
 [25.04 SED documentation](https://www.truenas.com/docs/scale/25.04/scaleuireference/systemsettings/advancedsettingsscreen/)
