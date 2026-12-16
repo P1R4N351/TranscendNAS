@@ -12,7 +12,7 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 Golden Gate uses TrueNAS Community Edition 25.04.2.6 as its primary source
 baseline, with selected newer components and geNASis changes. It carries forward
 management capabilities while keeping source and build inputs under independent
-control. **Golden Gate 26.1.0 is available as source and an installer image.**
+control. **Golden Gate 26.1.0 remains available as source; its installer image has been withdrawn.**
 
 [![Release](https://img.shields.io/badge/release-26.1.0-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.1.0)
 
@@ -30,7 +30,7 @@ optional component. Each component keeps its own upstream history and license.
 
 | Item | Current state |
 | --- | --- |
-| Published release | [`26.1.0` Golden Gate](https://github.com/pi0n00r/genasis/releases/tag/26.1.0), source and installer |
+| Published release | [`26.1.0` Golden Gate](https://github.com/pi0n00r/genasis/releases/tag/26.1.0), source only |
 | Primary source baseline | TrueNAS Community Edition 25.04.2.6, with selected newer components |
 | Kernel and storage | Linux 6.12.113 and OpenZFS 2.3.9 |
 
@@ -128,12 +128,7 @@ explicit commit here.
 
 ## Quick start
 
-Download both [ISO part 00](https://github.com/pi0n00r/genasis/releases/download/26.1.0/genasis-goldengate-26.1.0.iso.part-00) and [ISO part 01](https://github.com/pi0n00r/genasis/releases/download/26.1.0/genasis-goldengate-26.1.0.iso.part-01), plus the [ISO checksum](https://github.com/pi0n00r/genasis/releases/download/26.1.0/genasis-goldengate-26.1.0.iso.sha256). Place them in one directory, then join and check the image:
-
-```sh
-cat genasis-goldengate-26.1.0.iso.part-00 genasis-goldengate-26.1.0.iso.part-01 > genasis-goldengate-26.1.0.iso
-sha256sum -c genasis-goldengate-26.1.0.iso.sha256
-```
+The 26.1.0 installer image has been withdrawn. See [releases](https://github.com/pi0n00r/genasis/releases) for available downloads.
 
 The source build instructions follow.
 
