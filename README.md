@@ -72,7 +72,7 @@ Nextcloud install profile with a Debian 13 base.
 
 For most people, the free edition should be more than sufficient for
 everyday NAS work: storage and snapshots, file sharing, applications, and virtual
-machines. The Planet Forbidden column describes an edition in development, not a
+machines. The *Planet Forbidden* column describes an edition in development, not a
 published installer.
 
 Please consider being a supporter for CAD 139 (~USD 99).
@@ -82,21 +82,21 @@ Please consider being a supporter for CAD 139 (~USD 99).
 | Operating-system base | Debian 12 | Host | Debian 13 | Debian 13 |
 | OpenZFS | ✓ | Host | 2.3.9 | 2.4.5 |
 | Linux kernel | ✓ | Host | 6.12.113 | 6.12.113 |
-| Certificate authority | ✓ | Host | ✓ | Source present |
-| Netdata-backed reporting | ✓ | Host | ✓ | Source present |
+| Certificate authority | ✓ | Host | ✓ | ✓ |
+| Netdata-backed reporting | ✓ | Host | ✓ | ✓ |
 | SED command-line management | ✓ | Host | ✓ | ✓ |
 | SED web controls | ✗ | Host | ✓ | ✓ |
-| Nextcloud-oriented install option | ✗ | ✗ | ✓ | Source present |
+| Nextcloud-oriented install option | ✗ | ✗ | ✓ | ✓ |
 | NFS over RDMA[^rdma-cards] | ✗ | Host | ✓ | ✓ |
-| Fibre Channel | ✗ | Host | ✗ | Not offered |
-| KMIP key management | ✗ | Host | ✗ | Absent |
-| JBOF shelf management | ✗ | Host | ✗ | Not offered |
-| Model-specific enclosure and drive-bay controls | ✗ | Host | ✗ | Absent |
-| HA failover and peer sync | ✗ | Host | ✗ | Absent |
-| HA fencing and virtual IPs | ✗ | Host | ✗ | Absent |
-| HA enclosure and drive-bay mapping | ✗ | Host | ✗ | Absent |
-| HA peer alerts | ✗ | Host | ✗ | Absent |
-| NVMe over Fabrics (TCP/RDMA) | ✗ | Host | ✗ | Not offered |
+| Fibre Channel | ✗ | Host | ✗ | ✓ |
+| KMIP key management | ✗ | Host | ✗ | ✗ |
+| JBOF shelf management | ✗ | Host | ✗ | ✓ |
+| Model-specific enclosure and drive-bay controls | ✗ | Host | ✗ | ✗ |
+| HA failover and peer sync | ✗ | Host | ✗ | ✗ |
+| HA fencing and virtual IPs | ✗ | Host | ✗ | ✗ |
+| HA enclosure and drive-bay mapping | ✗ | Host | ✗ | ✗ |
+| HA peer alerts | ✗ | Host | ✗ | ✗ |
+| NVMe over Fabrics (TCP/RDMA) | ✗ | Host | ✗ | ✓ |
 | Remote access | Third-party options | HexOS Anywhere[^hexos-anywhere] | Third-party options | Third-party options |
 | Price | Free | [US$39/yr (4 drives); US$99/yr or US$299 once (unlimited)](https://hexos.com/pricing) | Free | US$249 planned |
 
@@ -104,7 +104,7 @@ Please consider being a supporter for CAD 139 (~USD 99).
 
 [^hexos-anywhere]: Included with HexOS annual plans; a [paid add-on for Lifetime](https://hexos.com/pricing/).
 
-The Planet Forbidden edition is unpublished. In its column, **Absent** means the selected source has no implementation; **Not offered** means the capability is outside the 26.2 offering, even if source exists; **Source present** means the selected source contains the implementation; it does not define the edition offering. Elsewhere, ✓ means included and ✗ means absent. Upstream's
+The *Planet Forbidden* edition is unpublished. In the matrix, ✓ means included and ✗ means absent. Upstream's
 [25.10 release notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/)
 record the later removal of certificate-authority functionality; its
 [25.04 SED documentation](https://www.truenas.com/docs/scale/25.04/scaleuireference/systemsettings/advancedsettingsscreen/)
