@@ -121,7 +121,7 @@ distinguishes Community command-line access from Enterprise web controls.
 | [Installer](https://github.com/pi0n00r/truenas-installer) | Installation paths, including the optional Nextcloud setting; its exact commit is pinned by the build recipe. |
 | [Container recipes](https://github.com/pi0n00r/containers) | Optional application recipes. This submodule is separate from the installer image. |
 
-The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/320ce0ce2875055f585eb0dba03b074357fb7765/conf/fork-source-lock.toml)
+The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/d94b60a20035193307e36246f787666dbf7c0ce9/conf/fork-source-lock.toml)
 records modified component revisions. Its shipped source manifest and
 revision check cover the other package sources. The two submodule commits in
 this repository are the top-level checkpoint; changing either requires an
