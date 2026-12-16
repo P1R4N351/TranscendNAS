@@ -82,11 +82,11 @@ Please consider being a supporter for CAD 139 (~USD 99).
 | Operating-system base | Debian 12 | Host | Debian 13 | Debian 13 |
 | OpenZFS | ✓ | Host | 2.3.9 | 2.4.5 |
 | Linux kernel | ✓ | Host | 6.12.113 | 6.12.113 |
-| Certificate authority | ✓ | Host | ✓ | In validation |
-| Netdata-backed reporting | ✓ | Host | ✓ | In validation |
+| Certificate authority | ✓ | Host | ✓ | Source present |
+| Netdata-backed reporting | ✓ | Host | ✓ | Source present |
 | SED command-line management | ✓ | Host | ✓ | Carried forward from 26.1 |
 | SED web controls | ✗ | Host | ✗ | Not offered |
-| Nextcloud-oriented install option | ✗ | ✗ | ✓ | In validation |
+| Nextcloud-oriented install option | ✗ | ✗ | ✓ | Source present |
 | NFS over RDMA[^rdma-cards] | ✗ | Host | ✓ | Carried forward from 26.1 |
 | Fibre Channel | ✗ | Host | ✗ | Not offered |
 | KMIP key management | ✗ | Host | ✗ | Absent |
@@ -104,7 +104,7 @@ Please consider being a supporter for CAD 139 (~USD 99).
 
 [^hexos-anywhere]: Included with HexOS annual plans; a [paid add-on for Lifetime](https://hexos.com/pricing/).
 
-The Planet Forbidden edition is unpublished. In its column, **Absent** means the selected source has no implementation; **Not offered** means the capability is outside the 26.2 offering, even if source exists; **Carried forward from 26.1** identifies an existing feature with the same hardware requirements; **In validation** means no availability claim until the final image passes acceptance. Elsewhere, ✓ means included and ✗ means absent. Upstream's
+The Planet Forbidden edition is unpublished. In its column, **Absent** means the selected source has no implementation; **Not offered** means the capability is outside the 26.2 offering, even if source exists; **Carried forward from 26.1** identifies an existing feature with the same hardware requirements; **Source present** means the selected source contains the implementation; it does not define the edition offering. Elsewhere, ✓ means included and ✗ means absent. Upstream's
 [25.10 release notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/)
 record the later removal of certificate-authority functionality; its
 [25.04 SED documentation](https://www.truenas.com/docs/scale/25.04/scaleuireference/systemsettings/advancedsettingsscreen/)
