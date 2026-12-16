@@ -81,18 +81,18 @@ published installer.
 | Linux kernel | ✓ | ✓ | 6.12.113 | 6.12.113 |
 | Certificate authority | ✓ | ✓ | ✓ | In validation |
 | Netdata-backed reporting | ✓ | ✓ | ✓ | In validation |
-| Self-encrypting drive controls | Command&nbsp;line | Command&nbsp;line | Command&nbsp;line | In validation |
+| Self-encrypting drive controls | Command&nbsp;line | Command&nbsp;line | Command&nbsp;line | Not offered |
 | Nextcloud-oriented install option | ✗ | ✗ | ✓ | In validation |
-| NFS over RDMA[^rdma-cards] | ✗ | ✗ | ✓ | In validation |
-| Fibre Channel | ✗ | ✗ | ✗ | In validation |
-| KMIP key management | ✗ | ✗ | ✗ | Planned |
-| JBOF shelf management | ✗ | ✗ | ✗ | In validation |
-| Model-specific enclosure and drive-bay controls | ✗ | ✗ | ✗ | Planned |
-| HA failover and peer sync | ✗ | ✗ | ✗ | Planned |
-| HA fencing and virtual IPs | ✗ | ✗ | ✗ | Planned |
-| HA enclosure and drive-bay mapping | ✗ | ✗ | ✗ | Planned |
-| HA peer alerts | ✗ | ✗ | ✗ | Planned |
-| NVMe over Fabrics (TCP/RDMA) | ✗ | ✗ | ✗ | In validation |
+| NFS over RDMA[^rdma-cards] | ✗ | ✗ | ✓ | Not offered |
+| Fibre Channel | ✗ | ✗ | ✗ | Not offered |
+| KMIP key management | ✗ | ✗ | ✗ | Absent |
+| JBOF shelf management | ✗ | ✗ | ✗ | Not offered |
+| Model-specific enclosure and drive-bay controls | ✗ | ✗ | ✗ | Absent |
+| HA failover and peer sync | ✗ | ✗ | ✗ | Absent |
+| HA fencing and virtual IPs | ✗ | ✗ | ✗ | Absent |
+| HA enclosure and drive-bay mapping | ✗ | ✗ | ✗ | Absent |
+| HA peer alerts | ✗ | ✗ | ✗ | Absent |
+| NVMe over Fabrics (TCP/RDMA) | ✗ | ✗ | ✗ | Not offered |
 | Remote access | Third-party [^truenas-connect] | US$29/year[^hexos-anywhere] | Free third-party<sup>*</sup> | Free third-party<sup>*</sup> |
 | Price | Free | US$299 | Free | US$249 planned |
 
@@ -104,7 +104,7 @@ published installer.
 
 \* Free third-party remote-access options include [NetBird](https://docs.netbird.io/get-started/install/truenas), [Tailscale](https://tailscale.com/pricing/), [Headscale](https://headscale.net/stable/usage/getting-started/), and [Pangolin](https://docs.pangolin.net/about/pangolin-cloud-vs-self-hosted). Free plans or self-hosted software are available; hosting and network costs may apply.
 
-For the unpublished Planet Forbidden edition, **In validation** means source exists but the capability is not yet offered; **Planned** means it is absent from the selected source. The 26.2 column makes no availability claim. Elsewhere, ✓ means included and ✗ means absent. Upstream's
+The Planet Forbidden edition is unpublished. In its column, **Absent** means the selected source has no implementation; **Not offered** means the capability is outside the 26.2 offering, even if source exists; **In validation** means no availability claim until the final image passes acceptance. Elsewhere, ✓ means included and ✗ means absent. Upstream's
 [25.10 release notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/)
 record the later removal of certificate-authority functionality; its
 [25.04 SED documentation](https://www.truenas.com/docs/scale/25.04/scaleuireference/systemsettings/advancedsettingsscreen/)
