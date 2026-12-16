@@ -12,9 +12,9 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 Golden Gate uses TrueNAS Community Edition 25.04.2.6 as its primary source
 baseline, with selected newer components and geNASis changes. It carries forward
 management capabilities while keeping source and build inputs under independent
-control. **Golden Gate 26.1.0 remains available as source; its installer image has been withdrawn.**
+control. **Golden Gate 26.1.1 is the current Community release.**
 
-[![Release](https://img.shields.io/badge/release-26.1.0-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.1.0)
+[![Release](https://img.shields.io/badge/release-26.1.1-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.1.1)
 
 [Status](#golden-gate-status) | [Edition comparison](#edition-comparison) | [Components](#components) | [Quick start](#quick-start) | [Nextcloud integration](#nextcloud-integration) | [License](#license)
 
@@ -30,11 +30,11 @@ optional component. Each component keeps its own upstream history and license.
 
 | Item | Current state |
 | --- | --- |
-| Published release | [`26.1.0` Golden Gate](https://github.com/pi0n00r/genasis/releases/tag/26.1.0), source only |
+| Published release | [`26.1.1` Golden Gate](https://github.com/pi0n00r/genasis/releases/tag/26.1.1), installer and source |
 | Primary source baseline | TrueNAS Community Edition 25.04.2.6, with selected newer components |
 | Kernel and storage | Linux 6.12.113 and OpenZFS 2.3.9 |
 
-Golden Gate 26.1.0 includes the Kubernetes migration cleanup, OpenZFS
+Golden Gate 26.1.1 includes the Kubernetes migration cleanup, OpenZFS
 2.3.9, NVIDIA's 580.173.02 open kernel module build path, and a Debian 13
 base. *Planet Forbidden* is a production-stable, in-development edition.
 
@@ -120,7 +120,7 @@ distinguishes Community command-line access from Enterprise web controls.
 | [Installer](https://github.com/pi0n00r/truenas-installer) | Installation paths, including the optional Nextcloud setting; its exact commit is pinned by the build recipe. |
 | [Container recipes](https://github.com/pi0n00r/containers) | Optional application recipes. This submodule is separate from the installer image. |
 
-The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/f557dfb531c4d274d91d4944859dd371fe62a9d0/conf/fork-source-lock.toml)
+The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/73ab80c14615d5064495fcb0a179dcfd1c9e76f0/conf/fork-source-lock.toml)
 records modified component revisions. Its shipped source manifest and
 revision check cover the other package sources. The two submodule commits in
 this repository are the top-level checkpoint; changing either requires an
@@ -128,7 +128,12 @@ explicit commit here.
 
 ## Quick start
 
-The 26.1.0 installer image has been withdrawn. See [releases](https://github.com/pi0n00r/genasis/releases) for available downloads.
+Download both ISO parts from the [26.1.1 release](https://github.com/pi0n00r/genasis/releases/tag/26.1.1), then join and verify them:
+
+```sh
+cat genasis-goldengate-26.1.1.iso.part00 genasis-goldengate-26.1.1.iso.part01 > genasis-goldengate-26.1.1.iso
+printf "%s  %s\n" c8dce05a51ef5dc5d7ebe6b8579e52d43aa1da0bbaeda06966601fe34fdec115 genasis-goldengate-26.1.1.iso | sha256sum -c -
+```
 
 The source build instructions follow.
 
@@ -136,11 +141,12 @@ The public ISO is the standard build. Supporters may request a CPU-optimized
 build from a limited selection, subject to hardware compatibility.
 
 Use a disposable Debian build VM. First read the
-[build prerequisites](https://github.com/pi0n00r/truenas-scale-build/blob/f557dfb531c4d274d91d4944859dd371fe62a9d0/README.md#build-environment), then:
+[build prerequisites](https://github.com/pi0n00r/truenas-scale-build/blob/73ab80c14615d5064495fcb0a179dcfd1c9e76f0/README.md#build-environment), then:
 
 ```sh
 git clone https://github.com/pi0n00r/genasis.git
 cd genasis
+git checkout 26.1.1
 make checkout
 make verify
 ```
@@ -149,7 +155,7 @@ make verify
 verify` checks that the submodules are at their recorded commits, then checks
 the build recipe's fork payload and source revisions. Build commands and
 resource requirements are documented in the
-[build recipe](https://github.com/pi0n00r/truenas-scale-build/blob/f557dfb531c4d274d91d4944859dd371fe62a9d0/README.md#build-environment). No pool feature upgrade
+[build recipe](https://github.com/pi0n00r/truenas-scale-build/blob/73ab80c14615d5064495fcb0a179dcfd1c9e76f0/README.md#build-environment). No pool feature upgrade
 is part of this workflow.
 
 ## Nextcloud integration
