@@ -81,7 +81,8 @@ published installer.
 | Linux kernel | ✓ | ✓ | 6.12.113 | 6.12.113 |
 | Certificate authority | ✓ | ✓ | ✓ | In validation |
 | Netdata-backed reporting | ✓ | ✓ | ✓ | In validation |
-| Self-encrypting drive controls | Command&nbsp;line | Command&nbsp;line | Command&nbsp;line | Not offered |
+| SED command-line management | ✓ | ✓ | ✓ | Carried forward from 26.1 |
+| SED web controls | ✗ | ✗ | ✗ | Not offered |
 | Nextcloud-oriented install option | ✗ | ✗ | ✓ | In validation |
 | NFS over RDMA[^rdma-cards] | ✗ | ✗ | ✓ | Carried forward from 26.1 |
 | Fibre Channel | ✗ | ✗ | ✗ | Not offered |
