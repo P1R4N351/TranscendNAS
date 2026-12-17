@@ -27,7 +27,7 @@ source provenance.
 | Base | geNASis Golden Gate 26.1.2 recipe; Linux 6.12.113, OpenZFS 2.3.9, Debian 13 |
 | TranscendRAID engine | [`transcend-raid`](https://github.com/P1R4N351/transcend-raid) `0.1.1+230bc3c`, Debian package built and tested |
 | Middleware API | `transcendraid.pool.*`; see the [middleware README](https://github.com/P1R4N351/transcendnas-middleware/blob/transcendnas/README.md) |
-| Web interface | No TranscendRAID page yet; use the API, `midclt` or the `cli` shell |
+| Web interface | Storage > TranscendRAID: pools, creation with a zone plan preview, disk and maintenance jobs, alerts; TranscendNAS as the product name, logos and favicons. Exercised in a browser on a geNASis 26.1.2 VM with the TranscendNAS pieces |
 | Appliance test | Pool lifecycle, alerts, NFS and reboot exercised on an installed geNASis 26.1.2 VM with the TranscendNAS pieces added |
 | Installer image | Not published; no full image build has run yet |
 
@@ -52,7 +52,8 @@ filesystem until a drive of at least that size joins.
 | [Build recipe](https://github.com/P1R4N351/transcendnas-build) | geNASis build recipe with Linux md RAID enabled, `btrfs-progs` and `transcend-raid` added, and the TranscendNAS middleware selected. See its `TRANSCENDNAS.md`. |
 | [Middleware](https://github.com/P1R4N351/transcendnas-middleware) | geNASis middleware plus the `transcendraid.pool` API, disk accounting, share-path validation and alerts. |
 | [TranscendRAID](https://github.com/P1R4N351/transcend-raid) | The pooling engine, packaged for Debian. |
-| [WebUI](https://github.com/pi0n00r/truenas-webui), [Installer](https://github.com/pi0n00r/truenas-installer) | Used as geNASis pins them. The installer takes its product name from the build vendor, `TranscendNAS`. |
+| [Web UI](https://github.com/P1R4N351/transcendnas-webui) | geNASis web UI with Storage > TranscendRAID and TranscendNAS branding. |
+| [Installer](https://github.com/P1R4N351/transcendnas-installer) | geNASis installer; its product strings name the build vendor, `TranscendNAS`. |
 | [Container recipes](https://github.com/pi0n00r/truenas-containers) | Optional application recipes, unchanged from geNASis. |
 
 ## Building
