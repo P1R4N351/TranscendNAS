@@ -9,7 +9,7 @@
 help:
 	@printf '%s\n' 'make prepare  Fetch the pinned build recipe and container recipes' \
 		'make checkout Fetch and check the build recipe source revisions' \
-		'make verify   Check the pinned submodules and build recipe sources'
+		'make verify   Check the pinned submodules, build recipe sources and manifest'
 
 prepare:
 	git submodule update --init --recursive
@@ -26,3 +26,4 @@ verify:
 		fi
 	$(MAKE) -C scale-build verify_fork_payload
 	$(MAKE) -C scale-build verify_source_revisions
+	$(MAKE) -C scale-build validate_manifest
