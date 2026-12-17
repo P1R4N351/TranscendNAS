@@ -1,7 +1,7 @@
 # AI-NOTICE:Schema-Version=0.1
 # AI-NOTICE:License=AGPL-3.0-or-later
-# AI-NOTICE:Project=geNASis
-# AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
+# AI-NOTICE:Project=TranscendNAS
+# AI-NOTICE:Repository=https://github.com/P1R4N351/TranscendNAS
 
 .DEFAULT_GOAL := help
 .PHONY: help prepare checkout verify
@@ -21,7 +21,7 @@ verify:
 	@status=$$(git submodule status --recursive); \
 		printf '%s\n' "$$status"; \
 		if printf '%s\n' "$$status" | grep -Eq '^[+U-]'; then \
-			echo 'Submodule checkout differs from the geNASis checkpoint' >&2; \
+			echo 'Submodule checkout differs from the TranscendNAS checkpoint' >&2; \
 			exit 1; \
 		fi
 	$(MAKE) -C scale-build verify_fork_payload

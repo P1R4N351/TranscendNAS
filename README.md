@@ -1,205 +1,98 @@
 <!--
 AI-NOTICE:Schema-Version=0.1
-AI-NOTICE:License=AGPL-3.0-or-later
-AI-NOTICE:Project=geNASis
-AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
+AI-NOTICE:License=CC-BY-4.0
+AI-NOTICE:Project=TranscendNAS
+AI-NOTICE:Repository=https://github.com/P1R4N351/TranscendNAS
 -->
 
-# geNASis
+# TranscendNAS
 
-**An independent storage appliance project.**
+**A storage appliance that pools drives of any size.**
 
-Golden Gate uses TrueNAS Community Edition 25.04.2.6 as its primary source
-baseline, with selected newer components and geNASis changes. It carries forward
-management capabilities while keeping source and build inputs under independent
-control. **Golden Gate 26.1.2 is the current Community release.**
+TranscendNAS is the [geNASis](https://github.com/pi0n00r/genasis) Golden Gate
+appliance with TranscendRAID pools added. Golden Gate is built from TrueNAS
+Community Edition 25.04.2.6 source with selected newer components. A
+TranscendRAID pool cuts drives of different sizes into zones, builds a Linux
+md RAID array for each zone, and joins the arrays under one Btrfs filesystem.
+It mounts at `/mnt/<name>` beside ZFS pools and can hold NFS and SMB shares.
 
-[![Release](https://img.shields.io/badge/release-26.1.2-blue)](https://github.com/pi0n00r/genasis/releases/tag/26.1.2)
+TranscendNAS is not affiliated with, endorsed by, or supported by iXsystems,
+the TrueNAS project, or geNASis. References to TrueNAS and geNASis identify
+source provenance.
 
-[Status](#golden-gate-status) | [Edition comparison](#edition-comparison) | [Components](#components) | [Quick start](#quick-start) | [Nextcloud integration](#nextcloud-integration) | [License](#license)
+## Status
 
-geNASis is not affiliated with, endorsed by, or supported by iXsystems or the
-official TrueNAS project. References to TrueNAS identify source provenance.
-Inherited branding is temporary and pending removal.
-
-This repository connects the build recipe with the source components needed to
-assemble Golden Gate. The container recipes are included as a separate,
-optional component. Each component keeps its own upstream history and license.
-
-## Golden Gate status
-
-| Item | Current state |
+| Item | State |
 | --- | --- |
-| Published release | [`26.1.2` Golden Gate](https://github.com/pi0n00r/genasis/releases/tag/26.1.2), installer and source |
-| Primary source baseline | TrueNAS Community Edition 25.04.2.6, with selected newer components |
-| Kernel and storage | Linux 6.12.113 and OpenZFS 2.3.9 |
+| Base | geNASis Golden Gate 26.1.2 recipe; Linux 6.12.113, OpenZFS 2.3.9, Debian 13 |
+| TranscendRAID engine | [`transcend-raid`](https://github.com/P1R4N351/transcend-raid) `0.1.1+230bc3c`, Debian package built and tested |
+| Middleware API | `transcendraid.pool.*`; see the [middleware README](https://github.com/P1R4N351/transcendnas-middleware/blob/transcendnas/README.md) |
+| Web interface | No TranscendRAID page yet; use the API, `midclt` or the `cli` shell |
+| Appliance test | Pool lifecycle, alerts, NFS and reboot exercised on an installed geNASis 26.1.2 VM with the TranscendNAS pieces added |
+| Installer image | Not published; no full image build has run yet |
 
-Golden Gate 26.1.2 includes the Kubernetes migration cleanup, OpenZFS
-2.3.9, NVIDIA's 580.173.02 open kernel module build path, and a Debian 13
-base. *Planet Forbidden* is a production-stable, in-development edition.
+See [TRACKER.md](TRACKER.md) for what has been verified and what is open.
 
-## Edition comparison
+## Capacity
 
-The baseline is **TrueNAS Community Edition 25.04.2.6**, the source on which
-Golden Gate builds.
-
-For a like-for-like comparison, the Community + HexOS column uses [HexOS
-installed on TrueNAS Community 25.04.2.6](https://docs.hexos.com/blog/2026-11-24-truenas-app-catalog/).
-
-For remote access to Golden Gate, choose a third-party option:
-
-- [Tailscale](https://www.truenas.com/docs/solutions/remoteaccess/) has a
-  TrueNAS catalog app and a [free Personal plan](https://tailscale.com/pricing/).
-- [Headscale](https://headscale.net/stable/usage/getting-started/) lets you run
-  your own control server for the Tailscale client. It requires a separate
-  server and client configuration.
-- [NetBird](https://docs.netbird.io/get-started/install/truenas) has a TrueNAS
-  catalog app and a choice of managed or self-hosted control server. Follow
-  its network-routing instructions to reach the NAS host from the app.
-- [Pangolin](https://docs.pangolin.net/about/how-pangolin-works) provides
-  browser access to selected services through a site connector, with managed
-  or [self-hosted](https://docs.pangolin.net/about/pangolin-cloud-vs-self-hosted)
-  control.
-
-**Why try Golden Gate 26.1?** The free edition combines the familiar
-25.04 certificate-authority workflow, Netdata-backed reporting, and an optional
-Nextcloud install profile with a Debian 13 base.
-
-For most people, the free edition should be more than sufficient for
-everyday NAS work: storage and snapshots, file sharing, applications, and virtual
-machines.
-
-Please consider being a supporter for CAD 139 (~USD 99).
-
-The *Planet Forbidden* column describes an in-development edition, not a
-published installer.
-
-| Capability | TrueNAS Community 25.04 | Community<br>+ HexOS | Golden Gate | Golden Gate<br>*Planet Forbidden* |
+| Drives | Redundancy | TranscendRAID | Plain md RAID | Btrfs RAID1 |
 | --- | --- | --- | --- | --- |
-| Operating-system base | Debian 12 | Debian 12 | Debian 13 | Debian 13 |
-| OpenZFS | ✓ | ✓ | 2.3.9 | 2.4.5 |
-| Linux kernel | ✓ | ✓ | 6.12.113 | 6.12.113 |
-| Certificate authority | ✓ | ✓ | ✓ | ✓ |
-| Netdata-backed reporting | ✓ | ✓ | ✓ | ✓ |
-| SED command-line management | ✓ | ✓ | ✓ | ✓ |
-| SED web controls | ✗ | ✗ | ✓ | ✓ |
-| Nextcloud-oriented install option | ✗ | ✗ | ✓ | ✓ |
-| NFS over RDMA[^rdma-cards] | ✗ | ✗ | ✓ | ✓ |
-| Fibre Channel | ✗ | ✗ | ✗ | ✓ |
-| KMIP key management | ✗ | ✗ | ✗ | ✗ |
-| JBOF shelf management | ✗ | ✗ | ✗ | ✓ |
-| Model-specific enclosure and drive-bay controls | ✗ | ✗ | ✗ | ✗ |
-| HA failover and peer sync | ✗ | ✗ | ✗ | ✗ |
-| HA fencing and virtual IPs | ✗ | ✗ | ✗ | ✗ |
-| HA enclosure and drive-bay mapping | ✗ | ✗ | ✗ | ✗ |
-| HA peer alerts | ✗ | ✗ | ✗ | ✗ |
-| NVMe over Fabrics (TCP/RDMA) | ✗ | ✗ | ✗ | ✓ |
-| Remote access | Third-party [^truenas-connect] | US$29/year[^hexos-anywhere] | Free third-party<sup>*</sup> | Free third-party<sup>*</sup> |
-| Price | Free | US$299 | Free | US$249 planned |
+| 2T, 4T, 4T, 8T | single (SDR) | 10T protected, 4T unprotected | 6T | 9T |
+| 2T, 4T, 4T, 8T | dual (DDR) | 6T protected, 4T unprotected | 4T | 9T |
+| 4T, 4T, 4T, 4T, 4T | single (SDR) | 16T protected | 16T | 10T |
 
-[^rdma-cards]: Requires RDMA-capable adapters at both the NAS and client. Examples are NVIDIA [ConnectX-4 Lx EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-4-lx-en-card.pdf) and [ConnectX-5 EN](https://network.nvidia.com/sites/default/files/doc-2020/pb-connectx-5-en-card.pdf) (RoCE). Match port type, speed, and cabling at both ends.
-
-[^truenas-connect]: [TrueNAS Connect requires TrueNAS 25.10.1 or later](https://connect.truenas.com/docs/tutorial/getting-started/) and is unavailable on the 25.04 baseline shown here.
-
-[^hexos-anywhere]: [HexOS Anywhere](https://docs.hexos.com/features/remote-access) is an optional US$29/year per-server add-on for Lifetime. It is included with HexOS annual plans.
-
-\* Free third-party remote-access options include [NetBird](https://docs.netbird.io/get-started/install/truenas), [Tailscale](https://tailscale.com/pricing/), [Headscale](https://headscale.net/stable/usage/getting-started/), and [Pangolin](https://docs.pangolin.net/about/pangolin-cloud-vs-self-hosted). Free plans or self-hosted software are available; hosting and network costs may apply.
-
-The *Planet Forbidden* edition is unpublished. In the matrix, ✓ means included and ✗ means absent. Upstream's
-[25.10 release notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/)
-record the later removal of certificate-authority functionality; its
-[25.04 SED documentation](https://www.truenas.com/docs/scale/25.04/scaleuireference/systemsettings/advancedsettingsscreen/)
-distinguishes Community command-line access from Enterprise web controls.
+Figures are TiB from `transcendraid --json plan`. Unprotected capacity is the
+part of the largest drive that no other drive reaches; it stays out of the
+filesystem until a drive of at least that size joins.
 
 ## Components
 
 | Component | Role |
 | --- | --- |
-| [Build recipe](https://github.com/pi0n00r/truenas-scale-build) | Records source revisions and assembles packages, updates, and an installer image. The git submodule records the selected build-recipe commit. |
-| [Middleware](https://github.com/pi0n00r/truenas-middleware) | Storage and system services; its exact commit is pinned by the build recipe. |
-| [WebUI](https://github.com/pi0n00r/truenas-webui) | Browser management interface; its exact commit is pinned by the build recipe. |
-| [Installer](https://github.com/pi0n00r/truenas-installer) | Installation paths, including the optional Nextcloud setting; its exact commit is pinned by the build recipe. |
-| [Container recipes](https://github.com/pi0n00r/containers) | Optional application recipes. This submodule is separate from the installer image. |
+| [Build recipe](https://github.com/P1R4N351/transcendnas-build) | geNASis build recipe with Linux md RAID enabled, `btrfs-progs` and `transcend-raid` added, and the TranscendNAS middleware selected. See its `TRANSCENDNAS.md`. |
+| [Middleware](https://github.com/P1R4N351/transcendnas-middleware) | geNASis middleware plus the `transcendraid.pool` API, disk accounting, share-path validation and alerts. |
+| [TranscendRAID](https://github.com/P1R4N351/transcend-raid) | The pooling engine, packaged for Debian. |
+| [WebUI](https://github.com/pi0n00r/truenas-webui), [Installer](https://github.com/pi0n00r/truenas-installer) | Used as geNASis pins them. The installer takes its product name from the build vendor, `TranscendNAS`. |
+| [Container recipes](https://github.com/pi0n00r/truenas-containers) | Optional application recipes, unchanged from geNASis. |
 
-The build recipe's [fork source lock](https://github.com/pi0n00r/truenas-scale-build/blob/73ab80c14615d5064495fcb0a179dcfd1c9e76f0/conf/fork-source-lock.toml)
-records modified component revisions. Its shipped source manifest and
-revision check cover the other package sources. The two submodule commits in
-this repository are the top-level checkpoint; changing either requires an
-explicit commit here.
+## Building
 
-## Quick start
-
-Download both ISO parts from the [26.1.2 release](https://github.com/pi0n00r/genasis/releases/tag/26.1.2), then join and verify them:
+Use a disposable Debian 13 build machine with the prerequisites in the build
+recipe's README, then:
 
 ```sh
-cat genasis-goldengate-26.1.2.iso.part00 genasis-goldengate-26.1.2.iso.part01 > genasis-goldengate-26.1.2.iso
-printf "%s  %s\n" 00eddfa7f5a74cb94235be82e839efd167e07ff32e72dbfe7240585db821e5b8 genasis-goldengate-26.1.2.iso | sha256sum -c -
-```
-
-The source build instructions follow.
-
-The public ISO is the standard build. Supporters may request a CPU-optimized
-build from a limited selection, subject to hardware compatibility.
-
-Use a disposable Debian build VM. First read the
-[build prerequisites](https://github.com/pi0n00r/truenas-scale-build/blob/73ab80c14615d5064495fcb0a179dcfd1c9e76f0/README.md#build-environment), then:
-
-```sh
-git clone https://github.com/pi0n00r/genasis.git
-cd genasis
-git checkout 26.1.2
+git clone https://github.com/P1R4N351/TranscendNAS.git
+cd TranscendNAS
 make checkout
 make verify
 ```
 
-`make checkout` fetches the recorded submodules and source revisions. `make
-verify` checks that the submodules are at their recorded commits, then checks
-the build recipe's fork payload and source revisions. Build commands and
-resource requirements are documented in the
-[build recipe](https://github.com/pi0n00r/truenas-scale-build/blob/73ab80c14615d5064495fcb0a179dcfd1c9e76f0/README.md#build-environment). No pool feature upgrade
-is part of this workflow.
+Build commands and resource needs are in the
+[build recipe](https://github.com/P1R4N351/transcendnas-build).
 
-## Nextcloud integration
+## Using a TranscendRAID pool
 
-Want an AI assistant that can work with your Nextcloud files, contacts,
-calendars, tasks, notes, and Deck boards? [Bridgette](https://github.com/pi0n00r/bridgette-app)
-adds the careful actions needed for jobs such as updating a contact without
-losing its photo, completing one recurring task without changing the series,
-or checking a whole folder instead of a short preview.
+```sh
+midclt call transcendraid.pool.plan '{"redundancy": "SDR", "disks": ["sdb", "sdc", "sdd"]}'
+midclt call -j transcendraid.pool.create '{"name": "tank", "disks": ["sdb", "sdc", "sdd"]}'
+midclt call -j transcendraid.pool.add_disk tank '{"disk": "sde"}'
+midclt call transcendraid.pool.query
+```
 
-| Choose | Who it is for |
-| --- | --- |
-| [Bridgette App](https://apps.nextcloud.com/apps/bridgette) | Most people who already use Nextcloud Assistant. It runs inside Nextcloud; a separate, full MCP server is usually more than they need. |
-| [Bridgette 1.12.x](https://github.com/pi0n00r/nextcloud-mcp-server/releases/tag/v1.12.21) | The **stable** standalone line for people who connect an assistant outside Nextcloud and prefer an established release. |
-| [Bridgette 2.x](https://github.com/pi0n00r/nextcloud-mcp-server/releases/tag/v2.13.0) | The **current** standalone line for people who want its newer capabilities. |
-
-The standalone lines offer **Personal Edition (PE)** for one person's account
-and **Multi-user Edition (MU)** for a household or team where each person uses
-their own account. MU in the current 2.x line is community supported.
-Bridgette is a separate Nextcloud integration; this storage build does not
-install it.
-
-Golden Gate's **Optimize for Nextcloud** choice is for a fresh installation
-whose user home folders are owned by Nextcloud. That ownership can stop SSH
-key sign-in under the usual ownership checks. The choice relaxes those checks
-and defaults to **No**. It is also available as `--nextcloud` for scripted
-installation. Golden Gate's NFS defaults apply to every installation,
-regardless of this choice.
+Disks in a TranscendRAID pool count as in use, so ZFS pool creation cannot
+take them, and the reverse. Pool state lives in
+`/data/subsystems/transcendraid`, which upgrades carry forward. Every zone is a
+standard md array and the filesystem is standard Btrfs; the TranscendRAID
+README gives a recovery procedure for any Linux host.
 
 ## License
 
-Project-authored files in this umbrella repository are
-**AGPL-3.0-or-later**; the full text is in [LICENSE](LICENSE).
+Files inherited from geNASis keep their notices: AGPL-3.0-or-later for
+project-authored files, with component licenses as geNASis states them.
+Files authored for TranscendNAS say so in their headers: MPL-2.0 for code,
+CC BY 4.0 for documents. No TranscendNAS component carries the TrueNAS
+Enterprise license (`LICENSE.IX`) or Enterprise-only middleware files; the
+build recipe's notice-boundary check refuses an image that does.
 
-The components retain separate license scopes:
-
-| Component | License scope |
-| --- | --- |
-| Build recipe | Inherited GPLv3 source remains GPLv3. Separately authored project files are AGPL-3.0-or-later; see its `LICENSES` directory and file notices. |
-| Middleware | Inherited LGPLv3 terms and any separately marked iX terms remain in force. |
-| WebUI | Inherited GPLv3 terms and applicable asset notices remain in force. |
-| Installer | Inherited files keep their upstream notices. The project-authored Nextcloud profile and its test are AGPL-3.0-or-later. |
-| Container recipes | No repository-wide license is asserted for inherited recipes. The separately authored upgrade-order Dockerfile is AGPL-3.0-or-later. Base images and bundled software keep their own licenses. |
-
-These AGPL notices do not relicense inherited code, third-party assets, or
-dependencies. Check each component's file notices before redistributing it.
+Copyright (c) 2026 PiSCES - The Piranesi-Satraj Composite Expert System, for
+the TranscendNAS changes.
