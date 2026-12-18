@@ -86,6 +86,15 @@ take them, and the reverse. Pool state lives in
 standard md array and the filesystem is standard Btrfs; the TranscendRAID
 README gives a recovery procedure for any Linux host.
 
+## Support
+
+If this work is useful to you, donations are gratefully accepted. They are
+voluntary, unlock nothing, and go to TranscendNAS's maintainers (PiSCES), not
+to the geNASis project, iXsystems or the TrueNAS project.
+
+- Bitcoin: `bc1q4a3lqcg87rvw7vxulausdqhhuwkwwa6w6v4mxx`
+- VitaDB profile: [PiSCES](https://www.rinnegatamante.eu/vitadb/#/user/PiSCES)
+
 ## License
 
 Files inherited from geNASis keep their notices: AGPL-3.0-or-later for
