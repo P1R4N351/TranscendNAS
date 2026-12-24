@@ -25,7 +25,7 @@ source provenance.
 | Item | State |
 | --- | --- |
 | Base | geNASis Golden Gate 26.1.7.1 recipe; Linux 6.12.113, OpenZFS 2.3.9, Debian 13. Alpha 1 was built from the 26.1.2 recipe |
-| TranscendRAID engine | [`transcend-raid`](https://github.com/P1R4N351/transcend-raid) 0.2.0 beta 2 (`0.2.0~beta2+71a55988`), pinned for the next build; alpha 1 ships 0.2.0 beta 1 |
+| TranscendRAID engine | [`transcend-raid`](https://github.com/P1R4N351/transcend-raid) 0.2.0 beta 3 (`0.2.0~beta3+49b98ac1`), pinned for the next build; alpha 1 ships 0.2.0 beta 1 |
 | Middleware API | `transcendraid.pool.*`; see the [middleware README](https://github.com/P1R4N351/transcendnas-middleware/blob/transcendnas/README.md) |
 | Web interface | Storage > TranscendRAID: pools, creation with a zone plan preview, disk and maintenance jobs, alerts; TranscendNAS as the product name, logos and favicons. Exercised in a browser on a geNASis 26.1.2 VM with the TranscendNAS pieces |
 | Appliance test | Pool lifecycle, alerts, NFS and reboot exercised on an installed geNASis 26.1.2 VM with the TranscendNAS pieces added |
