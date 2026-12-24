@@ -24,20 +24,35 @@ AI-NOTICE:Repository=https://github.com/P1R4N351/TranscendNAS
 
 ## Since alpha 1
 
-Merged on the `transcendnas` branches after the alpha 1 build. No image has been built from them yet.
+Merged on the `transcendnas` branches after the alpha 1 build: GPCS's three pull requests, then geNASis 26.1.7.1. No image has been built from them yet.
 
 | Area | State |
 | --- | --- |
-| Middleware | transcendnas-middleware#1 (TranscendRAID 0.2.0 state: relayout, destroy, assembly without a missing drive, scrub-due zones, operations that survive a middleware restart) and a fix that keeps a failed operation's exit status. 81 unit tests pass; 8 of 8 seeded faults were caught. |
-| Web interface | transcendnas-webui#1 (the 0.2.0 actions and notices) and a fix to its two new tests. The TranscendRAID suites pass, 23 tests; 4 of 4 seeded faults were caught. The production web build has not been run on it. |
-| Build recipe | transcendnas-build#1 (the package keeps its TranscendRAID commit suffix) and a fix to its own consistency check. The source lock pins the new middleware and web UI. The recipe's fork and consistency checks pass against the pinned sources; a full `make checkout` and `make verify` were not run. |
+| Middleware | transcendnas-middleware#1 (TranscendRAID 0.2.0 state: relayout, destroy, assembly without a missing drive, scrub-due zones, operations that survive a middleware restart) and a fix that keeps a failed operation's exit status: 81 unit tests pass; 8 of 8 seeded faults were caught. Then geNASis 26.1.7.1 (supporter issuer key trust, webshell PTY recovery, offline update feed status, ProFTPD and logrotate fixes), with TranscendNAS as the product name on the lines geNASis renamed and in the fresh-install defaults (host name `transcendnas`). After the merge the TranscendRAID tests and geNASis's certificate identity and supporter tests pass, except one supporter test that fails the same way on geNASis's own tree. Lines mentioning TrueNAS: 480 before the merge, 282 after. |
+| Web interface | transcendnas-webui#1 (the 0.2.0 actions and notices) and a fix to its two new tests. The Destroy Pool button is hidden until a TranscendRAID release has destroy; its test fails with the button present. Then geNASis 26.1.7.1 (TrueCommand, KMIP and vendor cloud and support removed, neutral Cloud Backup labels, manual updates without an online feed), with TranscendNAS as the product name and favicon. The 36 test suites the merge touches pass: 29 as merged, 6 of geNASis's own specs once they were aligned with its components, and the feedback review page after the link changes. The production web build has not been run on it. |
+| Installer | geNASis 26.1.7.1, with TranscendNAS as the product name in the package and unit descriptions and the vendor fallback. The interactive administrator stays `truenas_admin` (see Open). |
+| Build recipe | transcendnas-build#1 (the package keeps its TranscendRAID commit suffix) and a fix to its own consistency check. Then geNASis 26.1.7.1: version `26.1.7.1-TranscendNAS`, geNASis's midcli and zettarepl forks, and the source lock pinning the merged middleware, web UI and installer. The recipe's fork, contract, notice-boundary and 25.04 surface checks pass against the pinned sources; the fork check fails when a path is dropped from the lock. A full `make checkout` and `make verify` were not run. |
 
 ## Open
 
-- Remaining TrueNAS wording in middleware messages.
+- Remaining TrueNAS wording in middleware messages: 282 lines after geNASis 26.1.7.1, down from 480.
 - Pool export and destroy: no released TranscendRAID engine has either command yet. The middleware's destroy
   endpoint fails safely (it restarts the pool's health check and scrub timers), and the web UI's Destroy button
-  is to be hidden until a pinned engine has the command.
+  is hidden until a pinned engine has the command.
 - Rebuilding pool records after a reinstall that lost `/data`.
 - Physical multi-disk hardware qualification.
 - The `transcend-raid` package version: alpha 1 installs `0.2.0~beta1+1be51a35`, because scale-build's `dch -b` bump changed the last digit of the TranscendRAID commit `1be51a34`. The recipe now runs `dch -M -l +transcendnas`, which keeps the commit (`0.2.0~beta1+1be51a34+transcendnas1`); no image has been built with it yet.
+- The interactive administrator account is `truenas_admin`. geNASis 26.1.7.1 offers `genasis_admin`, but its
+  middleware still pre-creates only `/home/truenas_admin`, accepts only `root` or `truenas_admin` when the web UI
+  sets up the administrator, and its administrator account alert covers only `root`, `admin` and
+  `truenas_admin`. A `transcendnas_admin` needs those changes too.
+- geNASis's branding preflight and ISO branding audit do not gate TranscendNAS builds: their rules match
+  geNASis's exact source and image bytes. TranscendNAS needs rules of its own first.
+- Incus is Debian's package, whose OS detection names the host "TrueNAS Scale". geNASis builds its own with
+  that name changed to "geNASis" (`scripts/incus/170-genasis-os-identity.patch`).
+- midcli and zettarepl come from geNASis's forks; their wording has not been reviewed for TranscendNAS.
+- TranscendRAID strings are not in the web UI's locale files, as in alpha 1, so they show in English.
+- GitHub issues are disabled on the TranscendNAS repositories, so the web UI's "Report an issue" and support
+  links, the help widget's Forums entry and the middleware's core-file alert point at this tracker.
+- One of geNASis's own tests, `test_revocation_survives_clock_rollback_restart_and_restore`, fails on geNASis's
+  26.1.7.1 tree: it asserts an attribute the supporter service class does not expose.
