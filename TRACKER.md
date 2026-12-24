@@ -52,7 +52,5 @@ Merged on the `transcendnas` branches after the alpha 1 build: GPCS's three pull
   that name changed to "geNASis" (`scripts/incus/170-genasis-os-identity.patch`).
 - midcli and zettarepl come from geNASis's forks; their wording has not been reviewed for TranscendNAS.
 - TranscendRAID strings are not in the web UI's locale files, as in alpha 1, so they show in English.
-- GitHub issues are disabled on the TranscendNAS repositories, so the web UI's "Report an issue" and support
-  links, the help widget's Forums entry and the middleware's core-file alert point at this tracker.
 - One of geNASis's own tests, `test_revocation_survives_clock_rollback_restart_and_restore`, fails on geNASis's
   26.1.7.1 tree: it asserts an attribute the supporter service class does not expose.
