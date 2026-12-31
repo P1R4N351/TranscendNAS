@@ -19,28 +19,79 @@ AI-NOTICE:Repository=https://github.com/P1R4N351/TranscendNAS
 | Branding | The web UI and installer name TranscendNAS; geNASis and TrueNAS remain where they state provenance or name upstream services. |
 | Full image build | Built from source on Debian 13 with TranscendRAID 0.2.0 beta 1: 59 source packages, the update image and `TranscendNAS-26.1.2-TranscendNAS.iso` (2,308,296,704 bytes, SHA-256 `814f03d8f5c142703bbc0886d9d7445619faa05b6a1c595059b3058440ee7cf7`). The first build, with 0.1.1, found and fixed a missing source lock entry and a doubled vendor in the ISO name. |
 | Built ISO | Installed in a VM on the recipe's kernel, with `transcend-raid` 0.2.0 beta 1 and `btrfs-progs`. An SDR pool was created, grown by a disk, started with a disk missing (DEGRADED), re-protected on the remaining disks, shared over NFS and read back, and remounted by the `pool.post_import` hook after each reboot. Storage > TranscendRAID showed it in a browser. Details in the build recipe's `TRANSCENDNAS.md`. |
+| Alpha 2 image | Built from source on 2026-12-25 to 27 with TranscendRAID 0.2.0 beta 3: 59 source packages, the update image and `TranscendNAS-26.1.7.1-TranscendNAS.iso` (2,298,806,272 bytes, SHA-256 `7b1a1ef6f8bc9b74d664a6b7e494684e9ed96137364dfe4f80ce72510a3f9ff1`). Three earlier images were tested and not released; the defects found in them are fixed in the released one. Installed in a VM, by script and through the installer's dialogs, it passed the checks listed in the build recipe's `TRANSCENDNAS.md`. |
+| Release | [TranscendNAS 26.1.7.1 alpha 2](https://github.com/P1R4N351/TranscendNAS/releases/tag/26.1.7.1-alpha.2), a GitHub pre-release of that ISO and update image. |
 | Release | [TranscendNAS 26.1.2 alpha 1](https://github.com/P1R4N351/TranscendNAS/releases/tag/26.1.2-alpha.1), a GitHub pre-release of that ISO and update image. |
 | Appliance run | geNASis 26.1.2 installed in a VM with the TranscendNAS package, middleware and md modules: create, grow, automatic re-protection after a drive loss, replace, remove, alerts, SDR to DDR, an NFS share read back over NFSv4, and a reboot, with a file's SHA-256 unchanged throughout. Details in the build recipe's `TRANSCENDNAS.md`. |
 
 ## Since alpha 1
 
-Merged on the `transcendnas` branches after the alpha 1 build: GPCS's three pull requests, then geNASis 26.1.7.1. No image has been built from them yet.
+Merged on the `transcendnas` branches after the alpha 1 build, and in the alpha 2 image: GPCS's three pull requests, then geNASis 26.1.7.1.
 
 | Area | State |
 | --- | --- |
 | Middleware | transcendnas-middleware#1 (TranscendRAID 0.2.0 state: relayout, destroy, assembly without a missing drive, scrub-due zones, operations that survive a middleware restart) and a fix that keeps a failed operation's exit status: 81 unit tests pass; 8 of 8 seeded faults were caught. Then geNASis 26.1.7.1 (supporter issuer key trust, webshell PTY recovery, offline update feed status, ProFTPD and logrotate fixes), with TranscendNAS as the product name on the lines geNASis renamed and in the fresh-install defaults (host name `transcendnas`). After the merge the TranscendRAID tests and geNASis's certificate identity and supporter tests pass, except one supporter test that fails the same way on geNASis's own tree. Lines mentioning TrueNAS: 480 before the merge, 282 after. |
-| Web interface | transcendnas-webui#1 (the 0.2.0 actions and notices) and a fix to its two new tests. The Destroy Pool button was hidden while no TranscendRAID release had destroy, and is back now that the pinned TranscendRAID (0.2.0 beta 3) has it. Then geNASis 26.1.7.1 (TrueCommand, KMIP and vendor cloud and support removed, neutral Cloud Backup labels, manual updates without an online feed), with TranscendNAS as the product name and favicon. The 36 test suites the merge touches pass: 29 as merged, 6 of geNASis's own specs once they were aligned with its components, and the feedback review page after the link changes. The production web build has not been run on it. |
+| Web interface | transcendnas-webui#1 (the 0.2.0 actions and notices) and a fix to its two new tests. The Destroy Pool button was hidden while no TranscendRAID release had destroy, and is back now that the pinned TranscendRAID (0.2.0 beta 3) has it. Then geNASis 26.1.7.1 (TrueCommand, KMIP and vendor cloud and support removed, neutral Cloud Backup labels, manual updates without an online feed), with TranscendNAS as the product name and favicon. The 36 test suites the merge touches pass: 29 as merged, 6 of geNASis's own specs once they were aligned with its components, and the feedback review page after the link changes. The production web build passes. |
 | Installer | geNASis 26.1.7.1, with TranscendNAS as the product name in the package and unit descriptions and the vendor fallback. The interactive administrator stays `truenas_admin` (see Open). |
-| Build recipe | transcendnas-build#1 (the package keeps its TranscendRAID commit suffix) and a fix to its own consistency check. Then geNASis 26.1.7.1: version `26.1.7.1-TranscendNAS`, geNASis's midcli and zettarepl forks, the source lock pinning the merged middleware, web UI and installer, and TranscendRAID 0.2.0 beta 3 (`0.2.0~beta3+49b98ac1`, tag `v0.2.0-beta.3`), whose `destroy` command the middleware already calls as the engine parses it; beta 3 also starts and stops the pool's timers itself. The recipe's fork, contract, notice-boundary and 25.04 surface checks pass against the pinned sources; the fork check fails when a path is dropped from the lock. A full `make checkout` and `make verify` were not run. |
+| Build recipe | transcendnas-build#1 (the package keeps its TranscendRAID commit suffix) and a fix to its own consistency check. Then geNASis 26.1.7.1: version `26.1.7.1-TranscendNAS`, geNASis's midcli and zettarepl forks, the source lock pinning the merged middleware, web UI and installer, and TranscendRAID 0.2.0 beta 3 (`0.2.0~beta3+49b98ac1`, tag `v0.2.0-beta.3`), whose `destroy` command the middleware already calls as the engine parses it; beta 3 also starts and stops the pool's timers itself. The recipe's fork, contract, notice-boundary and 25.04 surface checks pass against the pinned sources; the fork check fails when a path is dropped from the lock. `make checkout` and `make verify` pass. |
 
 ## Open
 
 - Remaining TrueNAS wording in middleware messages: 282 lines after geNASis 26.1.7.1, down from 480.
-- Pool export: no released TranscendRAID engine has an export command yet. Destroy arrived with 0.2.0 beta 2;
-  beta 3 is pinned for the next build; no image has been built with it yet.
+- Pool export: no released TranscendRAID engine has an export command yet. Destroy arrived with 0.2.0 beta 2
+  and is in alpha 2.
 - Rebuilding pool records after a reinstall that lost `/data`.
 - Physical multi-disk hardware qualification.
-- The `transcend-raid` package version: alpha 1 installs `0.2.0~beta1+1be51a35`, because scale-build's `dch -b` bump changed the last digit of the TranscendRAID commit `1be51a34`. The recipe now runs `dch -M -l +transcendnas`, which keeps the commit (`0.2.0~beta1+1be51a34+transcendnas1`); no image has been built with it yet.
+- An update from an installed alpha 1 is untested. The updater accepted the alpha 2 image on a system that had been given alpha 1's version number, and no database migration lies between the two.
+- A second release of the same geNASis version needs a counter in its version: a system refuses an update to the version it already runs.
+- SMB on TranscendRAID pools: a named stream ends at 15,000 bytes, so a Mac file with a larger resource fork fails on a default share. It works on a share with alternate data streams switched off.
+- Active Directory, apps, containers and the system dataset need a ZFS pool.
+- While a TranscendRAID pool is missing, its empty mount folder stays, so a share of the pool's top shows an empty folder.
+- The configuration backup does not hold the records of TranscendRAID pools (`/data/subsystems/transcendraid`). Copied back by hand, they bring a pool back after a new installation.
+- The installer's warning before it erases a disk is longer than its box, as in geNASis: the last lines, with the question itself, show when scrolled with the arrow keys.
+- With the serial console switched on (System > Advanced Settings), an installed system in a UEFI VM with QEMU's standard graphics card shows noise for the first 25 seconds after its boot menu, until the kernel's graphics driver takes over. Without the serial console, which is off after a normal installation, it does not.
+- Two start messages without effect, left by plugins geNASis removed: `Failed to render mako:pykmip/pykmip.conf` and `Invalid alert source: 'JBOFTearDownFailure'`.
+- If another drive is lost while a disk is being added or replaced, the pool stays up, degraded, but TranscendRAID 0.2.0 beta 3 can finish neither that operation nor the repair until the lost drive is back. Then "Re-protect" finishes both. Until then an alert may say that data on a missing zone is unavailable; that zone has been emptied for the operation.
+- After a power failure, a pool with parity that is started without one of its drives ("Assemble Without Missing Drive") can have damaged blocks in old files that lie beside the ones being written at that moment. Every RAID 5 or 6 without a journal has this gap. Run a scrub afterwards. If it finds damage, the kernel log names the files (`dmesg`, lines with "checksum error").
+- If a pool cannot start after a power failure because disks are missing, attach them and use "Assemble and Mount" while the system still runs. If the system is restarted with all disks back instead, the two copies in a mirrored zone may differ where data was being written when the power failed, and nothing reports it. Only files without checksums (`chattr +C`) can then read differently from one time to the next. If "Assemble Without Missing Drive" had been tried and failed before that restart, the parity of a zone may be wrong in such places too, and old files beside them can come out damaged when another disk is lost later. After such a restart, have all zones of the pool made consistent. It runs in the background and reads all disks in full. In a root shell, with the name of the pool for `POOL`:
+
+  ```bash
+  for zone in /dev/md/POOL_z*; do
+    echo repair > /sys/block/$(basename $(readlink -e $zone))/md/sync_action
+  done
+  ```
+- TranscendRAID 0.2.0 beta 3 has faults that its own tests have found since, in virtual machines and in a simulator, and that its next version repairs. No file was lost through any of these:
+  - An add, a replacement or a removal can stop for good when another drive or the new one fails while it runs, or when it is cut off more than once. The files stay readable; the way out is to copy them to another pool.
+  - A pool with double redundancy that is nearly full can refuse a further drive of the same size, or a larger one in place of another ("Can only convert a 2-device array to RAID5"). With more space free than one zone holds this does not happen.
+  - The removal of a large drive gets stuck in a pool with one small drive and two about eight times as large.
+  - A removal that a power failure cut off can be given up without a message. The drive is still listed then: remove it again.
+  - A drive that was replaced or lost and is attached again can block an operation that was cut off, or keep the pool from starting. Detach it and restart.
+- What TranscendRAID 0.2.0 beta 3 does not notice, and its next version refuses: an old copy of a drive in place of the drive itself (a clone, or a virtual disk put back to a snapshot), with which the pool starts, is called protected, and has unreadable files; and a start with other disks than before while a replacement is unfinished, which can bring back the replaced drive's old state. Let a replacement finish first.
+- While `transcendraid`, started by hand in a shell, changes a pool, do not plug in or unplug a disk: if a drive of the pool drops out then, another disk can get its name and be overwritten. Operations started in the web interface or through the API are protected. The check that TranscendRAID runs by itself every five minutes, and that repairs a pool after the loss of a drive, looks at the identity of each drive and keeps it open until it has written to it, so it cannot write to another disk either. Only moments are left open there: when it takes a partition back into a zone, and when it finishes an interrupted removal in a pool that has also lost a drive. Yet another drive would have to drop out at that very moment, and a disk from outside the pool get its name.
+- A disk that is unplugged and plugged in again while the system runs is taken back within a minute. If TranscendRAID's five-minute check comes first, the pool protects itself on the other disks instead. Then remove the drive on the TranscendRAID page if it is listed as failed, and add its disk again.
+- A disk that was in use without the other disks of its pool is not taken back, because each side then holds writes that the other lacks. The pool goes on with the side that has seen more changes, and its alert names the disk that is left out. This was tested with pools of two disks; for larger pools only the choice of the side is tested, without real disks. A disk that turns up in the few seconds in which its pool is being mounted is not checked. Replace the drive with another disk. Without another disk, clear the refused disk and have it copied anew from the others; what was written on that disk alone is lost. In a root shell, with the name of the pool for `POOL` and that of the disk for `sdX` (`lsblk -o NAME,SERIAL`; for an NVMe disk with a `p` behind it, as in `nvme0n1p`). The last but one line waits until everything is copied:
+
+  ```bash
+  systemctl stop transcendraid-monitor@POOL.timer
+  for part in /dev/sdX[0-9]*; do
+    uuid=$(mdadm --examine --export $part | sed -n 's/^MD_UUID=//p')
+    array=$(readlink -e /dev/disk/by-id/md-uuid-$uuid) &&
+      mdadm --zero-superblock $part && mdadm $array --add $part
+  done
+  mdadm --wait /dev/md/POOL_z*
+  systemctl start transcendraid-monitor@POOL.timer
+  ```
+- An old ZFS pool with the name of a TranscendRAID pool can only be imported under another name, and the web interface has no field for that: `midclt call -j pool.import_pool '{"guid": "GUID", "name": "NEW-NAME"}'` in a shell.
+- A ZFS pool that was created seconds before can refuse to be deleted as busy, because the system has just put its own data on it. The second try works.
+- When a whole TranscendRAID pool is shared, the web interface shows the advice to create a dataset, which needs ZFS. "Create Dataset" in the forms for shares answers "Parent dataset POOL not found" there: make a folder in the pool instead.
+- The drive table of a pool keeps a row for every drive ever removed.
+- Two units still name TrueNAS in their descriptions: `tnaudit.service`, shown while the system starts, and `ix-boot-core.service`.
+- The TranscendRAID pages are in English only; their texts are not in the web interface's language files.
+- TranscendRAID pools are on a page of their own; the Storage and Datasets pages list ZFS only. After saving the permissions of a TranscendRAID pool the web interface still goes to the Datasets page.
+- The permissions of a TranscendRAID pool have no button of their own. The web interface offers them when an SMB share is saved whose folder has no ACL yet, and behind the shield button of a share of a folder in the pool; for a share of the pool's top that button stays grey, as for a ZFS pool. The address `/ui/datasets/acl/edit?path=/mnt/POOL` opens the editor in every case.
+- Signing in to Gmail or Outlook for e-mail, and to a provider for Cloud Sync, goes through iXsystems's server at www.truenas.com, as in geNASis.
+- No alert says that a TranscendRAID pool is nearly full; the alerts at 85, 90 and 95 % cover ZFS pools only.
+- A pool with dual redundancy that loses two disks one after the other takes back the second one only if it returns first or together with the other.
 - The interactive administrator account is `truenas_admin`. geNASis 26.1.7.1 offers `genasis_admin`, but its
   middleware still pre-creates only `/home/truenas_admin`, accepts only `root` or `truenas_admin` when the web UI
   sets up the administrator, and its administrator account alert covers only `root`, `admin` and
@@ -49,7 +100,6 @@ Merged on the `transcendnas` branches after the alpha 1 build: GPCS's three pull
   geNASis's exact source and image bytes. TranscendNAS needs rules of its own first.
 - Incus is Debian's package, whose OS detection names the host "TrueNAS Scale". geNASis builds its own with
   that name changed to "geNASis" (`scripts/incus/170-genasis-os-identity.patch`).
-- midcli and zettarepl come from geNASis's forks; their wording has not been reviewed for TranscendNAS.
 - TranscendRAID strings are not in the web UI's locale files, as in alpha 1, so they show in English.
 - One of geNASis's own tests, `test_revocation_survives_clock_rollback_restart_and_restore`, fails on geNASis's
   26.1.7.1 tree: it asserts an attribute the supporter service class does not expose.

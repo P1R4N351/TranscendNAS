@@ -24,12 +24,12 @@ source provenance.
 
 | Item | State |
 | --- | --- |
-| Base | geNASis Golden Gate 26.1.7.1 recipe; Linux 6.12.113, OpenZFS 2.3.9, Debian 13. Alpha 1 was built from the 26.1.2 recipe |
-| TranscendRAID engine | [`transcend-raid`](https://github.com/P1R4N351/transcend-raid) 0.2.0 beta 3 (`0.2.0~beta3+49b98ac1`), pinned for the next build; alpha 1 ships 0.2.0 beta 1 |
+| Base | geNASis Golden Gate 26.1.7.1 recipe; Linux 6.12.113, OpenZFS 2.3.9, Debian 13. Alpha 2 is built from it, alpha 1 from the 26.1.2 recipe |
+| TranscendRAID engine | [`transcend-raid`](https://github.com/P1R4N351/transcend-raid) 0.2.0 beta 3 (`0.2.0~beta3+49b98ac1`) in alpha 2; 0.2.0 beta 1 in alpha 1 |
 | Middleware API | `transcendraid.pool.*`; see the [middleware README](https://github.com/P1R4N351/transcendnas-middleware/blob/transcendnas/README.md) |
-| Web interface | Storage > TranscendRAID: pools, creation with a zone plan preview, disk and maintenance jobs, alerts; TranscendNAS as the product name, logos and favicons. Exercised in a browser on a geNASis 26.1.2 VM with the TranscendNAS pieces |
-| Appliance test | Pool lifecycle, alerts, NFS and reboot exercised on an installed geNASis 26.1.2 VM with the TranscendNAS pieces added |
-| Installer image | Not published; no full image build has run yet |
+| Web interface | Storage > TranscendRAID: pools, creation with a zone plan preview, disk and maintenance jobs, alerts; TranscendNAS as the product name, logos and favicons. Exercised in a browser on a geNASis 26.1.2 VM with the TranscendNAS pieces, and on the installed alpha 2 image: first sign-in, creating and destroying a pool, and the permissions of a pool |
+| Appliance test | The released alpha 2 ISO, installed in a VM: pool lifecycle, alerts, SMB, NFS and iSCSI shares, home directories, a lost and a returned disk, a reset while writing, an update and restarts. Physical disks have not been tested |
+| Installer image | [TranscendNAS 26.1.7.1 alpha 2](https://github.com/P1R4N351/TranscendNAS/releases/tag/26.1.7.1-alpha.2), a pre-release for testing. Before it: [alpha 1](https://github.com/P1R4N351/TranscendNAS/releases/tag/26.1.2-alpha.1) |
 
 See [TRACKER.md](TRACKER.md) for what has been verified and what is open.
 
